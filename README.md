@@ -5,15 +5,18 @@ the Voxelia four-repository programme.
 
 ## Status
 
-Development on `codex/ph00-foundation` contains the PH-00 governance and
-contract-only Swift package scaffold. The library exposes no public capability
-and contains no medical algorithm, preset, validation claim or release.
+The `codex/ph00-foundation` branch contains the PH-00 governance,
+contract-only Swift package scaffold and reviewed release-manifest promotion
+requirement. The library exposes no public capability and contains no medical
+algorithm, preset, validation claim or release. The candidate remains untagged,
+unreleased and pending the separate PH-00 human exit gate.
 
 ## Scope
 
 The Swift package has one product and target named `VoxeliaMedical`, depending
-only on one exactly revision-pinned VoxeliaCore product. Its authorised future
-scope includes medical coordinate conventions, modality semantics,
+only on the exact VoxeliaCore `0.1.0` requirement resolved to the reviewed Core
+promotion SHA. Its authorised future scope includes medical coordinate
+conventions, modality semantics,
 patient-free anatomical semantic contracts, measurements and uncertainty,
 registration specialisations, reusable anatomy or modality presets and
 application-neutral findings.

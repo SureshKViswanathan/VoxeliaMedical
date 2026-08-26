@@ -23,6 +23,9 @@ EXPECTED_BLUEPRINT_SHA256 = (
 EXPECTED_ACCEPTANCE_SHA256 = (
     "22399329a81e7a6361db3b36c86ca05b862828cffdeb7fc57430a18f0f54c9ba"
 )
+EXPECTED_CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
+EXPECTED_CORE_VERSION = "0.1.0"
+EXPECTED_CORE_REVISION = "b7f9488f965be3665910372505461bad9d0dcf81"
 
 
 def load_json(relative_path: str) -> dict[str, Any]:
@@ -72,19 +75,41 @@ def strict_memory_safety(target: dict[str, Any]) -> bool:
     )
 
 
-def dependency_revision(manifest: dict[str, Any]) -> tuple[str, str]:
+def dependency_requirement(manifest: dict[str, Any]) -> tuple[str, str, str]:
     dependencies = manifest.get("dependencies", [])
     if len(dependencies) != 1:
-        return "", ""
+        return "", "", ""
     source_control = dependencies[0].get("sourceControl", [])
     if len(source_control) != 1:
-        return "", ""
+        return "", "", ""
     dependency = source_control[0]
     remotes = dependency.get("location", {}).get("remote", [])
-    revisions = dependency.get("requirement", {}).get("revision", [])
     url = remotes[0].get("urlString", "") if len(remotes) == 1 else ""
-    revision = revisions[0] if len(revisions) == 1 else ""
-    return str(url), str(revision)
+    requirement = dependency.get("requirement", {})
+    if not isinstance(requirement, dict) or len(requirement) != 1:
+        return str(url), "", ""
+    kind, values = next(iter(requirement.items()))
+    value = values[0] if isinstance(values, list) and len(values) == 1 else ""
+    return str(url), str(kind), str(value)
+
+
+def manifest_location_matches_declared_url(actual_url: str) -> bool:
+    if actual_url == EXPECTED_CORE_URL:
+        return True
+    mirrors_path = ROOT / ".swiftpm" / "configuration" / "mirrors.json"
+    if not mirrors_path.is_file():
+        return False
+    try:
+        mirrors = json.loads(mirrors_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    entries = mirrors.get("object", []) if isinstance(mirrors, dict) else []
+    matches = [
+        entry
+        for entry in entries
+        if isinstance(entry, dict) and entry.get("original") == EXPECTED_CORE_URL
+    ]
+    return len(matches) == 1 and matches[0].get("mirror") == actual_url
 
 
 def main() -> int:
@@ -103,6 +128,7 @@ def main() -> int:
         requirements = load_json("Governance/REQUIREMENTS.json")
         ownership = load_json("Governance/API_OWNERSHIP.json")
         allowlist = load_json("Governance/DEPENDENCY_ALLOWLIST.json")
+        resolved = load_json("Package.resolved")
     except (OSError, ValueError, json.JSONDecodeError, subprocess.CalledProcessError) as error:
         record(checks, "CONF-MED-INPUTS", False, type(error).__name__)
         manifest = {}
@@ -110,6 +136,7 @@ def main() -> int:
         requirements = {}
         ownership = {}
         allowlist = {}
+        resolved = {}
     else:
         record(
             checks,
@@ -182,19 +209,26 @@ def main() -> int:
         "dependencies",
         [],
     )
-    expected_production_dependency = {
-        "product": ["VoxeliaCore", "VoxeliaCore", None, None]
-    }
     expected_test_dependency = {"byName": ["VoxeliaMedical", None]}
+    production_product = (
+        production_dependencies[0].get("product", [])
+        if len(production_dependencies) == 1
+        and isinstance(production_dependencies[0], dict)
+        else []
+    )
+    production_dependency_valid = (
+        len(production_product) == 4
+        and production_product[0] == "VoxeliaCore"
+        and str(production_product[1]).lower() == "voxeliacore"
+        and production_product[2:] == [None, None]
+    )
     target_edges_valid = (
-        production_dependencies == [expected_production_dependency]
+        production_dependency_valid
         and test_dependencies == [expected_test_dependency]
     )
 
-    core_url, core_revision = dependency_revision(manifest)
-    revision_form_valid = (
-        core_revision == "CORE_REVISION_PLACEHOLDER"
-        or re.fullmatch(r"[0-9a-f]{40}", core_revision) is not None
+    core_url, core_requirement_kind, core_requirement_value = (
+        dependency_requirement(manifest)
     )
     allowlist_dependencies = allowlist.get("packageDependencies", [])
     allowlist_dependency = (
@@ -211,23 +245,52 @@ def main() -> int:
         else {}
     )
     dependency_records_match = (
-        core_url == "https://github.com/Raster-Lab/VoxeliaCore.git"
-        and revision_form_valid
+        manifest_location_matches_declared_url(core_url)
+        and core_requirement_kind == "exact"
+        and core_requirement_value == EXPECTED_CORE_VERSION
         and allowlist_dependency.get("identity") == "VoxeliaCore"
-        and allowlist_dependency.get("url") == core_url
-        and allowlist_dependency.get("requirement", {}).get("type") == "revision"
+        and allowlist_dependency.get("url") == EXPECTED_CORE_URL
+        and allowlist_dependency.get("requirement", {}).get("type") == "exact"
         and allowlist_dependency.get("requirement", {}).get("value")
-        == core_revision
+        == EXPECTED_CORE_VERSION
+        and allowlist_dependency.get("resolvedRevision")
+        == EXPECTED_CORE_REVISION
         and controlled_dependency.get("repository") == "Raster-Lab/VoxeliaCore"
-        and controlled_dependency.get("url") == core_url
-        and controlled_dependency.get("requirement") == "revision"
-        and controlled_dependency.get("revision") == core_revision
+        and controlled_dependency.get("url") == EXPECTED_CORE_URL
+        and controlled_dependency.get("requirement") == "exact"
+        and controlled_dependency.get("version") == EXPECTED_CORE_VERSION
+        and controlled_dependency.get("revision") == EXPECTED_CORE_REVISION
+        and controlled_dependency.get("truthState") == "promotion_dependency_pin"
     )
     record(
         checks,
         "CONF-MED-DEPENDENCIES",
         target_edges_valid and dependency_records_match,
-        "Only the matching exact Core development requirement and target edge exist.",
+        "Only the matching exact Core promotion requirement and target edge exist.",
+    )
+
+    resolved_pins = resolved.get("pins", [])
+    resolved_pin = (
+        resolved_pins[0]
+        if len(resolved_pins) == 1 and isinstance(resolved_pins[0], dict)
+        else {}
+    )
+    resolved_state = resolved_pin.get("state", {})
+    resolved_valid = (
+        resolved.get("version") == 3
+        and resolved_pin.get("identity") == "voxeliacore"
+        and resolved_pin.get("kind") == "remoteSourceControl"
+        and resolved_pin.get("location") == EXPECTED_CORE_URL
+        and isinstance(resolved_state, dict)
+        and set(resolved_state) == {"revision", "version"}
+        and resolved_state.get("version") == EXPECTED_CORE_VERSION
+        and resolved_state.get("revision") == EXPECTED_CORE_REVISION
+    )
+    record(
+        checks,
+        "CONF-MED-RESOLUTION",
+        resolved_valid,
+        "Package.resolved binds Core 0.1.0 to the reviewed promotion SHA.",
     )
 
     memory_safety_valid = (

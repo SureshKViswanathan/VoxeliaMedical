@@ -12,7 +12,7 @@
     },
     {
       "id": "REQ-MED-PH00-002",
-      "statement": "The production target depends only on the exactly revision-pinned VoxeliaCore product during development.",
+      "statement": "The production target depends only on the exact VoxeliaCore 0.1.0 product requirement, resolved to the reviewed Core promotion SHA.",
       "truthState": "implemented",
       "verification": ["CONF-MED-DEPENDENCIES", "PH00-T001"]
     },

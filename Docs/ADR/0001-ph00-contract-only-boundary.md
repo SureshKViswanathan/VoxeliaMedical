@@ -16,9 +16,12 @@ implementation.
 
 PH-00 publishes one product and target named `VoxeliaMedical`, plus one test
 target. The production target depends only on the published VoxeliaCore product
-at an exact development revision. Its source is limited to an internal SPDX
-compile marker and fail-closed ARM64/OS guards. It exposes no public symbol and
-implements no medical algorithm, preset, semantic model or product behaviour.
+at an exact revision during development. The reviewed release-manifest
+promotion candidate changes that declaration to exact version `0.1.0` while
+`Package.resolved` and governance retain the exact Core promotion SHA. Its
+source is limited to an internal SPDX compile marker and fail-closed ARM64/OS
+guards. It exposes no public symbol and implements no medical algorithm,
+preset, semantic model or product behaviour.
 
 A source and manifest boundary scanner rejects prohibited dependencies and
 concepts. Any capability addition requires a later authorised phase, explicit

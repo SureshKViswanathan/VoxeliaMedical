@@ -8,9 +8,10 @@
       "identity": "VoxeliaCore",
       "url": "https://github.com/Raster-Lab/VoxeliaCore.git",
       "requirement": {
-        "type": "revision",
-        "value": "b7f9488f965be3665910372505461bad9d0dcf81"
+        "type": "exact",
+        "value": "0.1.0"
       },
+      "resolvedRevision": "b7f9488f965be3665910372505461bad9d0dcf81",
       "allowedConsumers": ["VoxeliaMedical"]
     }
   ],

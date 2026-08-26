@@ -17,8 +17,10 @@ exit-authorisation and release process.
 ## Repository boundary
 
 The only production product and target are named `VoxeliaMedical`. The only
-production dependency permitted in PH-00 is the exact VoxeliaCore revision in
-`Package.swift` and `Governance/DEPENDENCY_ALLOWLIST.json`.
+production dependency permitted in PH-00 is VoxeliaCore: development commits
+use the exact reviewed revision, while the promotion candidate uses exact
+version `0.1.0` and records the resolved Core promotion SHA in governance and
+`Package.resolved`.
 
 Do not add DICOM parsing or adapter dependencies, renderer dependencies, user
 interface or application concepts, workflow policy, persistence, PACS,
