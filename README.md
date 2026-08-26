@@ -5,13 +5,14 @@ the Voxelia four-repository programme.
 
 ## Status
 
-This repository contains only the accepted PH-00 main-branch baseline. It has
-no production implementation, package product, validation claim or release.
+Development on `codex/ph00-foundation` contains the PH-00 governance and
+contract-only Swift package scaffold. The library exposes no public capability
+and contains no medical algorithm, preset, validation claim or release.
 
 ## Scope
 
-The planned Swift package begins with one product and target named
-`VoxeliaMedical`, depending only on published VoxeliaCore contracts. Its future
+The Swift package has one product and target named `VoxeliaMedical`, depending
+only on one exactly revision-pinned VoxeliaCore product. Its authorised future
 scope includes medical coordinate conventions, modality semantics,
 patient-free anatomical semantic contracts, measurements and uncertainty,
 registration specialisations, reusable anatomy or modality presets and
@@ -26,6 +27,16 @@ than this production repository.
 Medically named presets require an approved reference, attribution and licence
 record, declared meaning and intent-derived synthetic tissue tests before they
 can be admitted.
+
+The current target contains only an internal SPDX compile marker and fail-closed
+ARM64/OS guards. The declared Apple platforms are macOS 15, iOS 18, tvOS 18 and
+visionOS 2, using Swift 6 language mode and strict memory-safety checking.
+
+## Local verification
+
+Run `make verify`. Individual stable gates are available as `make build`,
+`make test`, `make lint` and `make conformance`. Sanitised JSON results are
+written below `.build/ph00/` and are not committed.
 
 ## Controlled input
 

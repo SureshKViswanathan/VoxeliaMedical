@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "requirements",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "phase": "PH-00",
+  "requirements": [
+    {
+      "id": "REQ-MED-PH00-001",
+      "statement": "The package contains exactly one library product, one production target and one test target, all named from VoxeliaMedical ownership.",
+      "truthState": "implemented",
+      "verification": ["CONF-MED-MANIFEST"]
+    },
+    {
+      "id": "REQ-MED-PH00-002",
+      "statement": "The production target depends only on the exactly revision-pinned VoxeliaCore product during development.",
+      "truthState": "implemented",
+      "verification": ["CONF-MED-DEPENDENCIES", "PH00-T001"]
+    },
+    {
+      "id": "REQ-MED-PH00-003",
+      "statement": "Production source contains only an internal SPDX compile marker and fail-closed ARM64 and supported-OS guards, with no public capability.",
+      "truthState": "implemented",
+      "verification": ["CONF-MED-SOURCE", "PH00-T002", "PH00-T019"]
+    },
+    {
+      "id": "REQ-MED-PH00-004",
+      "statement": "Medical, DICOM, renderer, UI, application, workflow, persistence, PACS and product concepts remain outside the PH-00 implementation.",
+      "truthState": "implemented",
+      "verification": ["CONF-MED-BOUNDARY", "PH00-T001", "PH00-T002"]
+    },
+    {
+      "id": "REQ-MED-PH00-005",
+      "statement": "The package declares the four accepted Apple platform baselines, Swift 6 language mode and strict memory-safety checking.",
+      "truthState": "implemented",
+      "verification": ["CONF-MED-PLATFORMS", "CONF-MED-MEMORY-SAFETY"]
+    },
+    {
+      "id": "REQ-MED-PH00-006",
+      "statement": "Patient-derived material and secrets remain outside repository content and evidence regardless of masking or de-identification.",
+      "truthState": "implemented",
+      "verification": ["PRIVACY-POLICY", "PH00-T015"]
+    }
+  ]
+}

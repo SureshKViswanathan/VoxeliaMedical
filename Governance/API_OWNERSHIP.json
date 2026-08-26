@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "api_ownership",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "phase": "PH-00",
+  "namespace": "API-MED",
+  "modules": [
+    {
+      "product": "VoxeliaMedical",
+      "target": "VoxeliaMedical",
+      "owner": "Raster-Lab/VoxeliaMedical",
+      "publicSymbols": [],
+      "publicCapability": "none",
+      "sourceDisposition": "internal_compile_marker_only"
+    }
+  ],
+  "testTargets": [
+    {
+      "target": "VoxeliaMedicalTests",
+      "shipping": false,
+      "publicSymbols": []
+    }
+  ],
+  "futureCapabilityAdmission": {
+    "status": "not_authorised_in_PH-00",
+    "requires": [
+      "later phase authorisation",
+      "requirement ownership",
+      "API ownership",
+      "synthetic validation evidence"
+    ]
+  }
+}

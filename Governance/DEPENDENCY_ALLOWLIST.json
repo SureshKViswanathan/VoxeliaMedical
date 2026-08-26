@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "dependency_allowlist",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "phase": "PH-00",
+  "packageDependencies": [
+    {
+      "identity": "VoxeliaCore",
+      "url": "https://github.com/Raster-Lab/VoxeliaCore.git",
+      "requirement": {
+        "type": "revision",
+        "value": "b7f9488f965be3665910372505461bad9d0dcf81"
+      },
+      "allowedConsumers": ["VoxeliaMedical"]
+    }
+  ],
+  "targetEdges": [
+    {
+      "from": "VoxeliaMedical",
+      "toPackage": "VoxeliaCore",
+      "toProduct": "VoxeliaCore"
+    },
+    {
+      "from": "VoxeliaMedicalTests",
+      "toTarget": "VoxeliaMedical"
+    }
+  ],
+  "forbiddenPackageIdentities": [
+    "DICOMKit",
+    "DICOMAdapter",
+    "VoxeliaValidation",
+    "OneRender",
+    "OneRenderV2",
+    "OneVoxeliaRender",
+    "VTK"
+  ],
+  "externalDependencies": []
+}

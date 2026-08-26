@@ -1,17 +1,34 @@
 {
   "schemaVersion": "1.0.0",
-  "recordType": "controlled_input_reference",
+  "recordType": "controlled_input",
   "repository": "Raster-Lab/VoxeliaMedical",
   "blueprint": {
     "documentId": "VOXELIA-BP-4REPO-001",
     "version": "0.2.0",
-    "sha256": "1d0629b57dadc372406b6b7b38d1abc03057006ee18df71099e2f198f7559c1c",
-    "acceptanceRecordSha256": "22399329a81e7a6361db3b36c86ca05b862828cffdeb7fc57430a18f0f54c9ba"
+    "sha256": "1d0629b57dadc372406b6b7b38d1abc03057006ee18df71099e2f198f7559c1c"
+  },
+  "blueprintAcceptance": {
+    "decision": "accepted",
+    "sha256": "22399329a81e7a6361db3b36c86ca05b862828cffdeb7fc57430a18f0f54c9ba"
   },
   "phase": "PH-00",
-  "truthState": "baseline_only_no_production_implementation",
-  "applicableOwnership": [
-    "REQ-MED",
-    "API-MED"
-  ]
+  "truthState": "implemented",
+  "scope": "contract_only_foundation",
+  "canonicalValidation": {
+    "url": "https://github.com/Raster-Lab/VoxeliaValidation.git",
+    "acceptedCommit": null,
+    "reason": "No accepted VoxeliaValidation commit exists during PH-00 development."
+  },
+  "applicableRequirementNamespaces": ["REQ-MED"],
+  "applicableAPINamespaces": ["API-MED"],
+  "upstreamProductionDependencies": [
+    {
+      "repository": "Raster-Lab/VoxeliaCore",
+      "url": "https://github.com/Raster-Lab/VoxeliaCore.git",
+      "requirement": "revision",
+      "revision": "b7f9488f965be3665910372505461bad9d0dcf81",
+      "truthState": "development_dependency_pin"
+    }
+  ],
+  "externalDependencies": []
 }
