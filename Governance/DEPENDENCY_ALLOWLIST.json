@@ -2,29 +2,25 @@
   "schemaVersion": "1.0.0",
   "recordType": "dependency_allowlist",
   "repository": "Raster-Lab/VoxeliaMedical",
-  "phase": "PH-00",
+  "phase": "PH-10",
   "packageDependencies": [
     {
       "identity": "VoxeliaCore",
       "url": "https://github.com/Raster-Lab/VoxeliaCore.git",
       "requirement": {
-        "type": "exact",
-        "value": "0.1.0"
+        "type": "revision",
+        "value": "8a7844864709b02219db86b994a5eaf99c1d38fa"
       },
-      "resolvedRevision": "b7f9488f965be3665910372505461bad9d0dcf81",
-      "allowedConsumers": ["VoxeliaMedical"]
+      "resolvedRevision": "8a7844864709b02219db86b994a5eaf99c1d38fa",
+      "allowedConsumers": ["VoxeliaMedical", "VoxeliaMedicalTests"]
     }
   ],
   "targetEdges": [
-    {
-      "from": "VoxeliaMedical",
-      "toPackage": "VoxeliaCore",
-      "toProduct": "VoxeliaCore"
-    },
-    {
-      "from": "VoxeliaMedicalTests",
-      "toTarget": "VoxeliaMedical"
-    }
+    {"from": "VoxeliaMedical", "toPackage": "VoxeliaCore", "toProduct": "VoxeliaCore"},
+    {"from": "VoxeliaMedical", "toPackage": "VoxeliaCore", "toProduct": "VoxeliaSpatial"},
+    {"from": "VoxeliaMedical", "toPackage": "VoxeliaCore", "toProduct": "VoxeliaImaging"},
+    {"from": "VoxeliaMedical", "toPackage": "VoxeliaCore", "toProduct": "VoxeliaRendering"},
+    {"from": "VoxeliaMedicalTests", "toTarget": "VoxeliaMedical"}
   ],
   "forbiddenPackageIdentities": [
     "DICOMKit",

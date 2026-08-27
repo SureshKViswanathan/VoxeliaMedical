@@ -3,7 +3,7 @@
 set -u
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-OUTPUT="$ROOT/.build/ph00/verify.json"
+OUTPUT="$ROOT/.build/ph10/verify.json"
 mkdir -p "$(dirname -- "$OUTPUT")"
 
 lint_code=0
@@ -33,7 +33,7 @@ else
     exit_code=2
 fi
 
-printf '{\n  "schemaVersion": "1.0.0",\n  "command": "verify",\n  "phase": "PH-00",\n  "status": "%s",\n  "components": {\n    "lintExitCode": %s,\n    "conformanceExitCode": %s,\n    "buildExitCode": %s,\n    "testExitCode": %s\n  }\n}\n' \
+printf '{\n  "schemaVersion": "1.0.0",\n  "command": "verify",\n  "phase": "PH-10",\n  "status": "%s",\n  "components": {\n    "lintExitCode": %s,\n    "conformanceExitCode": %s,\n    "buildExitCode": %s,\n    "testExitCode": %s\n  }\n}\n' \
     "$status" "$lint_code" "$conformance_code" "$build_code" "$test_code" > "$OUTPUT"
 
 exit "$exit_code"

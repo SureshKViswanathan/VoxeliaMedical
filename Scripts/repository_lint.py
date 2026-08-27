@@ -38,7 +38,7 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / ".build" / "ph00" / "repository-lint.json",
+        default=ROOT / ".build" / "ph10" / "repository-lint.json",
     )
     arguments = parser.parse_args()
 
@@ -75,7 +75,7 @@ def main() -> int:
     payload = {
         "schemaVersion": "1.0.0",
         "check": "repository_lint",
-        "phase": "PH-00",
+        "phase": "PH-10",
         "status": "passed" if passed else "failed",
         "scannedFileCount": scanned,
         "findings": findings,

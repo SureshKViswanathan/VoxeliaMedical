@@ -11,24 +11,23 @@
     "decision": "accepted",
     "sha256": "22399329a81e7a6361db3b36c86ca05b862828cffdeb7fc57430a18f0f54c9ba"
   },
-  "phase": "PH-00",
-  "truthState": "implemented",
-  "scope": "contract_only_foundation",
+  "phase": "PH-10",
+  "truthState": "candidate_implementation",
+  "scope": "medical_semantics_algorithms_presets_findings_and_qualification",
   "canonicalValidation": {
     "url": "https://github.com/Raster-Lab/VoxeliaValidation.git",
-    "acceptedCommit": null,
-    "reason": "No accepted VoxeliaValidation commit exists during PH-00 development."
+    "acceptedCommit": "535b14823eb6da897f05c79bab15d28aa464bfdb",
+    "phase": "PH-09"
   },
-  "applicableRequirementNamespaces": ["REQ-MED"],
+  "applicableRequirementNamespaces": ["REQ-MED-PH10"],
   "applicableAPINamespaces": ["API-MED"],
   "upstreamProductionDependencies": [
     {
       "repository": "Raster-Lab/VoxeliaCore",
       "url": "https://github.com/Raster-Lab/VoxeliaCore.git",
-      "requirement": "exact",
-      "version": "0.1.0",
-      "revision": "b7f9488f965be3665910372505461bad9d0dcf81",
-      "truthState": "promotion_dependency_pin"
+      "requirement": "revision",
+      "revision": "8a7844864709b02219db86b994a5eaf99c1d38fa",
+      "truthState": "accepted_ph09_pin"
     }
   ],
   "externalDependencies": []

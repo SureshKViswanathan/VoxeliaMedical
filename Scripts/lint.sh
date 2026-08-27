@@ -3,7 +3,7 @@
 set -u
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-OUTPUT="$ROOT/.build/ph00/lint.json"
+OUTPUT="$ROOT/.build/ph10/lint.json"
 mkdir -p "$(dirname -- "$OUTPUT")"
 
 manifest_code=0
@@ -24,7 +24,7 @@ else
     exit_code=1
 fi
 
-printf '{\n  "schemaVersion": "1.0.0",\n  "command": "lint",\n  "phase": "PH-00",\n  "status": "%s",\n  "components": {\n    "manifestParseExitCode": %s,\n    "medicalBoundaryExitCode": %s,\n    "repositoryLintExitCode": %s\n  }\n}\n' \
+printf '{\n  "schemaVersion": "1.0.0",\n  "command": "lint",\n  "phase": "PH-10",\n  "status": "%s",\n  "components": {\n    "manifestParseExitCode": %s,\n    "medicalBoundaryExitCode": %s,\n    "repositoryLintExitCode": %s\n  }\n}\n' \
     "$status" "$manifest_code" "$boundary_code" "$repository_code" > "$OUTPUT"
 
 exit "$exit_code"

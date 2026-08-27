@@ -2,43 +2,67 @@
   "schemaVersion": "1.0.0",
   "recordType": "requirements",
   "repository": "Raster-Lab/VoxeliaMedical",
-  "phase": "PH-00",
+  "phase": "PH-10",
   "requirements": [
     {
-      "id": "REQ-MED-PH00-001",
-      "statement": "The package contains exactly one library product, one production target and one test target, all named from VoxeliaMedical ownership.",
+      "id": "REQ-MED-PH10-001",
+      "statement": "Publish one application-neutral Medical library over the exact accepted Core revision, with no DICOM, UI, application, workflow, persistence, PACS or legacy-renderer dependency.",
       "truthState": "implemented",
-      "verification": ["CONF-MED-MANIFEST"]
+      "verification": ["CONF-MED-MANIFEST", "CONF-MED-DEPENDENCIES", "CONF-MED-BOUNDARY"]
     },
     {
-      "id": "REQ-MED-PH00-002",
-      "statement": "The production target depends only on the exact VoxeliaCore 0.1.0 product requirement, resolved to the reviewed Core promotion SHA.",
+      "id": "REQ-MED-PH10-002",
+      "statement": "Represent patient-free anatomical coordinate conventions without interpreting DICOM attributes or binding patient identity.",
       "truthState": "implemented",
-      "verification": ["CONF-MED-DEPENDENCIES", "PH00-T001"]
+      "verification": ["PH10-MED-T001", "PH10-MED-T002"]
     },
     {
-      "id": "REQ-MED-PH00-003",
-      "statement": "Production source contains only an internal SPDX compile marker and fail-closed ARM64 and supported-OS guards, with no public capability.",
+      "id": "REQ-MED-PH10-003",
+      "statement": "Represent modality and calibrated-scalar meaning explicitly, including the distinction between quantitative and relative values.",
       "truthState": "implemented",
-      "verification": ["CONF-MED-SOURCE", "PH00-T002", "PH00-T019"]
+      "verification": ["PH10-MED-T003"]
     },
     {
-      "id": "REQ-MED-PH00-004",
-      "statement": "Medical, DICOM, renderer, UI, application, workflow, persistence, PACS and product concepts remain outside the PH-00 implementation.",
+      "id": "REQ-MED-PH10-004",
+      "statement": "Measurements carry explicit units and standard uncertainty and refuse non-finite values or negative uncertainty.",
       "truthState": "implemented",
-      "verification": ["CONF-MED-BOUNDARY", "PH00-T001", "PH00-T002"]
+      "verification": ["PH10-MED-T004", "PH10-MED-T005"]
     },
     {
-      "id": "REQ-MED-PH00-005",
-      "statement": "The package declares the four accepted Apple platform baselines, Swift 6 language mode and strict memory-safety checking.",
+      "id": "REQ-MED-PH10-005",
+      "statement": "Registration specialisations assess all supplied landmarks against declared RMS and maximum residual thresholds and refuse insufficient evidence.",
       "truthState": "implemented",
-      "verification": ["CONF-MED-PLATFORMS", "CONF-MED-MEMORY-SAFETY"]
+      "verification": ["PH10-MED-T006", "PH10-MED-T007"]
     },
     {
-      "id": "REQ-MED-PH00-006",
-      "statement": "Patient-derived material and secrets remain outside repository content and evidence regardless of masking or de-identification.",
+      "id": "REQ-MED-PH10-006",
+      "statement": "Every medically named preset declares meaning, attribution, licence, calibrated-domain reference step and intent-derived probes and produces a renderer-neutral Core transfer function.",
       "truthState": "implemented",
-      "verification": ["PRIVACY-POLICY", "PH00-T015"]
+      "verification": ["PH10-MED-T008", "PH10-MED-T009", "PH10-MED-T010"]
+    },
+    {
+      "id": "REQ-MED-PH10-007",
+      "statement": "Preset catalogues reject duplicate identifiers and validation emits a typed reusable finding rather than silently substituting or clamping intent.",
+      "truthState": "implemented",
+      "verification": ["PH10-MED-T011", "PH10-MED-T012"]
+    },
+    {
+      "id": "REQ-MED-PH10-008",
+      "statement": "Volume algorithms operate on calibrated Core scalar volumes with numerically stable deterministic summaries.",
+      "truthState": "implemented",
+      "verification": ["PH10-MED-T013"]
+    },
+    {
+      "id": "REQ-MED-PH10-009",
+      "statement": "All Medical contract refusals have stable unique identities and safety or operational severity.",
+      "truthState": "implemented",
+      "verification": ["PH10-MED-T014", "CONF-MED-REFUSALS"]
+    },
+    {
+      "id": "REQ-MED-PH10-010",
+      "statement": "Patient-derived material remains outside Git, build artefacts, evidence and logs; protected real-image qualification is admitted only after local provenance and de-identification checks.",
+      "truthState": "implemented",
+      "verification": ["CONF-MED-PRIVACY", "PH10-PROTECTED-LOCAL"]
     }
   ]
 }

@@ -3,7 +3,7 @@
 set -u
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-OUTPUT="$ROOT/.build/ph00/test.json"
+OUTPUT="$ROOT/.build/ph10/test.json"
 mkdir -p "$(dirname -- "$OUTPUT")"
 
 status="failed"
@@ -20,7 +20,7 @@ elif swift test --package-path "$ROOT"; then
     exit_code=0
 fi
 
-printf '{\n  "schemaVersion": "1.0.0",\n  "command": "test",\n  "phase": "PH-00",\n  "status": "%s",\n  "reason": "%s",\n  "exitCode": %s\n}\n' \
+printf '{\n  "schemaVersion": "1.0.0",\n  "command": "test",\n  "phase": "PH-10",\n  "status": "%s",\n  "reason": "%s",\n  "exitCode": %s\n}\n' \
     "$status" "$reason" "$exit_code" > "$OUTPUT"
 
 exit "$exit_code"

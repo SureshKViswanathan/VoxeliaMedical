@@ -2,32 +2,32 @@
   "schemaVersion": "1.0.0",
   "recordType": "api_ownership",
   "repository": "Raster-Lab/VoxeliaMedical",
-  "phase": "PH-00",
+  "phase": "PH-10",
   "namespace": "API-MED",
   "modules": [
     {
       "product": "VoxeliaMedical",
       "target": "VoxeliaMedical",
       "owner": "Raster-Lab/VoxeliaMedical",
-      "publicSymbols": [],
-      "publicCapability": "none",
-      "sourceDisposition": "internal_compile_marker_only"
+      "publicCapability": "application_neutral_medical_semantics",
+      "publicSymbolFamilies": [
+        "MedicalSemanticIdentifier",
+        "MedicalCoordinateConvention and AnatomicalDirection",
+        "MedicalModality and ModalitySemanticProfile",
+        "MedicalMeasurement and MedicalMeasurementAlgorithms",
+        "MedicalRegistrationSpecialisation and MedicalRegistrationAssessment",
+        "MedicalRenderingPreset, MedicalPresetCatalog and MedicalPresetLibrary",
+        "MedicalValidationProfile, MedicalTissueProbe and MedicalSafetyFinding",
+        "MedicalVolumeSummary and MedicalVolumeAlgorithms",
+        "MedicalContractError and MedicalRefusalRegistry"
+      ]
     }
   ],
-  "testTargets": [
-    {
-      "target": "VoxeliaMedicalTests",
-      "shipping": false,
-      "publicSymbols": []
-    }
-  ],
-  "futureCapabilityAdmission": {
-    "status": "not_authorised_in_PH-00",
-    "requires": [
-      "later phase authorisation",
-      "requirement ownership",
-      "API ownership",
-      "synthetic validation evidence"
-    ]
-  }
+  "excludedOwnership": [
+    "DICOM parsing or attribute interpretation",
+    "renderer implementation",
+    "application or workflow policy",
+    "UI, persistence or PACS",
+    "product defaults or clinical claims"
+  ]
 }

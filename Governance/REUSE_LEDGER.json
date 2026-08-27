@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "reuse_ledger",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "phase": "PH-10",
+  "entries": [
+    {
+      "source": "RasterOneImage OneRender and OneRenderV2",
+      "disposition": "knowledge_only_independent_reimplementation",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "intent-specific preset validation",
+        "no hidden required tissue band",
+        "no silent preset substitution or clamping",
+        "calibrated-domain transfer control points",
+        "explicit reference step and attribution",
+        "meaningful hue at zero-opacity anchors",
+        "high-density transparency for soft-tissue visibility",
+        "typed refusals and synthetic tissue-intent probes"
+      ]
+    }
+  ]
+}

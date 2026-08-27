@@ -19,7 +19,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/Raster-Lab/VoxeliaCore.git",
-            exact: "0.1.0"
+            revision: "8a7844864709b02219db86b994a5eaf99c1d38fa"
         ),
     ],
     targets: [
@@ -27,6 +27,9 @@ let package = Package(
             name: "VoxeliaMedical",
             dependencies: [
                 .product(name: "VoxeliaCore", package: "VoxeliaCore"),
+                .product(name: "VoxeliaSpatial", package: "VoxeliaCore"),
+                .product(name: "VoxeliaImaging", package: "VoxeliaCore"),
+                .product(name: "VoxeliaRendering", package: "VoxeliaCore"),
             ],
             swiftSettings: [
                 .strictMemorySafety(),
@@ -34,7 +37,14 @@ let package = Package(
         ),
         .testTarget(
             name: "VoxeliaMedicalTests",
-            dependencies: ["VoxeliaMedical"],
+            dependencies: [
+                "VoxeliaMedical",
+                .product(name: "VoxeliaCore", package: "VoxeliaCore"),
+                .product(name: "VoxeliaSpatial", package: "VoxeliaCore"),
+                .product(name: "VoxeliaStorage", package: "VoxeliaCore"),
+                .product(name: "VoxeliaImaging", package: "VoxeliaCore"),
+                .product(name: "VoxeliaRendering", package: "VoxeliaCore"),
+            ],
             swiftSettings: [
                 .strictMemorySafety(),
             ]
