@@ -13,6 +13,8 @@
       "publicSymbolFamilies": [
         "MedicalSemanticIdentifier",
         "MedicalCoordinateConvention and AnatomicalDirection",
+        "MedicalDirectionLabel, MedicalPatientFrameInterpretation and MedicalOrientationAlgorithms",
+        "MedicalReferenceOrientation and MedicalReferenceFrame",
         "MedicalModality and ModalitySemanticProfile",
         "MedicalMeasurement and MedicalMeasurementAlgorithms",
         "MedicalRegistrationSpecialisation and MedicalRegistrationAssessment",
@@ -29,5 +31,11 @@
     "application or workflow policy",
     "UI, persistence or PACS",
     "product defaults or clinical claims"
-  ]
+  ],
+  "ph12Extension": {
+    "capability": "patient_coordinate_interpretation_of_generic_unit_directions",
+    "productionDependenciesAdded": [],
+    "dicomDependencyAdded": false,
+    "rendererImplementationAdded": false
+  }
 }

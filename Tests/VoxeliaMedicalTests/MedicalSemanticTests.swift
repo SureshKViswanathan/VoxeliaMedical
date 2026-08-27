@@ -32,6 +32,47 @@ final class MedicalSemanticTests: XCTestCase {
     )
   }
 
+  func testPatientFrameInterpretationLabelsCardinalDirectionsWithoutCoreOwningMeaning() throws {
+    let convention = try MedicalCoordinateConvention.leftPosteriorSuperior
+    let interpretation = try MedicalOrientationAlgorithms.interpretPatientFrame(
+      xDirection: UnitVector3D(x: 1, y: 0, z: 0),
+      yDirection: UnitVector3D(x: 0, y: -1, z: 0),
+      zDirection: UnitVector3D(x: 0, y: 0, z: -1),
+      convention: convention)
+    XCTAssertEqual(interpretation.xAxis.directions, [.left])
+    XCTAssertEqual(interpretation.yAxis.directions, [.anterior])
+    XCTAssertEqual(interpretation.zAxis.directions, [.inferior])
+    XCTAssertEqual(interpretation.xAxis.description, "L")
+  }
+
+  func testObliqueDirectionProducesCompoundLabelRatherThanFalseCardinalLabel() throws {
+    let direction = try UnitVector3D(
+      x: Double(0.5).squareRoot(),
+      y: -Double(0.5).squareRoot(),
+      z: 0)
+    let label = try MedicalOrientationAlgorithms.label(
+      for: direction,
+      convention: .leftPosteriorSuperior)
+    XCTAssertEqual(label.directions, [.left, .anterior])
+    XCTAssertEqual(label.description, "LA")
+    XCTAssertTrue(label.isOblique)
+  }
+
+  func testReferenceFramesAreTotalForBothCoordinateConventions() throws {
+    for convention in [
+      try MedicalCoordinateConvention.leftPosteriorSuperior,
+      try MedicalCoordinateConvention.rightAnteriorSuperior,
+    ] {
+      let frames = MedicalReferenceOrientation.allCases.map {
+        MedicalOrientationAlgorithms.referenceFrame($0, convention: convention)
+      }
+      XCTAssertEqual(frames.map(\.orientation), MedicalReferenceOrientation.allCases)
+      XCTAssertEqual(frames[0].normalPositive, convention.positiveZ)
+      XCTAssertEqual(frames[1].normalPositive, convention.positiveY.opposite)
+      XCTAssertEqual(frames[2].normalPositive, convention.positiveX)
+    }
+  }
+
   func testModalityProfilesSeparateQuantitativeFromRelativeMeaning() throws {
     XCTAssertTrue(try ModalitySemanticProfile.computedTomographyHounsfield.isQuantitative)
     XCTAssertFalse(try ModalitySemanticProfile.magneticResonanceRelativeSignal.isQuantitative)

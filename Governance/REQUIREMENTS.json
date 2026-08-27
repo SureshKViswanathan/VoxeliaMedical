@@ -64,5 +64,19 @@
       "truthState": "implemented",
       "verification": ["CONF-MED-PRIVACY", "PH10-PROTECTED-LOCAL"]
     }
+  ],
+  "ph12Extensions": [
+    {
+      "id": "REQ-MED-PH12-001",
+      "statement": "Interpret generic Core unit directions through an explicit patient-coordinate convention into safe cardinal or compound anatomical labels without importing DICOM or a renderer implementation.",
+      "truthState": "implemented",
+      "verification": ["PH12-MED-T001", "PH12-MED-T002"]
+    },
+    {
+      "id": "REQ-MED-PH12-002",
+      "statement": "Provide total axial, coronal and sagittal reference-frame semantics for every admitted coordinate convention.",
+      "truthState": "implemented",
+      "verification": ["PH12-MED-T003"]
+    }
   ]
 }

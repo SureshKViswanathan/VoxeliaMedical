@@ -8,6 +8,12 @@ measurements with uncertainty, landmark registration assessment, calibrated
 volume summaries, attributed renderer-neutral CT presets, intent validation,
 reusable findings and stable refusal identities.
 
+The PH-12 extension adds Medical-owned interpretation of generic Core unit
+directions into cardinal or compound L/R/A/P/S/I labels plus total
+axial/coronal/sagittal reference-frame semantics. It imports neither DICOM nor
+an adapter; the external Validation host supplies the numeric frame and the
+explicit patient-coordinate convention.
+
 The package depends only on the exact accepted VoxeliaCore revision. It does not
 parse DICOM, implement a renderer, own UI or application/workflow policy, store
 patient data, define product defaults or make clinical claims.
