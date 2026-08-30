@@ -70,6 +70,7 @@ public struct MedicalValidationProfile: Hashable, Sendable {
 
 public struct MedicalRenderingPreset: Hashable, Sendable {
   public let identifier: MedicalSemanticIdentifier
+  public let contentIdentity: MedicalPresetContentIdentity
   public let intendedMeaning: String
   public let modalityProfile: ModalitySemanticProfile
   public let attribution: MedicalPresetAttribution
@@ -87,15 +88,25 @@ public struct MedicalRenderingPreset: Hashable, Sendable {
     guard validationProfile.modality == modalityProfile.modality else {
       throw MedicalContractError.presetModalityMismatch
     }
-    self.identifier = identifier
-    self.intendedMeaning = try validateMedicalText(
+    let validatedMeaning = try validateMedicalText(
       intendedMeaning,
       field: .intendedMeaning
     )
+    let transferFunction = try RenderTransferFunction(controlPoints: controlPoints)
+    self.identifier = identifier
+    self.intendedMeaning = validatedMeaning
     self.modalityProfile = modalityProfile
     self.attribution = attribution
     self.validationProfile = validationProfile
-    self.transferFunction = try RenderTransferFunction(controlPoints: controlPoints)
+    self.transferFunction = transferFunction
+    self.contentIdentity = try MedicalPresetContentIdentity(
+      identifier: identifier,
+      intendedMeaning: validatedMeaning,
+      modalityProfile: modalityProfile,
+      attribution: attribution,
+      validationProfile: validationProfile,
+      transferFunctionIdentity: transferFunction.contentIdentity
+    )
   }
 
   public func validateIntent() throws -> [MedicalSafetyFinding] {

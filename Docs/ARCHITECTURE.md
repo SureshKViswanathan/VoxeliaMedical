@@ -24,6 +24,9 @@ no other package dependencies.
 - Landmark registration specialisations and tolerance assessment.
 - Independently authored, attributed, calibrated-domain presets that emit
   renderer-neutral Core transfer functions.
+- Versioned deterministic preset content identities.
+- Application-neutral preset compatibility requirements for modality,
+  coordinate convention and explicit calibration provenance.
 - Tissue-intent validation and reusable safety findings.
 - Deterministic calibrated scalar-volume summaries.
 - Stable Medical refusal identities.

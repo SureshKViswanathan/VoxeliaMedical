@@ -18,7 +18,8 @@
         "MedicalModality and ModalitySemanticProfile",
         "MedicalMeasurement and MedicalMeasurementAlgorithms",
         "MedicalRegistrationSpecialisation and MedicalRegistrationAssessment",
-        "MedicalRenderingPreset, MedicalPresetCatalog and MedicalPresetLibrary",
+        "MedicalRenderingPreset, MedicalPresetContentIdentity, MedicalPresetCatalog and MedicalPresetLibrary",
+        "MedicalRenderingInputSemantics, MedicalPresetCompatibilityRequirement and MedicalPresetCompatibility",
         "MedicalValidationProfile, MedicalTissueProbe and MedicalSafetyFinding",
         "MedicalVolumeSummary and MedicalVolumeAlgorithms",
         "MedicalContractError and MedicalRefusalRegistry"

@@ -78,5 +78,19 @@
       "truthState": "implemented",
       "verification": ["PH12-MED-T003"]
     }
+  ],
+  "pa04Extensions": [
+    {
+      "id": "REQ-MED-PA04-001",
+      "statement": "Bind every rendering preset to a deterministic versioned content identity covering its complete medical intent, attribution, validation probes and exact Core transfer function.",
+      "truthState": "implemented",
+      "verification": ["PA04-MED-T001"]
+    },
+    {
+      "id": "REQ-MED-PA04-002",
+      "statement": "Validate application-neutral modality, coordinate convention and calibration provenance against the selected preset without importing DICOM or interpreting source attributes.",
+      "truthState": "implemented",
+      "verification": ["PA04-MED-T002", "CONF-MED-BOUNDARY", "CONF-MED-REFUSALS"]
+    }
   ]
 }

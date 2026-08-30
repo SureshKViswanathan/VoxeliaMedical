@@ -168,7 +168,83 @@ final class MedicalSemanticTests: XCTestCase {
       XCTAssertEqual(preset.attribution.author, "Raster Images India Private Ltd")
       XCTAssertEqual(preset.attribution.licenceIdentifier, "MIT")
       XCTAssertFalse(preset.attribution.referenceStep.isEmpty)
+      XCTAssertEqual(preset.contentIdentity.schemaVersion, 1)
       XCTAssertTrue(try preset.validateIntent().isEmpty)
+    }
+    XCTAssertEqual(Set(catalog.presets.map(\.contentIdentity.digest)).count, 3)
+  }
+
+  func testPresetContentIdentityIsDeterministicAndContentSensitive() throws {
+    let first = try MedicalPresetLibrary.computedTomographyBone()
+    let repeated = try MedicalPresetLibrary.computedTomographyBone()
+    XCTAssertEqual(first.contentIdentity, repeated.contentIdentity)
+
+    let changed = try MedicalRenderingPreset(
+      identifier: first.identifier,
+      intendedMeaning: "Synthetic identity mutation of the intended meaning.",
+      modalityProfile: first.modalityProfile,
+      attribution: first.attribution,
+      validationProfile: first.validationProfile,
+      controlPoints: first.transferFunction.controlPoints
+    )
+    XCTAssertNotEqual(first.contentIdentity, changed.contentIdentity)
+  }
+
+  func testCTPresetCompatibilityRequiresModalityCoordinateAndExplicitCalibration() throws {
+    let preset = try MedicalPresetLibrary.computedTomographySoftTissue()
+    let requirement = preset.compatibilityRequirement(
+      requiring: try .leftPosteriorSuperior
+    )
+    let compatible = MedicalRenderingInputSemantics(
+      modality: .computedTomography,
+      coordinateConvention: try .leftPosteriorSuperior,
+      calibrationProvenance: MedicalCalibrationProvenance(
+        slope: .explicit,
+        intercept: .explicit
+      )
+    )
+    let result = try requirement.validate(compatible)
+    XCTAssertEqual(result.presetContentIdentity, preset.contentIdentity)
+    XCTAssertEqual(result.coordinateConvention, try .leftPosteriorSuperior)
+    XCTAssertTrue(result.explicitCalibrationValidated)
+
+    let wrongModality = MedicalRenderingInputSemantics(
+      modality: .magneticResonance,
+      coordinateConvention: try .leftPosteriorSuperior,
+      calibrationProvenance: compatible.calibrationProvenance
+    )
+    XCTAssertThrowsError(try requirement.validate(wrongModality)) { error in
+      XCTAssertEqual(
+        MedicalRefusalRegistry.identity(for: error)?.code,
+        "VOX-MED-012"
+      )
+    }
+
+    let wrongCoordinates = MedicalRenderingInputSemantics(
+      modality: .computedTomography,
+      coordinateConvention: try .rightAnteriorSuperior,
+      calibrationProvenance: compatible.calibrationProvenance
+    )
+    XCTAssertThrowsError(try requirement.validate(wrongCoordinates)) { error in
+      XCTAssertEqual(
+        MedicalRefusalRegistry.identity(for: error)?.code,
+        "VOX-MED-013"
+      )
+    }
+
+    let defaultedCalibration = MedicalRenderingInputSemantics(
+      modality: .computedTomography,
+      coordinateConvention: try .leftPosteriorSuperior,
+      calibrationProvenance: MedicalCalibrationProvenance(
+        slope: .identityDefault,
+        intercept: .explicit
+      )
+    )
+    XCTAssertThrowsError(try requirement.validate(defaultedCalibration)) { error in
+      XCTAssertEqual(
+        MedicalRefusalRegistry.identity(for: error)?.code,
+        "VOX-MED-014"
+      )
     }
   }
 
@@ -247,8 +323,8 @@ final class MedicalSemanticTests: XCTestCase {
   }
 
   func testRefusalRegistryIsUniqueAndComplete() {
-    XCTAssertEqual(MedicalRefusalRegistry.all.count, 11)
-    XCTAssertEqual(Set(MedicalRefusalRegistry.all.map(\.code)).count, 11)
+    XCTAssertEqual(MedicalRefusalRegistry.all.count, 14)
+    XCTAssertEqual(Set(MedicalRefusalRegistry.all.map(\.code)).count, 14)
     XCTAssertEqual(
       MedicalRefusalRegistry.identity(for: MedicalContractError.negativeUncertainty)?.code,
       "VOX-MED-003"

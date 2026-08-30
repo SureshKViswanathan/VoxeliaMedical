@@ -18,6 +18,12 @@ The package depends only on the exact accepted VoxeliaCore revision. It does not
 parse DICOM, implement a renderer, own UI or application/workflow policy, store
 patient data, define product defaults or make clinical claims.
 
+Every rendering preset publishes a versioned deterministic content identity.
+An external composition host can bind that exact preset to an explicit
+patient-coordinate convention and ask Medical to validate modality and
+calibration provenance. The host supplies already interpreted, application-
+neutral values; VoxeliaMedical does not read or interpret DICOM attributes.
+
 The CT presets are independently authored by Raster Images India Private Ltd,
 licensed under MIT and tested against explicit synthetic tissue-intent probes.
 Engineering lessons from OneRender and OneRenderV2 are recorded as knowledge
