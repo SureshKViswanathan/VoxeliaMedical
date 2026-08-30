@@ -22,9 +22,11 @@ The prohibitions in [`PRIVACY.md`](PRIVACY.md) apply to reports and attachments.
 
 ## Supported state
 
-This PH-00 baseline contains no production implementation and has no supported
-release. Supported versions and disclosure timelines will be stated when a
-release is authorised.
+The current source contains the PH-10 application-neutral medical-semantics
+implementation and the PH-12 anatomical-orientation extension. No tagged
+release or clinical-use claim is authorised. Security reports must identify
+the exact affected commit; supported release versions and disclosure timelines
+will be stated when a release is authorised.
 
 ## Coordinated disclosure
 

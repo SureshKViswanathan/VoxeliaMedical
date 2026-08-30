@@ -19,7 +19,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/Raster-Lab/VoxeliaCore.git",
-            revision: "8a7844864709b02219db86b994a5eaf99c1d38fa"
+            revision: "dd1e0b70961d8d6fb546a600b3b8e812e1badc44"
         ),
     ],
     targets: [
