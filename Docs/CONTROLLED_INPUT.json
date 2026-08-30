@@ -26,8 +26,8 @@
       "repository": "Raster-Lab/VoxeliaCore",
       "url": "https://github.com/Raster-Lab/VoxeliaCore.git",
       "requirement": "revision",
-      "revision": "dd1e0b70961d8d6fb546a600b3b8e812e1badc44",
-      "truthState": "accepted_post_ph12_core_main"
+      "revision": "010347db18865d361dd3f2ae8566990a09508484",
+      "truthState": "accepted_post_ph12_pa04_core_main"
     }
   ],
   "externalDependencies": []
