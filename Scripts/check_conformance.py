@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -13,7 +14,10 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_REVISION = "f55edafcd2fced8b5132c1717597e71abf3da010"
+CORE_REVISION = "75da49e31575a1a047a0ebe5669270be52c7f9e8"
+CORE_SOURCE_LABEL = "accepted_post_ph12_d86_resident_frame_parameter_packing_main"
+CORE_LICENCE_SHA256 = "744cf02040db2b51c4615804aceb0c8b812f8fc753369615a5d5c240f07bbdcf"
+D83_ADR_SHA256 = "d7a80f7f20164d71a7faf14430dcff3939425a704e6a1c3f681a4fa6d457ec26"
 VALIDATION_REVISION = "535b14823eb6da897f05c79bab15d28aa464bfdb"
 EXPECTED_PRODUCTS = {"VoxeliaCore", "VoxeliaSpatial", "VoxeliaImaging", "VoxeliaRendering"}
 FORBIDDEN = {
@@ -87,6 +91,10 @@ def product_dependencies(target: dict[str, Any]) -> set[str]:
     return products
 
 
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -105,9 +113,17 @@ def main() -> int:
         allowlist = load_json("Governance/DEPENDENCY_ALLOWLIST.json")
         reuse = load_json("Governance/REUSE_LEDGER.json")
         resolved = load_json("Package.resolved")
+        notice = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        d83_adr = (ROOT / "Docs/ADR/0003-optimized-core-residency-pin.md").read_text(
+            encoding="utf-8"
+        )
+        d86_adr = (
+            ROOT / "Docs/ADR/0004-d86-resident-frame-parameter-packing-pin.md"
+        ).read_text(encoding="utf-8")
     except (OSError, ValueError, json.JSONDecodeError, subprocess.CalledProcessError) as error:
         record(checks, "CONF-MED-INPUTS", False, type(error).__name__)
         manifest = controlled = requirements = ownership = allowlist = reuse = resolved = {}
+        notice = d83_adr = d86_adr = ""
     else:
         record(checks, "CONF-MED-INPUTS", True, "Manifest and governance inputs parsed.")
 
@@ -156,10 +172,61 @@ def main() -> int:
     )
     record(checks, "CONF-MED-DEPENDENCIES", dependencies_ok, "Only exact accepted Core products are linked.")
 
+    upstream_dependencies = controlled.get("upstreamProductionDependencies", [])
+    upstream = upstream_dependencies[0] if len(upstream_dependencies) == 1 else {}
+    provenance_ok = upstream == {
+        "repository": "Raster-Lab/VoxeliaCore",
+        "url": CORE_URL,
+        "requirement": "revision",
+        "revision": CORE_REVISION,
+        "truthState": CORE_SOURCE_LABEL,
+    }
+    record(
+        checks,
+        "CONF-MED-PROVENANCE",
+        provenance_ok,
+        "Core revision and accepted D86 source label are exact.",
+    )
+
+    expected_notice_row = (
+        f"| VoxeliaCore | `{CORE_REVISION}` | Direct | MIT; licence SHA-256 "
+        f"`{CORE_LICENCE_SHA256}` |"
+    )
+    core_notice_rows = [
+        line for line in notice.splitlines() if line.startswith("| VoxeliaCore |")
+    ]
+    notice_ok = core_notice_rows == [expected_notice_row]
+    record(
+        checks,
+        "CONF-MED-NOTICE",
+        notice_ok,
+        "The current direct Core revision and licence digest are noticed exactly once.",
+    )
+
+    history_ok = sha256(d83_adr) == D83_ADR_SHA256
+    record(
+        checks,
+        "CONF-MED-HISTORY",
+        history_ok,
+        "The D83 predecessor decision remains byte-identical historical evidence.",
+    )
+
+    d86_decision_ok = (
+        CORE_REVISION in d86_adr
+        and CORE_SOURCE_LABEL in d86_adr
+        and "compatibility-only" in d86_adr
+    )
+    record(
+        checks,
+        "CONF-MED-D86-DECISION",
+        d86_decision_ok,
+        "The additive D86 compatibility decision binds the current Core source.",
+    )
+
     governance_ok = (
         controlled.get("phase") == "PH-10"
         and controlled.get("canonicalValidation", {}).get("acceptedCommit") == VALIDATION_REVISION
-        and controlled.get("upstreamProductionDependencies", [{}])[0].get("revision") == CORE_REVISION
+        and provenance_ok
         and requirements.get("phase") == "PH-10"
         and len(requirements.get("requirements", [])) == 10
         and all(item.get("truthState") == "implemented" for item in requirements.get("requirements", []))
