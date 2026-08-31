@@ -14,10 +14,13 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_REVISION = "75da49e31575a1a047a0ebe5669270be52c7f9e8"
-CORE_SOURCE_LABEL = "accepted_post_ph12_d86_resident_frame_parameter_packing_main"
+CORE_REVISION = "2592f0b1a49ff7706918451cebadfc07c219679a"
+CORE_SOURCE_LABEL = "accepted_post_ph12_d87_release_lifetime_correctness_main"
 CORE_LICENCE_SHA256 = "744cf02040db2b51c4615804aceb0c8b812f8fc753369615a5d5c240f07bbdcf"
+RESOLVED_ORIGIN_HASH = "183598947efa25282584209b44b7e79658a8cb96760658bf3b286ff5ad429a81"
 D83_ADR_SHA256 = "d7a80f7f20164d71a7faf14430dcff3939425a704e6a1c3f681a4fa6d457ec26"
+D86_ADR_SHA256 = "d2c84c17349150db40b965762956f3f7a8b1457787bb4c6050cb8cfc76136f28"
+D87_ADR_SHA256 = "2d7ea18f0fe5dc963e1e65707dabc0b9ffbe03e771ef528e75f3171c91b02b83"
 VALIDATION_REVISION = "535b14823eb6da897f05c79bab15d28aa464bfdb"
 EXPECTED_PRODUCTS = {"VoxeliaCore", "VoxeliaSpatial", "VoxeliaImaging", "VoxeliaRendering"}
 FORBIDDEN = {
@@ -120,10 +123,13 @@ def main() -> int:
         d86_adr = (
             ROOT / "Docs/ADR/0004-d86-resident-frame-parameter-packing-pin.md"
         ).read_text(encoding="utf-8")
+        d87_adr = (
+            ROOT / "Docs/ADR/0005-d87-optimized-release-correctness-pin.md"
+        ).read_text(encoding="utf-8")
     except (OSError, ValueError, json.JSONDecodeError, subprocess.CalledProcessError) as error:
         record(checks, "CONF-MED-INPUTS", False, type(error).__name__)
         manifest = controlled = requirements = ownership = allowlist = reuse = resolved = {}
-        notice = d83_adr = d86_adr = ""
+        notice = d83_adr = d86_adr = d87_adr = ""
     else:
         record(checks, "CONF-MED-INPUTS", True, "Manifest and governance inputs parsed.")
 
@@ -161,12 +167,17 @@ def main() -> int:
         and requirement_kind == "revision"
         and revision == CORE_REVISION
         and product_dependencies(targets.get("VoxeliaMedical", {})) == EXPECTED_PRODUCTS
+        and resolved.get("originHash") == RESOLVED_ORIGIN_HASH
         and pin.get("identity") == "voxeliacore"
+        and pin.get("kind") == "remoteSourceControl"
         and pin.get("location") == CORE_URL
         and state == {"revision": CORE_REVISION}
+        and allow.get("identity") == "VoxeliaCore"
+        and allow.get("url") == CORE_URL
         and allow.get("resolvedRevision") == CORE_REVISION
         and allow.get("requirement", {}).get("type") == "revision"
         and allow.get("requirement", {}).get("value") == CORE_REVISION
+        and allow.get("allowedConsumers") == ["VoxeliaMedical", "VoxeliaMedicalTests"]
         and set(allowlist.get("forbiddenPackageIdentities", [])) == FORBIDDEN
         and allowlist.get("externalDependencies") == []
     )
@@ -185,7 +196,7 @@ def main() -> int:
         checks,
         "CONF-MED-PROVENANCE",
         provenance_ok,
-        "Core revision and accepted D86 source label are exact.",
+        "Core revision and accepted D87 source label are exact.",
     )
 
     expected_notice_row = (
@@ -203,24 +214,29 @@ def main() -> int:
         "The current direct Core revision and licence digest are noticed exactly once.",
     )
 
-    history_ok = sha256(d83_adr) == D83_ADR_SHA256
+    history_ok = (
+        sha256(d83_adr) == D83_ADR_SHA256
+        and sha256(d86_adr) == D86_ADR_SHA256
+    )
     record(
         checks,
         "CONF-MED-HISTORY",
         history_ok,
-        "The D83 predecessor decision remains byte-identical historical evidence.",
+        "The D83 and D86 predecessor decisions remain byte-identical historical evidence.",
     )
 
-    d86_decision_ok = (
-        CORE_REVISION in d86_adr
-        and CORE_SOURCE_LABEL in d86_adr
-        and "compatibility-only" in d86_adr
+    d87_decision_ok = (
+        sha256(d87_adr) == D87_ADR_SHA256
+        and CORE_REVISION in d87_adr
+        and CORE_SOURCE_LABEL in d87_adr
+        and "compatibility-only" in d87_adr
+        and "no compiler-causality claim" in d87_adr
     )
     record(
         checks,
-        "CONF-MED-D86-DECISION",
-        d86_decision_ok,
-        "The additive D86 compatibility decision binds the current Core source.",
+        "CONF-MED-D87-DECISION",
+        d87_decision_ok,
+        "The additive D87 compatibility decision binds the current Core source.",
     )
 
     governance_ok = (
