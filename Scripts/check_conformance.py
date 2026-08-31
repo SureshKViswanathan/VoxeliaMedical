@@ -13,7 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_REVISION = "010347db18865d361dd3f2ae8566990a09508484"
+CORE_REVISION = "f55edafcd2fced8b5132c1717597e71abf3da010"
 VALIDATION_REVISION = "535b14823eb6da897f05c79bab15d28aa464bfdb"
 EXPECTED_PRODUCTS = {"VoxeliaCore", "VoxeliaSpatial", "VoxeliaImaging", "VoxeliaRendering"}
 FORBIDDEN = {
