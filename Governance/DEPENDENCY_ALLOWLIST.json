@@ -9,9 +9,9 @@
       "url": "https://github.com/Raster-Lab/VoxeliaCore.git",
       "requirement": {
         "type": "revision",
-        "value": "2592f0b1a49ff7706918451cebadfc07c219679a"
+        "value": "a8ee0bf95ea697c021d02262d036b7a74876b9ec"
       },
-      "resolvedRevision": "2592f0b1a49ff7706918451cebadfc07c219679a",
+      "resolvedRevision": "a8ee0bf95ea697c021d02262d036b7a74876b9ec",
       "allowedConsumers": ["VoxeliaMedical", "VoxeliaMedicalTests"]
     }
   ],
