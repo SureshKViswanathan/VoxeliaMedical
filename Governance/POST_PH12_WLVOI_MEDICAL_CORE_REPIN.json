@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "post_ph12_wlvoi_medical_core_repin",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "programmeControlId": "WLVOI-2026-09-01-ownership-001",
+  "recordId": "POST-PH12-WLVOI-MEDICAL-CORE-REPIN-001",
+  "entryBase": {
+    "commit": "68e1277c0209e805f944588dbe1ffbd53ff5f9d7",
+    "tree": "0acf64b0411cc5ecc023ff3d6fd8c52b60a5306a"
+  },
+  "predecessorCoreDependency": {
+    "commit": "1caeaef93dc637aa6727004b1c67df9da9661ddb",
+    "tree": "25e0e1aa422d680ef2148b99154bcd3f242ab3de"
+  },
+  "resolvedCoreDependency": {
+    "repository": "Raster-Lab/VoxeliaCore",
+    "url": "https://github.com/Raster-Lab/VoxeliaCore.git",
+    "commit": "15c063e386f2647f2a6d8959e91ef41068739d53",
+    "tree": "4a84d31edb6aad385131330714ad79178db815cb",
+    "requirement": "exact_revision",
+    "packageResolvedOriginHash": "218f16097013a1567878662cca51456f4d33051a4c6ef4012f78e0f065482eaf"
+  },
+  "scope": {
+    "dependencyPinOnly": true,
+    "medicalProductionSourceChanged": false,
+    "medicalTestsChanged": false,
+    "presetIdentityOrPolicyChanged": false,
+    "historicalGovernanceOrCheckerChanged": false,
+    "sourcePaddingOwnershipAdded": false
+  },
+  "patientDerivedMaterialUsed": false,
+  "protectedRealImageMaterialUsed": false,
+  "acceptanceClaim": false,
+  "mainMergeClaim": false,
+  "tagClaim": false,
+  "releaseClaim": false,
+  "clinicalClaim": false,
+  "patientUseClaim": false,
+  "performanceClaim": false
+}

@@ -103,3 +103,18 @@ last internally consistent sealed D92 checker at
 checkout; never rewrite either historical checker to accommodate this
 successor. This candidate makes no main-merge, tag, release, clinical,
 patient-use, product-default or performance claim.
+
+## WLVOI-04A exact Core padding repin
+
+The exact WLVOI-04 candidate `68e1277c0209e805f944588dbe1ffbd53ff5f9d7`,
+tree `0acf64b0411cc5ecc023ff3d6fd8c52b60a5306a`, remains the immutable
+Medical-semantic predecessor. This dependency-only successor repins its sole
+production dependency to exact VoxeliaCore WLVOI-03 commit
+`15c063e386f2647f2a6d8959e91ef41068739d53`, tree
+`4a84d31edb6aad385131330714ad79178db815cb`.
+
+Do not change Medical production source, preset identities, display/material
+policy, tests, historical governance or the predecessor checker. Replay the
+predecessor checker only in a disposable exact-commit checkout. The new Core
+stored-value exclusion implementation is a renderer-neutral compatibility
+addition and does not grant Medical ownership of source padding or parsing.
