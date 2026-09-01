@@ -14,8 +14,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_REVISION = "7927fc3e594046b3db78631fa8f4b1952c799985"
-CORE_SOURCE_LABEL = "canonical_d91_resident_presentation_evidence_main"
+CORE_REVISION = "ddd609577892c95629b98885cc5afd929527b889"
+CORE_SOURCE_LABEL = "canonical_d92_physical_gradient_lighting_main"
 CORE_LICENCE_SHA256 = "744cf02040db2b51c4615804aceb0c8b812f8fc753369615a5d5c240f07bbdcf"
 RESOLVED_ORIGIN_HASH = "08dc57417a2ef7ff314a12c8f5afd030d9e9ba12aaf1efde154209c548a8b7c1"
 D83_ADR_SHA256 = "d7a80f7f20164d71a7faf14430dcff3939425a704e6a1c3f681a4fa6d457ec26"
@@ -130,10 +130,13 @@ def main() -> int:
         d91_adr = (
             ROOT / "Docs/ADR/0006-d91-resident-presentation-evidence-pin.md"
         ).read_text(encoding="utf-8")
+        d92_adr = (
+            ROOT / "Docs/ADR/0007-d92-physical-gradient-lighting-pin.md"
+        ).read_text(encoding="utf-8")
     except (OSError, ValueError, json.JSONDecodeError, subprocess.CalledProcessError) as error:
         record(checks, "CONF-MED-INPUTS", False, type(error).__name__)
         manifest = controlled = requirements = ownership = allowlist = reuse = resolved = {}
-        notice = d83_adr = d86_adr = d87_adr = d91_adr = ""
+        notice = d83_adr = d86_adr = d87_adr = d91_adr = d92_adr = ""
     else:
         record(checks, "CONF-MED-INPUTS", True, "Manifest and governance inputs parsed.")
 
@@ -232,16 +235,25 @@ def main() -> int:
 
     d91_decision_ok = (
         sha256(d91_adr) == D91_ADR_SHA256
-        and CORE_REVISION in d91_adr
-        and CORE_SOURCE_LABEL in d91_adr
-        and "dependency-compatibility" in d91_adr
-        and "No performance" in d91_adr
     )
     record(
         checks,
         "CONF-MED-D91-DECISION",
         d91_decision_ok,
-        "The additive D91 compatibility decision binds the current Core source.",
+        "The D91 predecessor decision remains byte-identical.",
+    )
+
+    d92_decision_ok = (
+        CORE_REVISION in d92_adr
+        and CORE_SOURCE_LABEL in d92_adr
+        and "dependency-compatibility" in d92_adr
+        and "No performance" in d92_adr
+    )
+    record(
+        checks,
+        "CONF-MED-D92-DECISION",
+        d92_decision_ok,
+        "The additive D92 compatibility decision binds the current Core source.",
     )
 
     governance_ok = (
