@@ -36,6 +36,7 @@ public enum MedicalContractError: Error, Equatable, Sendable {
   case incompatibleInputModality(expected: MedicalModality, observed: MedicalModality)
   case incompatibleCoordinateConvention(expected: String, observed: String)
   case explicitCalibrationRequired
+  case invalidWindowLevel
 }
 
 func validateMedicalText(_ value: String, field: MedicalTextField) throws -> String {

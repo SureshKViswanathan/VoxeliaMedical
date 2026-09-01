@@ -273,7 +273,7 @@ def main() -> int:
     record(checks, "CONF-MED-SOURCE", source_ok, "SPDX, platform guards and PH-10 symbol families are present.")
 
     refusal_codes = re.findall(r'\("(VOX-MED-[0-9]{3})"', source_text)
-    refusal_ok = len(refusal_codes) == 14 and len(set(refusal_codes)) == 14
+    refusal_ok = len(refusal_codes) == 15 and len(set(refusal_codes)) == 15
     record(checks, "CONF-MED-REFUSALS", refusal_ok, "Medical refusal identities are complete and unique.")
 
     privacy = (ROOT / "PRIVACY.md").read_text(encoding="utf-8")

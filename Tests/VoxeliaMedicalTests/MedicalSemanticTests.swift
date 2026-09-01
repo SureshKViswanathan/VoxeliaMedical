@@ -190,6 +190,45 @@ final class MedicalSemanticTests: XCTestCase {
     XCTAssertNotEqual(first.contentIdentity, changed.contentIdentity)
   }
 
+  func testBoneWindowLevelDefaultPreservesValidatedBoneTransferFunction() throws {
+    let window = try MedicalBoneWindowLevel.boneDefault
+    let bone = try MedicalPresetLibrary.computedTomographyBone()
+    XCTAssertEqual(window.level, 400)
+    XCTAssertEqual(window.width, 1800)
+    XCTAssertEqual(try window.transferFunction(), bone.transferFunction)
+  }
+
+  func testBoneWindowLevelShiftsAndScalesBoneControlPointsExactly() throws {
+    let adjusted = try MedicalBoneWindowLevel.boneDefault.applying(
+      deltaLevel: 100,
+      deltaWidth: -900
+    )
+    let original = try MedicalPresetLibrary.computedTomographyBone()
+    let transformed = try adjusted.transferFunction()
+    XCTAssertEqual(adjusted.level, 500)
+    XCTAssertEqual(adjusted.width, 900)
+    XCTAssertEqual(transformed.controlPoints.count, original.transferFunction.controlPoints.count)
+    for (output, input) in zip(
+      transformed.controlPoints,
+      original.transferFunction.controlPoints
+    ) {
+      XCTAssertEqual(output.scalar, 500 + (input.scalar - 400) * 0.5, accuracy: 1e-12)
+      XCTAssertEqual(output.value, input.value)
+    }
+  }
+
+  func testBoneWindowLevelRefusesInvalidAndOutOfRangeValues() throws {
+    XCTAssertThrowsError(try MedicalBoneWindowLevel(level: .nan, width: 1800))
+    XCTAssertThrowsError(try MedicalBoneWindowLevel(level: 400, width: 1))
+    XCTAssertThrowsError(try MedicalBoneWindowLevel(level: 400, width: 4096))
+    XCTAssertThrowsError(
+      try MedicalBoneWindowLevel.boneDefault.applying(
+        deltaLevel: .infinity,
+        deltaWidth: 0
+      )
+    )
+  }
+
   func testCTPresetCompatibilityRequiresModalityCoordinateAndExplicitCalibration() throws {
     let preset = try MedicalPresetLibrary.computedTomographySoftTissue()
     let requirement = preset.compatibilityRequirement(
@@ -323,8 +362,8 @@ final class MedicalSemanticTests: XCTestCase {
   }
 
   func testRefusalRegistryIsUniqueAndComplete() {
-    XCTAssertEqual(MedicalRefusalRegistry.all.count, 14)
-    XCTAssertEqual(Set(MedicalRefusalRegistry.all.map(\.code)).count, 14)
+    XCTAssertEqual(MedicalRefusalRegistry.all.count, 15)
+    XCTAssertEqual(Set(MedicalRefusalRegistry.all.map(\.code)).count, 15)
     XCTAssertEqual(
       MedicalRefusalRegistry.identity(for: MedicalContractError.negativeUncertainty)?.code,
       "VOX-MED-003"

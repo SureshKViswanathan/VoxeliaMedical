@@ -40,6 +40,7 @@ public enum MedicalRefusalRegistry {
     ("VOX-MED-012", .safety, "incompatibleInputModality"),
     ("VOX-MED-013", .safety, "incompatibleCoordinateConvention"),
     ("VOX-MED-014", .safety, "explicitCalibrationRequired"),
+    ("VOX-MED-015", .safety, "invalidWindowLevel"),
   ]
 
   public static let all: [VoxeliaRefusalIdentity] = rows.map {
@@ -69,6 +70,7 @@ public enum MedicalRefusalRegistry {
     case .incompatibleInputModality: index = 11
     case .incompatibleCoordinateConvention: index = 12
     case .explicitCalibrationRequired: index = 13
+    case .invalidWindowLevel: index = 14
     }
     return all[index]
   }
