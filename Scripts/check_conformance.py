@@ -14,7 +14,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_REVISION = "264d46b2cedfa10aace3038a0d416bdb93e7be79"
+CORE_REVISION = "a9e8248ddf88110da70a59d08558c221bcd4a9ce"
 CORE_SOURCE_LABEL = "canonical_d93_initial_presentation_evidence_main"
 CORE_LICENCE_SHA256 = "744cf02040db2b51c4615804aceb0c8b812f8fc753369615a5d5c240f07bbdcf"
 RESOLVED_ORIGIN_HASH = "08dc57417a2ef7ff314a12c8f5afd030d9e9ba12aaf1efde154209c548a8b7c1"
