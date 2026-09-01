@@ -68,6 +68,10 @@ public struct MedicalValidationProfile: Hashable, Sendable {
   }
 }
 
+/// Backward-compatible material-only preset facade retained for existing
+/// consumers. Despite its historical name, `transferFunction` is an optional
+/// 3D RGBA/opacity material definition; it is not a scalar window or VOI
+/// mapping. New composition should use `MedicalPresentationPreset`.
 public struct MedicalRenderingPreset: Hashable, Sendable {
   public let identifier: MedicalSemanticIdentifier
   public let contentIdentity: MedicalPresetContentIdentity

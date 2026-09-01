@@ -65,3 +65,41 @@ Run `make verify` before presenting a candidate. The stable commands are:
 
 The commands write sanitised machine-readable results beneath `.build/ph10/`.
 A failed or unavailable check remains failed or blocked.
+
+## WLVOI-04 Medical presentation-ownership successor
+
+The accepted post-PH12 control `WLVOI-2026-09-01-ownership-001`, whose adopted
+architecture is bound to SHA-256
+`643ae389ea0541b12cf5a6eadea58b233fe7d8e6bf47ccfd051a511cc1df7511`,
+authorises the additive WLVOI-04 successor from exact Medical commit
+`58d0809bb12d5120b9fbc8eb4684bf5a5f22628a` and tree
+`166a903ac3fa6784e3e50e6aa867d6703ae933dd`. The sole production dependency is
+the exact Core WLVOI-01/02 candidate commit
+`1caeaef93dc637aa6727004b1c67df9da9661ddb` and tree
+`25e0e1aa422d680ef2148b99154bcd3f242ab3de`.
+
+WLVOI-04 owns versioned Medical Soft Tissue, Bone and Lung scalar-display
+definitions, optional 3D RGBA/opacity material definitions, calibrated
+value-domain and unit requirements, deterministic compatibility statuses and
+reasons, provenance, validation profiles, and resolution into the generic Core
+`ScalarPresentationMapping`. Do not add an unaccepted named preset. Keep the
+Bone reference window at centre 400 and width 1800. Preserve all legacy
+material control points exactly. Medical interaction ranges are guidance for a
+Medical or application convenience type and are never generic Core clamps.
+
+Scalar display/VOI policy and 3D material policy must remain distinct. Medical
+does not parse source attributes, select or persist active presentation state,
+mutate source pixels, recreate residency, implement a renderer, or import UI.
+It returns compatibility and immutable candidate mappings; an application
+selects and Core owns target-scoped active state.
+
+Preserve every historical PH-10 through D93 governance record and checker. The
+entry checker at `58d0809bb12d5120b9fbc8eb4684bf5a5f22628a` is retained
+byte-identically and truthfully qualified: its inherited
+`CONF-MED-D92-DECISION` failure compares D93 Core constants with the immutable
+D92 ADR and is not claimed to pass. The successor conformance gate replays the
+last internally consistent sealed D92 checker at
+`3764790c05121c9a40138cd5e637f1b9eb6bb449` in a disposable `--no-local`
+checkout; never rewrite either historical checker to accommodate this
+successor. This candidate makes no main-merge, tag, release, clinical,
+patient-use, product-default or performance claim.

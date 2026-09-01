@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "post_ph12_wlvoi_medical_api_ownership",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "programmeControlId": "WLVOI-2026-09-01-ownership-001",
+  "recordId": "POST-PH12-WLVOI-MEDICAL-001",
+  "owners": [
+    {
+      "capability": "medical_presentation_identity_and_provenance",
+      "owner": "VoxeliaMedical",
+      "publicTypes": [
+        "MedicalPresetVersion",
+        "MedicalPresentationTextField",
+        "MedicalPresentationContractError",
+        "MedicalPresentationRefusalRegistry",
+        "MedicalPresetProvenance",
+        "MedicalPresentationContentIdentity"
+      ]
+    },
+    {
+      "capability": "medical_scalar_value_compatibility",
+      "owner": "VoxeliaMedical",
+      "publicTypes": [
+        "MedicalScalarValueIdentityLibrary",
+        "MedicalPresetValueRequirement",
+        "MedicalCalibrationAvailability",
+        "MedicalDisplayContext",
+        "MedicalPresetApplicabilityConstraint",
+        "MedicalPresetCompatibilityStatus",
+        "MedicalPresetCompatibilityReasonCode",
+        "MedicalPresetCompatibilityReason",
+        "MedicalPresetCompatibilityResult"
+      ]
+    },
+    {
+      "capability": "medical_display_material_and_presentation_definitions",
+      "owner": "VoxeliaMedical",
+      "publicTypes": [
+        "MedicalDisplayProbe",
+        "MedicalDisplayValidationProfile",
+        "MedicalDisplayPreset",
+        "MedicalVolumeMaterialPreset",
+        "MedicalPresentationPreset",
+        "MedicalPresetResolution",
+        "MedicalPresentationPresetCatalog",
+        "MedicalPresentationPresetLibrary"
+      ]
+    }
+  ],
+  "externalOwnership": {
+    "genericMappingMathematicsAndActiveState": "VoxeliaCore",
+    "sourceAttributeTranslationAndPresentationCandidates": "DICOMAdapter",
+    "selectionInteractionAndUI": "application"
+  },
+  "acceptanceClaim": false,
+  "releaseClaim": false
+}

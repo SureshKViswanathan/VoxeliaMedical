@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "post_ph12_wlvoi_medical_traceability",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "programmeControlId": "WLVOI-2026-09-01-ownership-001",
+  "recordId": "POST-PH12-WLVOI-MEDICAL-001",
+  "tests": [
+    {
+      "id": "WLVOI-MED-T001",
+      "witness": "testCuratedCatalogPublishesOnlyVersionedLungSoftTissueAndBone and testCuratedDisplayWindowsAndAnalyticalProfilesAreExact",
+      "requirements": ["REQ-MED-WLVOI-001", "REQ-MED-WLVOI-002"]
+    },
+    {
+      "id": "WLVOI-MED-T002",
+      "witness": "testOptionalMaterialsPreserveEveryLegacyControlPointAtDefaultWindow",
+      "requirements": ["REQ-MED-WLVOI-001", "REQ-MED-WLVOI-006"]
+    },
+    {
+      "id": "WLVOI-MED-T003",
+      "witness": "testCuratedDisplayWindowsAndAnalyticalProfilesAreExact",
+      "requirements": ["REQ-MED-WLVOI-002"]
+    },
+    {
+      "id": "WLVOI-MED-T004",
+      "witness": "testCompatibilityReturnsAllFiveStatusesWithDeterministicReasons",
+      "requirements": ["REQ-MED-WLVOI-003", "REQ-MED-WLVOI-004"]
+    },
+    {
+      "id": "WLVOI-MED-T005",
+      "witness": "testDomainAndUnitRequirementsIgnoreSourceSpecificProvenance",
+      "requirements": ["REQ-MED-WLVOI-003"]
+    },
+    {
+      "id": "WLVOI-MED-T006",
+      "witness": "testConfirmedConstraintBecomesCompatible",
+      "requirements": ["REQ-MED-WLVOI-004"]
+    },
+    {
+      "id": "WLVOI-MED-T007",
+      "witness": "testResolutionProducesGenericCoreMappingOnlyWhenCompatible",
+      "requirements": ["REQ-MED-WLVOI-005"]
+    },
+    {
+      "id": "WLVOI-MED-T008",
+      "witness": "legacy MedicalSemanticTests remain passing without modification",
+      "requirements": ["REQ-MED-WLVOI-006"]
+    },
+    {
+      "id": "WLVOI-MED-T009",
+      "witness": "testBoneGuidanceResolvesSeparateDisplayAndMaterialWithoutCoreClamping",
+      "requirements": ["REQ-MED-WLVOI-006"]
+    },
+    {
+      "id": "WLVOI-MED-T010",
+      "witness": "testPresentationDefinitionRefusalsAreStableAndFailClosed and successor boundary mutation tests",
+      "requirements": ["REQ-MED-WLVOI-007"]
+    },
+    {
+      "id": "WLVOI-MED-CONFORMANCE",
+      "witness": "Scripts/check_wlvoi_medical.py conformance",
+      "requirements": ["REQ-MED-WLVOI-007"]
+    },
+    {
+      "id": "WLVOI-MED-HISTORICAL",
+      "witness": "current-main checker byte qualification plus exact D92 checker replay in a disposable no-local checkout",
+      "requirements": ["REQ-MED-WLVOI-007"]
+    }
+  ],
+  "acceptanceClaim": false,
+  "releaseClaim": false
+}

@@ -29,6 +29,15 @@ licensed under MIT and tested against explicit synthetic tissue-intent probes.
 Engineering lessons from OneRender and OneRenderV2 are recorded as knowledge
 reuse without a source or runtime dependency.
 
+The additive WLVOI-04 successor publishes versioned Lung, Soft Tissue and Bone
+scalar display presets separately from their optional 3D RGBA/opacity
+materials. Compatibility is evaluated against explicit modality, calibrated
+value-domain, unit and calibration context and returns one of five typed states
+with deterministic reasons. Compatible definitions resolve into a generic
+Core `ScalarPresentationMapping`; Medical never owns the active selection.
+Legacy `MedicalRenderingPreset` material APIs and `MedicalBoneWindowLevel`
+remain source-compatible.
+
 Run `make verify` for the complete local gate. Sanitised results are written
 below `.build/ph10/` and are not committed.
 

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "post_ph12_wlvoi_medical_refusal_registry",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "programmeControlId": "WLVOI-2026-09-01-ownership-001",
+  "recordId": "POST-PH12-WLVOI-MEDICAL-001",
+  "entries": [
+    {"code": "VOX-MEDP-001", "severity": "operational", "type": "MedicalPresentationContractError", "case": "invalidPresetVersion"},
+    {"code": "VOX-MEDP-002", "severity": "operational", "type": "MedicalPresentationContractError", "case": "invalidText"},
+    {"code": "VOX-MEDP-003", "severity": "safety", "type": "MedicalPresentationContractError", "case": "invalidDisplayProbe"},
+    {"code": "VOX-MEDP-004", "severity": "operational", "type": "MedicalPresentationContractError", "case": "duplicateApplicabilityConstraint"},
+    {"code": "VOX-MEDP-005", "severity": "safety", "type": "MedicalPresentationContractError", "case": "incompatiblePresentationComponents"},
+    {"code": "VOX-MEDP-006", "severity": "safety", "type": "MedicalPresentationContractError", "case": "missingResolvedMaterial"}
+  ],
+  "historicalVoxMedRegistryChanged": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false
+}

@@ -2,8 +2,9 @@
 
 import VoxeliaRendering
 
-/// A Bone-only CT window/level adjustment over the validated Medical Bone
-/// transfer function. Level and width are expressed in calibrated HU.
+/// A Bone-only CT interaction-guidance value expressed in calibrated HU.
+/// These Medical ranges bound this convenience interaction model; they are
+/// not generic Core limits and Core does not clamp windows to a source range.
 public struct MedicalBoneWindowLevel: Hashable, Sendable {
   public static let defaultLevel = 400.0
   public static let defaultWidth = 1800.0
@@ -37,20 +38,42 @@ public struct MedicalBoneWindowLevel: Hashable, Sendable {
     return try Self(level: level + deltaLevel, width: width + deltaWidth)
   }
 
-  /// Shifts and scales the exact Medical Bone control-point domain. The
-  /// default W/L therefore reproduces the validated Bone preset byte-for-byte.
+  /// Resolves the scalar display window separately from the optional 3D
+  /// material definition.
+  public func displayMapping() throws -> ScalarDisplayMapping {
+    .window(
+      try WindowMapping(
+        centre: level,
+        width: width,
+        function: .linearExact
+      )
+    )
+  }
+
+  /// Resolves the complete immutable Core presentation mapping without owning
+  /// active selection, source bytes, residency, or renderer state.
+  public func presentationMapping() throws -> ScalarPresentationMapping {
+    let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
+    guard let material = bone.material else {
+      throw MedicalPresentationContractError.missingResolvedMaterial
+    }
+    return try ScalarPresentationMapping(
+      displayMapping: displayMapping(),
+      materialMapping: material.coreMapping(),
+      origin: PresentationMappingOrigin(
+        classification: .userDefined,
+        provenance: bone.display.provenance.coreIdentity
+      ),
+      fidelity: .exact
+    )
+  }
+
+  /// Backward-compatible material-only facade. New composition code should
+  /// retain `presentationMapping()` so the scalar window and RGBA material do
+  /// not become semantically conflated.
   public func transferFunction() throws -> RenderTransferFunction {
-    let bone = try MedicalPresetLibrary.computedTomographyBone()
-    let scale = width / Self.defaultWidth
-    let transformed = try bone.transferFunction.controlPoints.map { point in
-      let scalar = level + (point.scalar - Self.defaultLevel) * scale
-      guard scalar.isFinite else { throw MedicalContractError.invalidWindowLevel }
-      return RenderTransferControlPoint(scalar: scalar, value: point.value)
-    }
-    do {
-      return try RenderTransferFunction(controlPoints: transformed)
-    } catch {
-      throw MedicalContractError.invalidWindowLevel
-    }
+    guard let transferFunction = try presentationMapping().resolvedMaterialTransferFunction()
+    else { throw MedicalPresentationContractError.missingResolvedMaterial }
+    return transferFunction
   }
 }

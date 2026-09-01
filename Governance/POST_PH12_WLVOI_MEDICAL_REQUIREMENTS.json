@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "post_ph12_wlvoi_medical_requirements",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "programmeControlId": "WLVOI-2026-09-01-ownership-001",
+  "recordId": "POST-PH12-WLVOI-MEDICAL-001",
+  "requirements": [
+    {
+      "id": "REQ-MED-WLVOI-001",
+      "statement": "Represent medically named scalar display mappings separately from optional 3D RGBA and opacity material mappings.",
+      "truthState": "implemented",
+      "verification": ["WLVOI-MED-T001", "WLVOI-MED-T002"]
+    },
+    {
+      "id": "REQ-MED-WLVOI-002",
+      "statement": "Publish deterministic version 1.0.0 Lung, Soft Tissue and Bone CT presentation definitions without inventing another named preset; preserve the Bone reference window at centre 400 and width 1800.",
+      "truthState": "implemented",
+      "verification": ["WLVOI-MED-T001", "WLVOI-MED-T003"]
+    },
+    {
+      "id": "REQ-MED-WLVOI-003",
+      "statement": "Require an explicit CT Hounsfield calibrated value-domain and unit identity under the governed cross-ring seed contract while excluding source-specific provenance from compatibility equality.",
+      "truthState": "implemented",
+      "verification": ["WLVOI-MED-T004", "WLVOI-MED-T005"]
+    },
+    {
+      "id": "REQ-MED-WLVOI-004",
+      "statement": "Return exactly the five deterministic compatibility statuses and typed ordered reasons without parsing source attributes or selecting an active mapping.",
+      "truthState": "implemented",
+      "verification": ["WLVOI-MED-T004", "WLVOI-MED-T006"]
+    },
+    {
+      "id": "REQ-MED-WLVOI-005",
+      "statement": "Resolve compatible Medical definitions into a generic immutable Core ScalarPresentationMapping with catalogue provenance and exact fidelity, and return no mapping for incompatible input.",
+      "truthState": "implemented",
+      "verification": ["WLVOI-MED-T007"]
+    },
+    {
+      "id": "REQ-MED-WLVOI-006",
+      "statement": "Preserve every existing material control point and legacy MedicalRenderingPreset and MedicalBoneWindowLevel call surface while adapting Bone windowing to the separated Core mapping model.",
+      "truthState": "implemented",
+      "verification": ["WLVOI-MED-T002", "WLVOI-MED-T008", "WLVOI-MED-T009"]
+    },
+    {
+      "id": "REQ-MED-WLVOI-007",
+      "statement": "Retain Medical repository boundaries, stable successor refusals and synthetic-only tests; qualify the inherited current-main checker drift and replay the last internally consistent D92 historical checker without rewriting sealed governance or checkers.",
+      "truthState": "implemented",
+      "verification": ["WLVOI-MED-T010", "WLVOI-MED-CONFORMANCE", "WLVOI-MED-HISTORICAL"]
+    }
+  ],
+  "acceptanceClaim": false,
+  "releaseClaim": false
+}

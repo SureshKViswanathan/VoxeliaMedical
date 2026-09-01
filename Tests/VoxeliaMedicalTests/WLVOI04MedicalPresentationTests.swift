@@ -1,0 +1,315 @@
+// SPDX-License-Identifier: MIT
+
+import VoxeliaCore
+import VoxeliaRendering
+import XCTest
+
+@testable import VoxeliaMedical
+
+final class WLVOI04MedicalPresentationTests: XCTestCase {
+  func testCuratedCatalogPublishesOnlyVersionedLungSoftTissueAndBone() throws {
+    let catalog = try MedicalPresentationPresetCatalog.computedTomography
+    XCTAssertEqual(
+      catalog.presets.map(\.identifier.rawValue),
+      ["preset.ct.lung", "preset.ct.soft-tissue", "preset.ct.bone"]
+    )
+    XCTAssertEqual(catalog.presets.map(\.display.displayName), ["Lung", "Soft Tissue", "Bone"])
+    XCTAssertTrue(catalog.presets.allSatisfy { $0.version.description == "1.0.0" })
+    XCTAssertEqual(Set(catalog.presets.map(\.contentIdentity.digest)).count, 3)
+  }
+
+  func testCuratedDisplayWindowsAndAnalyticalProfilesAreExact() throws {
+    let expected: [(MedicalPresentationPreset, Double, Double)] = [
+      (try MedicalPresentationPresetLibrary.computedTomographyLung(), -600, 1500),
+      (try MedicalPresentationPresetLibrary.computedTomographySoftTissue(), 40, 400),
+      (try MedicalPresentationPresetLibrary.computedTomographyBone(), 400, 1800),
+    ]
+    for (preset, centre, width) in expected {
+      guard case .window(let window) = preset.display.mapping else {
+        return XCTFail("Curated CT display mapping must remain a window.")
+      }
+      XCTAssertEqual(window.centre, centre)
+      XCTAssertEqual(window.width, width)
+      XCTAssertEqual(window.function, .linearExact)
+      XCTAssertTrue(try preset.display.validateMapping().isEmpty)
+      XCTAssertEqual(try window.apply(to: centre - width / 2), 0, accuracy: 1e-12)
+      XCTAssertEqual(try window.apply(to: centre), 0.5, accuracy: 1e-12)
+      XCTAssertEqual(try window.apply(to: centre + width / 2), 1, accuracy: 1e-12)
+    }
+  }
+
+  func testOptionalMaterialsPreserveEveryLegacyControlPointAtDefaultWindow() throws {
+    let pairs = [
+      (
+        try MedicalPresentationPresetLibrary.computedTomographyLung(),
+        try MedicalPresetLibrary.computedTomographyLung()
+      ),
+      (
+        try MedicalPresentationPresetLibrary.computedTomographySoftTissue(),
+        try MedicalPresetLibrary.computedTomographySoftTissue()
+      ),
+      (
+        try MedicalPresentationPresetLibrary.computedTomographyBone(),
+        try MedicalPresetLibrary.computedTomographyBone()
+      ),
+    ]
+    let context = try compatibleContext()
+    for (presentation, legacy) in pairs {
+      XCTAssertEqual(presentation.material?.transferFunction, legacy.transferFunction)
+      XCTAssertTrue(try presentation.material?.validateIntent().isEmpty == true)
+      let resolution = try presentation.resolve(in: context)
+      XCTAssertEqual(
+        try resolution.mapping?.resolvedMaterialTransferFunction(),
+        legacy.transferFunction
+      )
+    }
+  }
+
+  func testCompatibilityReturnsAllFiveStatusesWithDeterministicReasons() throws {
+    let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
+
+    let compatible = try bone.compatibility(in: compatibleContext())
+    XCTAssertEqual(compatible.status, .compatible)
+    XCTAssertTrue(compatible.reasons.isEmpty)
+
+    let constraint = try MedicalPresetApplicabilityConstraint(
+      identifier: MedicalSemanticIdentifier("context.synthetic.confirmed"),
+      reason: "The synthetic applicability condition must be confirmed by the host."
+    )
+    let constrainedDisplay = try MedicalDisplayPreset(
+      identifier: bone.display.identifier,
+      version: bone.display.version,
+      displayName: bone.display.displayName,
+      intendedMeaning: bone.display.intendedMeaning,
+      modalityProfile: bone.display.modalityProfile,
+      valueRequirement: bone.display.valueRequirement,
+      mapping: bone.display.mapping,
+      provenance: bone.display.provenance,
+      validationProfile: bone.display.validationProfile,
+      applicabilityConstraints: [constraint]
+    )
+    let constrained = try constrainedDisplay.compatibility(in: compatibleContext())
+    XCTAssertEqual(constrained.status, .compatibleWithConstraints)
+    XCTAssertEqual(constrained.reasons.map(\.code), [.applicabilityConstraintUnconfirmed])
+    XCTAssertEqual(constrained.reasons.map(\.constraintIdentifier), [constraint.identifier])
+
+    let unsupported = try bone.compatibility(
+      in: MedicalDisplayContext(
+        modality: .magneticResonance,
+        valueDomain: otherValueDomain(),
+        calibrationAvailability: .available(explicitCalibration())
+      )
+    )
+    XCTAssertEqual(unsupported.status, .unsupportedValueDomain)
+    XCTAssertEqual(
+      unsupported.reasons.map(\.code),
+      [.modalityMismatch, .valueDomainMismatch, .unitMismatch]
+    )
+
+    let insufficient = try bone.compatibility(
+      in: MedicalDisplayContext(
+        modality: nil,
+        valueDomain: nil,
+        calibrationAvailability: .unavailable
+      )
+    )
+    XCTAssertEqual(insufficient.status, .insufficientMetadata)
+    XCTAssertEqual(insufficient.reasons.map(\.code), [.modalityMissing, .valueDomainMissing])
+
+    let unavailable = try bone.compatibility(
+      in: MedicalDisplayContext(
+        modality: .computedTomography,
+        valueDomain: try valueDomain(),
+        calibrationAvailability: .ambiguous
+      )
+    )
+    XCTAssertEqual(unavailable.status, .unavailableCalibration)
+    XCTAssertEqual(unavailable.reasons.map(\.code), [.calibrationAmbiguous])
+  }
+
+  func testConfirmedConstraintBecomesCompatible() throws {
+    let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
+    let constraint = try MedicalPresetApplicabilityConstraint(
+      identifier: MedicalSemanticIdentifier("context.synthetic.confirmed"),
+      reason: "Synthetic constraint."
+    )
+    let display = try MedicalDisplayPreset(
+      identifier: bone.display.identifier,
+      version: bone.display.version,
+      displayName: bone.display.displayName,
+      intendedMeaning: bone.display.intendedMeaning,
+      modalityProfile: bone.display.modalityProfile,
+      valueRequirement: bone.display.valueRequirement,
+      mapping: bone.display.mapping,
+      provenance: bone.display.provenance,
+      validationProfile: bone.display.validationProfile,
+      applicabilityConstraints: [constraint]
+    )
+    let context = MedicalDisplayContext(
+      modality: .computedTomography,
+      valueDomain: try valueDomain(),
+      calibrationAvailability: .available(explicitCalibration()),
+      confirmedApplicability: [constraint.identifier, constraint.identifier]
+    )
+    let result = try display.compatibility(in: context)
+    XCTAssertEqual(result.status, .compatible)
+    XCTAssertTrue(result.reasons.isEmpty)
+    XCTAssertEqual(context.confirmedApplicability, [constraint.identifier])
+  }
+
+  func testResolutionProducesGenericCoreMappingOnlyWhenCompatible() throws {
+    let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
+    let accepted = try bone.resolve(in: compatibleContext())
+    XCTAssertTrue(accepted.compatibility.isResolvable)
+    XCTAssertNotNil(accepted.mapping)
+    XCTAssertEqual(accepted.mapping?.origin.classification, .catalogueDefined)
+    XCTAssertEqual(accepted.mapping?.fidelity, .exact)
+    XCTAssertEqual(accepted.mapping?.window?.centre, 400)
+    XCTAssertEqual(accepted.mapping?.window?.width, 1800)
+
+    let refused = try bone.resolve(
+      in: MedicalDisplayContext(
+        modality: .computedTomography,
+        valueDomain: try valueDomain(),
+        calibrationAvailability: .unavailable
+      )
+    )
+    XCTAssertEqual(refused.compatibility.status, .unavailableCalibration)
+    XCTAssertNil(refused.mapping)
+  }
+
+  func testDomainAndUnitRequirementsIgnoreSourceSpecificProvenance() throws {
+    let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
+    let first = try bone.compatibility(
+      in: MedicalDisplayContext(
+        modality: .computedTomography,
+        valueDomain: valueDomain(provenanceSeed: "source-a"),
+        calibrationAvailability: .available(explicitCalibration())
+      )
+    )
+    let second = try bone.compatibility(
+      in: MedicalDisplayContext(
+        modality: .computedTomography,
+        valueDomain: valueDomain(provenanceSeed: "source-b"),
+        calibrationAvailability: .available(explicitCalibration())
+      )
+    )
+    XCTAssertEqual(first.status, .compatible)
+    XCTAssertEqual(second.status, .compatible)
+  }
+
+  func testBoneGuidanceResolvesSeparateDisplayAndMaterialWithoutCoreClamping() throws {
+    let adjusted = try MedicalBoneWindowLevel(level: 500, width: 900)
+    let presentation = try adjusted.presentationMapping()
+    XCTAssertEqual(presentation.window?.centre, 500)
+    XCTAssertEqual(presentation.window?.width, 900)
+    XCTAssertEqual(presentation.origin.classification, .userDefined)
+    let material = try XCTUnwrap(presentation.resolvedMaterialTransferFunction())
+    let original = try MedicalPresetLibrary.computedTomographyBone().transferFunction
+    for (resolved, reference) in zip(material.controlPoints, original.controlPoints) {
+      XCTAssertEqual(resolved.scalar, 500 + (reference.scalar - 400) * 0.5, accuracy: 1e-12)
+      XCTAssertEqual(resolved.value, reference.value)
+    }
+  }
+
+  func testContentIdentityIsDeterministicAndDefinitionSensitive() throws {
+    let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
+    let repeated = try MedicalPresentationPresetLibrary.computedTomographyBone()
+    XCTAssertEqual(bone.contentIdentity, repeated.contentIdentity)
+    XCTAssertEqual(bone.display.provenance, repeated.display.provenance)
+
+    let renamed = try MedicalDisplayPreset(
+      identifier: bone.display.identifier,
+      version: bone.display.version,
+      displayName: "Bone synthetic identity mutation",
+      intendedMeaning: bone.display.intendedMeaning,
+      modalityProfile: bone.display.modalityProfile,
+      valueRequirement: bone.display.valueRequirement,
+      mapping: bone.display.mapping,
+      provenance: bone.display.provenance,
+      validationProfile: bone.display.validationProfile
+    )
+    XCTAssertNotEqual(bone.display.contentIdentity, renamed.contentIdentity)
+  }
+
+  func testPresentationDefinitionRefusalsAreStableAndFailClosed() throws {
+    XCTAssertEqual(MedicalPresentationRefusalRegistry.all.count, 6)
+    XCTAssertEqual(Set(MedicalPresentationRefusalRegistry.all.map(\.code)).count, 6)
+    XCTAssertEqual(
+      MedicalPresentationRefusalRegistry.identity(for: .invalidDisplayProbe).code,
+      "VOX-MEDP-003"
+    )
+    XCTAssertThrowsError(
+      try MedicalDisplayProbe(
+        label: "invalid",
+        calibratedScalar: 0,
+        expectedOutput: 2,
+        tolerance: 0
+      )
+    )
+
+    let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
+    let duplicate = try MedicalPresetApplicabilityConstraint(
+      identifier: MedicalSemanticIdentifier("context.synthetic.duplicate"),
+      reason: "Synthetic duplicate constraint."
+    )
+    XCTAssertThrowsError(
+      try MedicalDisplayPreset(
+        identifier: bone.display.identifier,
+        version: bone.display.version,
+        displayName: bone.display.displayName,
+        intendedMeaning: bone.display.intendedMeaning,
+        modalityProfile: bone.display.modalityProfile,
+        valueRequirement: bone.display.valueRequirement,
+        mapping: bone.display.mapping,
+        provenance: bone.display.provenance,
+        validationProfile: bone.display.validationProfile,
+        applicabilityConstraints: [duplicate, duplicate]
+      )
+    )
+  }
+
+  private func compatibleContext() throws -> MedicalDisplayContext {
+    MedicalDisplayContext(
+      modality: .computedTomography,
+      valueDomain: try valueDomain(),
+      calibrationAvailability: .available(explicitCalibration())
+    )
+  }
+
+  private func explicitCalibration() -> MedicalCalibrationProvenance {
+    MedicalCalibrationProvenance(slope: .explicit, intercept: .explicit)
+  }
+
+  private func valueDomain(
+    provenanceSeed: String = "synthetic-source"
+  ) throws -> ScalarValueDomainDescriptor {
+    let provenance = try ScalarProvenanceIdentity(
+      opaqueIdentity: VoxeliaOpaqueIdentity(
+        domain: VoxeliaDigestDomain("voxelia.medical.tests.scalar-provenance.v1"),
+        canonicalPayload: Array(provenanceSeed.utf8)
+      )
+    )
+    return try MedicalScalarValueIdentityLibrary.computedTomographyHounsfieldDescriptor(
+      provenance: provenance
+    )
+  }
+
+  private func otherValueDomain() throws -> ScalarValueDomainDescriptor {
+    try ScalarValueDomainDescriptor(
+      identity: ScalarValueDomainIdentity(
+        opaqueIdentity: VoxeliaOpaqueIdentity(
+          domain: VoxeliaDigestDomain("voxelia.medical.tests.other-domain.v1"),
+          canonicalPayload: [1]
+        )
+      ),
+      unit: ScalarUnitIdentity(
+        opaqueIdentity: VoxeliaOpaqueIdentity(
+          domain: VoxeliaDigestDomain("voxelia.medical.tests.other-unit.v1"),
+          canonicalPayload: [2]
+        )
+      ),
+      provenance: nil
+    )
+  }
+}

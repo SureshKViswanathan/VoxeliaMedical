@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "post_ph12_wlvoi_medical_governance",
+  "repository": "Raster-Lab/VoxeliaMedical",
+  "programmeControlId": "WLVOI-2026-09-01-ownership-001",
+  "recordId": "POST-PH12-WLVOI-MEDICAL-001",
+  "architecture": {
+    "sourceIdentifier": "VOXELIA-ARCH-WLVOI-001",
+    "sourceSha256": "3dc6634b6ae59215b23e5044c5428a9e35918fddfba533e4f8799c48dcd90d31",
+    "adoptedVersion": "0.2.0",
+    "adoptedSha256": "643ae389ea0541b12cf5a6eadea58b233fe7d8e6bf47ccfd051a511cc1df7511"
+  },
+  "entryBase": {
+    "commit": "58d0809bb12d5120b9fbc8eb4684bf5a5f22628a",
+    "tree": "166a903ac3fa6784e3e50e6aa867d6703ae933dd"
+  },
+  "coreDependency": {
+    "repository": "Raster-Lab/VoxeliaCore",
+    "commit": "1caeaef93dc637aa6727004b1c67df9da9661ddb",
+    "tree": "25e0e1aa422d680ef2148b99154bcd3f242ab3de",
+    "branch": "codex/wlvoi-core",
+    "requirement": "exact_revision"
+  },
+  "sharedScalarValueIdentityContract": {
+    "contractVersion": "1.0.0",
+    "computedTomographyHounsfieldDomainOpaqueDomain": "voxelia.scalar-domain.standard.v1",
+    "computedTomographyHounsfieldDomainSeed": "voxelia.standard.scalar-domain.ct-hounsfield.v1",
+    "hounsfieldUnitOpaqueDomain": "voxelia.scalar-unit.standard.v1",
+    "hounsfieldUnitSeed": "voxelia.standard.scalar-unit.ucum-hounsfield.v1",
+    "comparisonIncludes": [
+      "domain_identity",
+      "unit_identity"
+    ],
+    "comparisonExcludes": [
+      "source_specific_provenance"
+    ],
+    "crossRingQualificationRequired": true
+  },
+  "scope": {
+    "versionedMedicalDisplayPresets": [
+      "Lung",
+      "Soft Tissue",
+      "Bone"
+    ],
+    "unacceptedNamedPresetAdded": false,
+    "displayAndMaterialSemanticsSeparated": true,
+    "optionalThreeDimensionalRGBAMaterials": true,
+    "legacyMaterialControlPointsPreserved": true,
+    "boneReferenceWindow": {
+      "centre": 400.0,
+      "width": 1800.0
+    },
+    "compatibilityStatuses": [
+      "compatible",
+      "compatibleWithConstraints",
+      "unsupportedValueDomain",
+      "insufficientMetadata",
+      "unavailableCalibration"
+    ],
+    "compatibilityReasonsDeterministic": true,
+    "coreScalarPresentationResolution": true,
+    "medicalOwnsActivePresentationState": false,
+    "sourceParsingAdded": false,
+    "rendererImplementationAdded": false,
+    "uiOrApplicationDependencyAdded": false
+  },
+  "historicalClosure": {
+    "historicalD92Commit": "3764790c05121c9a40138cd5e637f1b9eb6bb449",
+    "historicalD92Tree": "80857e387d8e34b5e4806beeb7739e37eb27fd7a",
+    "historicalD92ConformanceCheckerSha256": "7252a658ec18e3e5c348fb6d2cc1c3218fb846bf5a3fc2115eb510f25b072294",
+    "replayMode": "disposable_no_local_detached_exact_commit",
+    "historicalCheckerRewritten": false
+  },
+  "currentMainQualification": {
+    "commit": "58d0809bb12d5120b9fbc8eb4684bf5a5f22628a",
+    "tree": "166a903ac3fa6784e3e50e6aa867d6703ae933dd",
+    "entryConformanceCheckerSha256": "6ec163efad3d4537d0db4e6c0a704aceae2e105906abb4f51a3cebc68d6d40f5",
+    "inheritedCheckerFinding": "CONF-MED-D92-DECISION",
+    "cause": "D93 Core constants are compared with the immutable D92 compatibility ADR",
+    "productionContractFailure": false,
+    "entryCheckerRewritten": false
+  },
+  "patientDerivedMaterialUsed": false,
+  "protectedRealImageMaterialUsed": false,
+  "acceptanceClaim": false,
+  "mainMergeClaim": false,
+  "tagClaim": false,
+  "releaseClaim": false,
+  "clinicalClaim": false,
+  "patientUseClaim": false,
+  "productDefaultClaim": false,
+  "performanceClaim": false
+}
