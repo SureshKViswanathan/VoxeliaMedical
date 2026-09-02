@@ -12,12 +12,19 @@
     "sha256": "22399329a81e7a6361db3b36c86ca05b862828cffdeb7fc57430a18f0f54c9ba"
   },
   "phase": "PH-10",
-  "truthState": "candidate_implementation",
+  "truthState": "candidate_implementation_cross_repository_reconciliation_in_progress_not_accepted",
   "scope": "medical_semantics_algorithms_presets_findings_and_qualification",
   "canonicalValidation": {
     "url": "https://github.com/Raster-Lab/VoxeliaValidation.git",
     "acceptedCommit": "535b14823eb6da897f05c79bab15d28aa464bfdb",
-    "phase": "PH-09"
+    "phase": "PH-09",
+    "historical": true
+  },
+  "currentCrossRepositoryGate": {
+    "activity": "VOXELIA-XREPO-GATE-001 v0.1.0",
+    "entryOwnerSet": "Raster-Lab/VoxeliaValidation:Programme/VOXELIA_CURRENT_OWNER_SET_ENTRY_v0.1.0.json",
+    "currentOwnerSetQualified": false,
+    "macOSOnlyExecutionScope": true
   },
   "applicableRequirementNamespaces": ["REQ-MED-PH10"],
   "applicableAPINamespaces": ["API-MED"],
@@ -26,8 +33,8 @@
       "repository": "Raster-Lab/VoxeliaCore",
       "url": "https://github.com/Raster-Lab/VoxeliaCore.git",
       "requirement": "revision",
-      "revision": "a9e8248ddf88110da70a59d08558c221bcd4a9ce",
-      "truthState": "canonical_d93_initial_presentation_evidence_main"
+      "revision": "20cb272ac9262976d05a5b9f23f47385435ae63d",
+      "truthState": "current_main_dependency_entry_not_cross_repository_qualified_not_accepted"
     }
   ],
   "externalDependencies": []
