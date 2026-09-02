@@ -7,15 +7,18 @@ import XCTest
 @testable import VoxeliaMedical
 
 final class WLVOI04MedicalPresentationTests: XCTestCase {
-  func testCuratedCatalogPublishesOnlyVersionedLungSoftTissueAndBone() throws {
+  func testCuratedCatalogPublishesVersionedLungSoftTissueBoneAndBrain() throws {
     let catalog = try MedicalPresentationPresetCatalog.computedTomography
     XCTAssertEqual(
       catalog.presets.map(\.identifier.rawValue),
-      ["preset.ct.lung", "preset.ct.soft-tissue", "preset.ct.bone"]
+      ["preset.ct.lung", "preset.ct.soft-tissue", "preset.ct.bone", "preset.ct.brain"]
     )
-    XCTAssertEqual(catalog.presets.map(\.display.displayName), ["Lung", "Soft Tissue", "Bone"])
+    XCTAssertEqual(
+      catalog.presets.map(\.display.displayName),
+      ["Lung", "Soft Tissue", "Bone", "Brain"]
+    )
     XCTAssertTrue(catalog.presets.allSatisfy { $0.version.description == "1.0.0" })
-    XCTAssertEqual(Set(catalog.presets.map(\.contentIdentity.digest)).count, 3)
+    XCTAssertEqual(Set(catalog.presets.map(\.contentIdentity.digest)).count, 4)
   }
 
   func testCuratedDisplayWindowsAndAnalyticalProfilesAreExact() throws {
@@ -23,6 +26,7 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
       (try MedicalPresentationPresetLibrary.computedTomographyLung(), -600, 1500),
       (try MedicalPresentationPresetLibrary.computedTomographySoftTissue(), 40, 400),
       (try MedicalPresentationPresetLibrary.computedTomographyBone(), 400, 1800),
+      (try MedicalPresentationPresetLibrary.computedTomographyBrain(), 40, 80),
     ]
     for (preset, centre, width) in expected {
       guard case .window(let window) = preset.display.mapping else {
@@ -36,6 +40,21 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
       XCTAssertEqual(try window.apply(to: centre), 0.5, accuracy: 1e-12)
       XCTAssertEqual(try window.apply(to: centre + width / 2), 1, accuracy: 1e-12)
     }
+  }
+
+  func testBrainIsAnExactDisplayPresetWithoutAnInferredVolumeMaterial() throws {
+    let brain = try MedicalPresentationPresetLibrary.computedTomographyBrain()
+    XCTAssertEqual(brain.identifier.rawValue, "preset.ct.brain")
+    XCTAssertEqual(brain.display.displayName, "Brain")
+    XCTAssertNil(brain.material)
+    XCTAssertEqual(brain.display.provenance.attribution.author, "Raster Images India Private Ltd")
+    XCTAssertEqual(brain.display.provenance.attribution.licenceIdentifier, "MIT")
+    XCTAssertTrue(try brain.display.validateMapping().isEmpty)
+
+    let resolution = try brain.resolve(in: compatibleContext())
+    XCTAssertTrue(resolution.compatibility.isResolvable)
+    XCTAssertNotNil(resolution.mapping)
+    XCTAssertNil(resolution.mapping?.materialMapping)
   }
 
   func testOptionalMaterialsPreserveEveryLegacyControlPointAtDefaultWindow() throws {

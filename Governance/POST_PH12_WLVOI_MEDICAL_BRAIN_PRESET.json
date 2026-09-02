@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "programmeControlId": "WLVOI-2026-09-01-ownership-001",
+  "recordId": "POST-PH12-WLVOI-MEDICAL-BRAIN-001",
+  "followOnItem": "WLVOI-FOLLOW-005",
+  "entryBase": {
+    "commit": "5d6833efcd19f487a7b5c2c2a9af99f1b04556ad",
+    "tree": "e5fc76d5478da92d23cb1c8a861bfe356b043c21"
+  },
+  "preset": {
+    "identifier": "preset.ct.brain",
+    "version": "1.0.0",
+    "displayName": "Brain",
+    "modality": "computedTomography",
+    "valueDomain": "calibratedHounsfield",
+    "mapping": {
+      "kind": "window",
+      "centre": 40,
+      "width": 80,
+      "function": "linearExact"
+    },
+    "material": null,
+    "author": "Raster Images India Private Ltd",
+    "licenceIdentifier": "MIT"
+  },
+  "boundary": {
+    "medicalOwnsNamedPolicy": true,
+    "coreOwnsGenericMappingAndActiveState": true,
+    "adapterParsesNoMedicalPreset": true,
+    "applicationOwnsSelection": true,
+    "sourcePixelsMutated": false,
+    "volumeMaterialInferred": false
+  },
+  "verificationProfile": {
+    "syntheticAnalyticalProbes": [
+      {"scalar": 0, "expectedOutput": 0},
+      {"scalar": 40, "expectedOutput": 0.5},
+      {"scalar": 80, "expectedOutput": 1}
+    ],
+    "predecessorReplayRequired": true,
+    "freshCloneRequired": true
+  },
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "clinicalClaim": false,
+  "patientUseClaim": false
+}

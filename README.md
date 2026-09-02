@@ -29,12 +29,14 @@ licensed under MIT and tested against explicit synthetic tissue-intent probes.
 Engineering lessons from OneRender and OneRenderV2 are recorded as knowledge
 reuse without a source or runtime dependency.
 
-The additive WLVOI-04 successor publishes versioned Lung, Soft Tissue and Bone
-scalar display presets separately from their optional 3D RGBA/opacity
+The additive WLVOI-04 successor publishes versioned Lung, Soft Tissue, Bone and
+Brain scalar display presets separately from their optional 3D RGBA/opacity
 materials. Compatibility is evaluated against explicit modality, calibrated
 value-domain, unit and calibration context and returns one of five typed states
-with deterministic reasons. Compatible definitions resolve into a generic
-Core `ScalarPresentationMapping`; Medical never owns the active selection.
+with deterministic reasons. Compatible definitions resolve into a generic Core
+`ScalarPresentationMapping`; Medical never owns the active selection.
+Brain is intentionally display-only (centre 40, width 80, linear-exact); no 3D
+material is inferred or silently borrowed from another preset.
 Legacy `MedicalRenderingPreset` material APIs and `MedicalBoneWindowLevel`
 remain source-compatible.
 

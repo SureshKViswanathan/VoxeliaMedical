@@ -369,6 +369,7 @@ public struct MedicalPresentationPresetCatalog: Hashable, Sendable {
         MedicalPresentationPresetLibrary.computedTomographyLung(),
         MedicalPresentationPresetLibrary.computedTomographySoftTissue(),
         MedicalPresentationPresetLibrary.computedTomographyBone(),
+        MedicalPresentationPresetLibrary.computedTomographyBrain(),
       ])
     }
   }
@@ -402,6 +403,55 @@ public enum MedicalPresentationPresetLibrary {
       centre: MedicalBoneWindowLevel.defaultLevel,
       width: MedicalBoneWindowLevel.defaultWidth,
       legacyMaterial: MedicalPresetLibrary.computedTomographyBone()
+    )
+  }
+
+  /// A scalar-display-only head window. No volume material is inferred: a
+  /// renderer or product may compose a separately qualified material policy.
+  public static func computedTomographyBrain() throws -> MedicalPresentationPreset {
+    let version = try MedicalPresetVersion.version1
+    let identifier = try MedicalSemanticIdentifier("preset.ct.brain")
+    let centre = 40.0
+    let width = 80.0
+    let window = try WindowMapping(
+      centre: centre,
+      width: width,
+      function: .linearExact
+    )
+    let attribution = try MedicalPresetAttribution(
+      title: "Voxelia independently authored CT Brain display preset",
+      author: "Raster Images India Private Ltd",
+      licenceIdentifier: "MIT",
+      referenceStep:
+        "Apply centre 40 and width 80 as an exact linear window in calibrated Hounsfield units; do not substitute, clamp, or infer a volume material."
+    )
+    let provenance = try MedicalPresetProvenance(
+      sourceIdentifier: MedicalSemanticIdentifier("catalogue.raster-images.ct-presentation"),
+      sourceVersion: version,
+      attribution: attribution
+    )
+    let valueRequirement = try MedicalPresetValueRequirement.computedTomographyHounsfield
+    let display = try MedicalDisplayPreset(
+      identifier: MedicalSemanticIdentifier("preset.ct.brain.display"),
+      version: version,
+      displayName: "Brain",
+      intendedMeaning:
+        "Calibrated-Hounsfield display window for differentiating intracranial soft-tissue attenuation.",
+      modalityProfile: .computedTomographyHounsfield,
+      valueRequirement: valueRequirement,
+      mapping: .window(window),
+      provenance: provenance,
+      validationProfile: MedicalDisplayValidationProfile(
+        identifier: try MedicalSemanticIdentifier("validation.preset.ct.brain.display"),
+        modality: .computedTomography,
+        probes: try analyticalWindowProbes(centre: centre, width: width)
+      )
+    )
+    return try MedicalPresentationPreset(
+      identifier: identifier,
+      version: version,
+      display: display,
+      material: nil
     )
   }
 

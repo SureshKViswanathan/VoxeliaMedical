@@ -118,3 +118,20 @@ policy, tests, historical governance or the predecessor checker. Replay the
 predecessor checker only in a disposable exact-commit checkout. The new Core
 stored-value exclusion implementation is a renderer-neutral compatibility
 addition and does not grant Medical ownership of source padding or parsing.
+
+## WLVOI-FOLLOW-005 Brain named preset
+
+The accepted follow-on programme item `WLVOI-FOLLOW-005` authorises one
+additive Medical-owned CT Brain scalar-display preset from exact Medical commit
+`5d6833efcd19f487a7b5c2c2a9af99f1b04556ad` and tree
+`e5fc76d5478da92d23cb1c8a861bfe356b043c21`. Preserve every prior preset and
+all historical governance and checkers.
+
+The definition is version 1.0.0, centre 40, width 80, linear-exact, and requires
+explicit calibrated Hounsfield values. It is display-only: do not invent,
+borrow or silently infer a 3D RGBA/opacity material. Medical owns its name,
+compatibility, provenance and immutable candidate mapping; Core owns generic
+mapping mathematics and target state, and the product owns selection. Validate
+with deterministic synthetic analytical probes, replay the WLVOI-04A
+predecessor in a disposable no-local checkout, and make no release, clinical or
+patient-use claim.
