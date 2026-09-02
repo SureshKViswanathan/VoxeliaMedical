@@ -17,6 +17,10 @@ class WLVOIMedicalBrainPresetCheckTests(unittest.TestCase):
     def test_current_static_contract_is_exact(self) -> None:
         self.assertEqual(check.governance_errors(), [])
         self.assertEqual(check.base_errors(), [])
+        # Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
+        # successor, 2026-09-02): the exact-pin check replaces the former
+        # base-commit freeze on the dependency manifests.
+        self.assertEqual(check.core_pin_errors(), [])
         self.assertEqual(check.inventory_errors(), [])
         self.assertEqual(check.source_errors(), [])
         self.assertEqual(check.script_errors(), [])
@@ -48,6 +52,25 @@ class WLVOIMedicalBrainPresetCheckTests(unittest.TestCase):
             )
             self.assertTrue(
                 any("material: nil" in error for error in check.source_errors(root))
+            )
+
+    def test_core_pin_drift_fails_closed(self) -> None:
+        # Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
+        # successor, 2026-09-02): a manifest pinning any other Core revision
+        # must be refused.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in ("Package.swift", "Package.resolved"):
+                shutil.copy2(check.ROOT / relative, root / relative)
+            package = root / "Package.swift"
+            package.write_text(
+                package.read_text(encoding="utf-8").replace(
+                    check.CORE_COMMIT, "0" * 40, 1
+                ),
+                encoding="utf-8",
+            )
+            self.assertTrue(
+                any("Package.swift" in error for error in check.core_pin_errors(root))
             )
 
     def test_inventory_substitution_fails_closed(self) -> None:

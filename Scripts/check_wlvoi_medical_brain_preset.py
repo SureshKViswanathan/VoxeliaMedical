@@ -20,9 +20,20 @@ GOVERNANCE = "Governance/POST_PH12_WLVOI_MEDICAL_BRAIN_PRESET.json"
 GOVERNANCE_SHA256 = "f0505df6071d533d0a33884df529f9d457fb8e4b382f3d49993bb12e3fd22460"
 SOURCE = "Sources/VoxeliaMedical/MedicalPresentationPresets.swift"
 TEST = "Tests/VoxeliaMedicalTests/WLVOI04MedicalPresentationTests.swift"
+# Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
+# successor, 2026-09-02). The sole production dependency is allowed to move
+# from the base-commit snapshot to exactly this accepted Core revision; the
+# freeze is replaced by an exact-pin check (core_pin_errors), not removed.
+CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
+CORE_COMMIT = "2184b6b05f530c35a12018a838ed50ea49db5d13"
 EXPECTED_INVENTORY = {
     ("M", "AGENTS.md"),
     ("A", GOVERNANCE),
+    # Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
+    # successor, 2026-09-02): the dependency manifests legitimately differ
+    # from the Brain-preset base commit and are pinned by core_pin_errors.
+    ("M", "Package.resolved"),
+    ("M", "Package.swift"),
     ("M", "README.md"),
     ("M", "Scripts/conformance.sh"),
     ("A", "Scripts/check_wlvoi_medical_brain_preset.py"),
@@ -104,9 +115,35 @@ def base_errors(root: Path = ROOT) -> list[str]:
         errors.append("Brain preset predecessor differs")
     if command(root, "git", "merge-base", "--is-ancestor", BASE_COMMIT, "HEAD").returncode:
         errors.append("Brain preset predecessor is not retained")
-    for relative in ("Package.swift", "Package.resolved", "THIRD_PARTY_NOTICES.md"):
+    # Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
+    # successor, 2026-09-02): Package.swift and Package.resolved are no longer
+    # frozen at the Brain-preset base commit; core_pin_errors now pins them
+    # fail-closed to the exact accepted Core revision instead.
+    for relative in ("THIRD_PARTY_NOTICES.md",):
         if command(root, "git", "diff", "--quiet", BASE_COMMIT, "--", relative).returncode:
             errors.append(f"Brain preset protected dependency file differs: {relative}")
+    return errors
+
+
+def core_pin_errors(root: Path = ROOT) -> list[str]:
+    # Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
+    # successor, 2026-09-02): exact-pin replacement for the former base-commit
+    # freeze on the dependency manifests.
+    errors: list[str] = []
+    package = (root / "Package.swift").read_text(encoding="utf-8")
+    if package.count(CORE_URL) != 1 or package.count(CORE_COMMIT) != 1:
+        errors.append("Brain preset Core pin differs: Package.swift")
+    if package.count(".package(") != 1:
+        errors.append("Brain preset manifest topology differs")
+    resolved = load_json("Package.resolved", root)
+    expected_pin = {
+        "identity": "voxeliacore",
+        "kind": "remoteSourceControl",
+        "location": CORE_URL,
+        "state": {"revision": CORE_COMMIT},
+    }
+    if resolved.get("pins") != [expected_pin]:
+        errors.append("Brain preset Core pin differs: Package.resolved")
     return errors
 
 
@@ -217,6 +254,7 @@ def all_errors(root: Path = ROOT, include_replay: bool = False) -> list[str]:
     errors = [
         *governance_errors(root),
         *base_errors(root),
+        *core_pin_errors(root),
         *inventory_errors(root),
         *source_errors(root),
         *script_errors(root),
