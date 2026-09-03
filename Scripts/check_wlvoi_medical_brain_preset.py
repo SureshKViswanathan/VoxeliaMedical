@@ -20,17 +20,17 @@ GOVERNANCE = "Governance/POST_PH12_WLVOI_MEDICAL_BRAIN_PRESET.json"
 GOVERNANCE_SHA256 = "f0505df6071d533d0a33884df529f9d457fb8e4b382f3d49993bb12e3fd22460"
 SOURCE = "Sources/VoxeliaMedical/MedicalPresentationPresets.swift"
 TEST = "Tests/VoxeliaMedicalTests/WLVOI04MedicalPresentationTests.swift"
-# Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
-# successor, 2026-09-02). The sole production dependency is allowed to move
+# Repinned to VoxeliaCore 32100515 (immutable-storage adoption successor).
+# The sole production dependency is allowed to move
 # from the base-commit snapshot to exactly this accepted Core revision; the
 # freeze is replaced by an exact-pin check (core_pin_errors), not removed.
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_COMMIT = "2184b6b05f530c35a12018a838ed50ea49db5d13"
+CORE_COMMIT = "32100515e01972f7b4707dce36c13b1373ae1ca0"
 EXPECTED_INVENTORY = {
     ("M", "AGENTS.md"),
     ("A", GOVERNANCE),
-    # Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
-    # successor, 2026-09-02): the dependency manifests legitimately differ
+    # Repinned to VoxeliaCore 32100515 (immutable-storage adoption successor):
+    # the dependency manifests legitimately differ
     # from the Brain-preset base commit and are pinned by core_pin_errors.
     ("M", "Package.resolved"),
     ("M", "Package.swift"),
@@ -115,8 +115,8 @@ def base_errors(root: Path = ROOT) -> list[str]:
         errors.append("Brain preset predecessor differs")
     if command(root, "git", "merge-base", "--is-ancestor", BASE_COMMIT, "HEAD").returncode:
         errors.append("Brain preset predecessor is not retained")
-    # Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
-    # successor, 2026-09-02): Package.swift and Package.resolved are no longer
+    # Repinned to VoxeliaCore 32100515 (immutable-storage adoption successor):
+    # Package.swift and Package.resolved are no longer
     # frozen at the Brain-preset base commit; core_pin_errors now pins them
     # fail-closed to the exact accepted Core revision instead.
     for relative in ("THIRD_PARTY_NOTICES.md",):
@@ -126,8 +126,8 @@ def base_errors(root: Path = ROOT) -> list[str]:
 
 
 def core_pin_errors(root: Path = ROOT) -> list[str]:
-    # Repinned to VoxeliaCore 2184b6b0 (iOS Simulator development-surface
-    # successor, 2026-09-02): exact-pin replacement for the former base-commit
+    # Repinned to VoxeliaCore 32100515 (immutable-storage adoption successor):
+    # exact-pin replacement for the former base-commit
     # freeze on the dependency manifests.
     errors: list[str] = []
     package = (root / "Package.swift").read_text(encoding="utf-8")
