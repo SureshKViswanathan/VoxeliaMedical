@@ -1,0 +1,58 @@
+{
+ "schemaVersion": "1.0.0",
+ "recordId": "POST-PH12-MEDICAL-SURFACE-SHADING-CONFIDENCE-001",
+ "authority": {
+  "kind": "product_owner_instruction",
+  "date": "2026-09-04",
+  "statement": "Visible grain in the integrated Voxelia 3D presentation; correct it in the Voxelia stack. Core supplies the gradient-confidence headlight mechanism; Medical owns the CT values."
+ },
+ "entryBase": {
+  "commit": "4f20042205a053a26e2fb3b1aa0f74ab8021120e",
+  "tree": "eb7a146a9e0d2bae988f09193cc9b118eb65f272"
+ },
+ "coreDependency": {
+  "repository": "Raster-Lab/VoxeliaCore",
+  "commit": "4d9bdf91571baffcc601ced52b9d13424aa0d301",
+  "tree": "43b30cf83deaacbc8c1617f5a190c2388bf72f0c",
+  "successor": "gradient-confidence headlight"
+ },
+ "policy": {
+  "type": "MedicalSurfaceShadingPolicy",
+  "unit": "calibrated Hounsfield units per millimetre; central-difference stencil radius in voxels",
+  "values": [
+   {
+    "materials": [
+     "preset.ct.lung.material",
+     "preset.ct.soft-tissue.material"
+    ],
+    "gradientConfidenceRamp": 200,
+    "gradientStencilRadius": 2
+   },
+   {
+    "materials": [
+     "preset.ct.bone.material"
+    ],
+    "gradientConfidenceRamp": 300,
+    "gradientStencilRadius": 2
+   }
+  ],
+  "displayOnlyPresetsUnchanged": [
+   "preset.ct.brain"
+  ],
+  "materialIdentityDomainWhenPresent": "voxelia.medical.volume-material-preset.v2",
+  "numericValidationDelegatedToCore": true
+ },
+ "evidenceBasis": "Product-side headless measurement on one 773-slice thin-slice clinical CT (not committed): the ramp with a two-voxel stencil reduced settled-frame high-frequency luminance energy under the soft-tissue material by about 46% and adjacent-pose flicker by about 48%, retaining surface shading; deterministic synthetic grain witness lives in Core.",
+ "boundary": {
+  "medicalOwnsNamedPolicy": true,
+  "coreOwnsMechanismAndValidation": true,
+  "applicationInventsNoValue": true,
+  "legacyControlPointsPreserved": true,
+  "displayWindowsUnchanged": true
+ },
+ "acceptanceClaim": false,
+ "releaseClaim": false,
+ "clinicalClaim": false,
+ "patientUseClaim": false,
+ "performanceClaim": false
+}

@@ -84,6 +84,73 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
     }
   }
 
+  func testCuratedMaterialsCarryMedicalOwnedHeadlightConfidence() throws {
+    let expectations: [(MedicalPresentationPreset, Double, Int)] = [
+      (try MedicalPresentationPresetLibrary.computedTomographyLung(), 200, 2),
+      (try MedicalPresentationPresetLibrary.computedTomographySoftTissue(), 200, 2),
+      (try MedicalPresentationPresetLibrary.computedTomographyBone(), 300, 2),
+    ]
+    for (preset, ramp, radius) in expectations {
+      let material = try XCTUnwrap(preset.material)
+      let shading = try XCTUnwrap(material.surfaceShading)
+      XCTAssertEqual(shading.gradientConfidenceRamp, ramp)
+      XCTAssertEqual(shading.gradientStencilRadius, radius)
+      XCTAssertFalse(shading.rationale.isEmpty)
+      let core = try material.coreMapping()
+      XCTAssertEqual(
+        core.headlightPolicy,
+        try RenderHeadlightPolicy(gradientConfidenceRamp: ramp, gradientStencilRadius: radius)
+      )
+      let resolution = try preset.resolve(in: compatibleContext())
+      XCTAssertEqual(resolution.mapping?.materialMapping?.headlightPolicy, core.headlightPolicy)
+    }
+    XCTAssertNil(try MedicalPresentationPresetLibrary.computedTomographyBrain().material)
+    let guidance = try MedicalBoneWindowLevel(level: 500, width: 900).presentationMapping()
+    XCTAssertEqual(
+      guidance.materialMapping?.headlightPolicy,
+      try RenderHeadlightPolicy(gradientConfidenceRamp: 300, gradientStencilRadius: 2)
+    )
+  }
+
+  func testSurfaceShadingIsIdentityBearingAndDelegatesNumericValidationToCore() throws {
+    let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
+    let material = try XCTUnwrap(bone.material)
+    let unshaded = try MedicalVolumeMaterialPreset(
+      identifier: material.identifier,
+      version: material.version,
+      intendedMeaning: material.intendedMeaning,
+      modalityProfile: material.modalityProfile,
+      valueRequirement: material.valueRequirement,
+      transferFunction: material.transferFunction,
+      scalarBinding: material.scalarBinding,
+      provenance: material.provenance,
+      validationProfile: material.validationProfile
+    )
+    XCTAssertNil(unshaded.surfaceShading)
+    XCTAssertNil(try unshaded.coreMapping().headlightPolicy)
+    XCTAssertNotEqual(unshaded.contentIdentity, material.contentIdentity)
+    XCTAssertEqual(unshaded.transferFunction, material.transferFunction)
+    XCTAssertThrowsError(
+      try MedicalSurfaceShadingPolicy(
+        gradientConfidenceRamp: -1, gradientStencilRadius: 2, rationale: "negative"
+      )
+    ) { error in
+      XCTAssertEqual(error as? RenderingContractError, .invalidHeadlightPolicy)
+    }
+    XCTAssertThrowsError(
+      try MedicalSurfaceShadingPolicy(
+        gradientConfidenceRamp: 200, gradientStencilRadius: 9, rationale: "radius"
+      )
+    )
+    let first = try MedicalPresentationPresetLibrary.softTissueSurfaceShading()
+    let second = try MedicalPresentationPresetLibrary.softTissueSurfaceShading()
+    XCTAssertEqual(first.contentIdentity, second.contentIdentity)
+    XCTAssertNotEqual(
+      first.contentIdentity,
+      try MedicalPresentationPresetLibrary.boneSurfaceShading().contentIdentity
+    )
+  }
+
   func testCompatibilityReturnsAllFiveStatusesWithDeterministicReasons() throws {
     let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
 

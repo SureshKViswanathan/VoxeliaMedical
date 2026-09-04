@@ -163,6 +163,55 @@ public struct MedicalDisplayPreset: Hashable, Sendable {
   }
 }
 
+/// Medical-owned confidence policy for the Core physical-gradient headlight.
+///
+/// Core measures gradients in calibrated units per millimetre and has no
+/// opinion about which magnitudes carry anatomical surface direction; Medical
+/// owns that meaning for its modality. Below the ramp a gradient is treated as
+/// acquisition noise and the sample keeps its unshaded material colour, which
+/// removes the grain and flicker that random normals otherwise composite into
+/// homogeneous tissue. Tissue interfaces with gradients at or above the ramp
+/// keep the full headlight. Numeric validation is delegated to Core's
+/// `RenderHeadlightPolicy` so the two contracts cannot drift.
+public struct MedicalSurfaceShadingPolicy: Hashable, Sendable {
+  /// Gradient magnitude, in calibrated units per millimetre, at which the
+  /// headlight reaches full strength.
+  public let gradientConfidenceRamp: Double
+  /// Central-difference half-width in voxels used for the surface normal.
+  public let gradientStencilRadius: Int
+  /// Human-readable justification of the chosen values.
+  public let rationale: String
+  public let contentIdentity: MedicalPresentationContentIdentity
+
+  public init(
+    gradientConfidenceRamp: Double,
+    gradientStencilRadius: Int,
+    rationale: String
+  ) throws {
+    let core = try RenderHeadlightPolicy(
+      gradientConfidenceRamp: gradientConfidenceRamp,
+      gradientStencilRadius: gradientStencilRadius
+    )
+    let validatedRationale = try validateMedicalText(rationale, field: .intendedMeaning)
+    contentIdentity = try MedicalPresentationContentIdentity(
+      domain: "voxelia.medical.surface-shading-policy.v1"
+    ) { encoder in
+      encoder.append(core.contentIdentity)
+      encoder.append(validatedRationale)
+    }
+    self.gradientConfidenceRamp = core.gradientConfidenceRamp
+    self.gradientStencilRadius = core.gradientStencilRadius
+    self.rationale = validatedRationale
+  }
+
+  public func coreHeadlightPolicy() throws -> RenderHeadlightPolicy {
+    try RenderHeadlightPolicy(
+      gradientConfidenceRamp: gradientConfidenceRamp,
+      gradientStencilRadius: gradientStencilRadius
+    )
+  }
+}
+
 /// Optional 3D RGBA/opacity material definition. It is not a display window
 /// and cannot replace a scalar display mapping.
 public struct MedicalVolumeMaterialPreset: Hashable, Sendable {
@@ -176,6 +225,9 @@ public struct MedicalVolumeMaterialPreset: Hashable, Sendable {
   public let scalarBinding: RenderMaterialScalarBinding
   public let provenance: MedicalPresetProvenance
   public let validationProfile: MedicalValidationProfile
+  /// Optional Medical-owned headlight confidence. Absent keeps the v1
+  /// material identity and Core's historical hard shading.
+  public let surfaceShading: MedicalSurfaceShadingPolicy?
 
   public init(
     identifier: MedicalSemanticIdentifier,
@@ -186,7 +238,8 @@ public struct MedicalVolumeMaterialPreset: Hashable, Sendable {
     transferFunction: RenderTransferFunction,
     scalarBinding: RenderMaterialScalarBinding,
     provenance: MedicalPresetProvenance,
-    validationProfile: MedicalValidationProfile
+    validationProfile: MedicalValidationProfile,
+    surfaceShading: MedicalSurfaceShadingPolicy? = nil
   ) throws {
     guard modalityProfile.modality == valueRequirement.modality,
       validationProfile.modality == valueRequirement.modality
@@ -195,7 +248,9 @@ public struct MedicalVolumeMaterialPreset: Hashable, Sendable {
     }
     let validatedMeaning = try validateMedicalText(intendedMeaning, field: .intendedMeaning)
     let identity = try MedicalPresentationContentIdentity(
-      domain: "voxelia.medical.volume-material-preset.v1"
+      domain: surfaceShading == nil
+        ? "voxelia.medical.volume-material-preset.v1"
+        : "voxelia.medical.volume-material-preset.v2"
     ) { encoder in
       encoder.append(identifier.rawValue)
       append(version, to: &encoder)
@@ -206,6 +261,9 @@ public struct MedicalVolumeMaterialPreset: Hashable, Sendable {
       append(scalarBinding, to: &encoder)
       append(provenance, to: &encoder)
       try append(validationProfile, to: &encoder)
+      if let surfaceShading {
+        encoder.append(surfaceShading.contentIdentity.digest)
+      }
     }
 
     self.identifier = identifier
@@ -218,12 +276,14 @@ public struct MedicalVolumeMaterialPreset: Hashable, Sendable {
     self.scalarBinding = scalarBinding
     self.provenance = provenance
     self.validationProfile = validationProfile
+    self.surfaceShading = surfaceShading
   }
 
   public func coreMapping() throws -> RenderMaterialMapping {
     try RenderMaterialMapping(
       transferFunction: transferFunction,
-      scalarBinding: scalarBinding
+      scalarBinding: scalarBinding,
+      headlightPolicy: surfaceShading?.coreHeadlightPolicy()
     )
   }
 
@@ -376,13 +436,39 @@ public struct MedicalPresentationPresetCatalog: Hashable, Sendable {
 }
 
 public enum MedicalPresentationPresetLibrary {
+  /// Headlight confidence for parenchymal and soft-tissue materials. Thin-slice
+  /// clinical CT carries tens of Hounsfield units of quantum noise per voxel;
+  /// over a two-voxel central-difference baseline that noise stays well below
+  /// 200 HU/mm, while air/tissue and fat/muscle interfaces exceed it.
+  public static func softTissueSurfaceShading() throws -> MedicalSurfaceShadingPolicy {
+    try MedicalSurfaceShadingPolicy(
+      gradientConfidenceRamp: 200,
+      gradientStencilRadius: 2,
+      rationale:
+        "Treat gradients below 200 HU per millimetre over a two-voxel baseline as acquisition noise with no tissue surface direction; keep full headlight shading at and above it."
+    )
+  }
+
+  /// Headlight confidence for mineralised-tissue materials. Cortical and
+  /// trabecular interfaces exceed 500 HU/mm, so a 300 HU/mm ramp suppresses
+  /// noise shading in the surrounding soft tissue without dimming bone.
+  public static func boneSurfaceShading() throws -> MedicalSurfaceShadingPolicy {
+    try MedicalSurfaceShadingPolicy(
+      gradientConfidenceRamp: 300,
+      gradientStencilRadius: 2,
+      rationale:
+        "Treat gradients below 300 HU per millimetre over a two-voxel baseline as acquisition noise with no mineralised-tissue surface direction; keep full headlight shading at and above it."
+    )
+  }
+
   public static func computedTomographyLung() throws -> MedicalPresentationPreset {
     try make(
       identifier: "preset.ct.lung",
       displayName: "Lung",
       centre: -600,
       width: 1500,
-      legacyMaterial: MedicalPresetLibrary.computedTomographyLung()
+      legacyMaterial: MedicalPresetLibrary.computedTomographyLung(),
+      surfaceShading: softTissueSurfaceShading()
     )
   }
 
@@ -392,7 +478,8 @@ public enum MedicalPresentationPresetLibrary {
       displayName: "Soft Tissue",
       centre: 40,
       width: 400,
-      legacyMaterial: MedicalPresetLibrary.computedTomographySoftTissue()
+      legacyMaterial: MedicalPresetLibrary.computedTomographySoftTissue(),
+      surfaceShading: softTissueSurfaceShading()
     )
   }
 
@@ -402,7 +489,8 @@ public enum MedicalPresentationPresetLibrary {
       displayName: "Bone",
       centre: MedicalBoneWindowLevel.defaultLevel,
       width: MedicalBoneWindowLevel.defaultWidth,
-      legacyMaterial: MedicalPresetLibrary.computedTomographyBone()
+      legacyMaterial: MedicalPresetLibrary.computedTomographyBone(),
+      surfaceShading: boneSurfaceShading()
     )
   }
 
@@ -460,7 +548,8 @@ public enum MedicalPresentationPresetLibrary {
     displayName: String,
     centre: Double,
     width: Double,
-    legacyMaterial: MedicalRenderingPreset
+    legacyMaterial: MedicalRenderingPreset,
+    surfaceShading: MedicalSurfaceShadingPolicy
   ) throws -> MedicalPresentationPreset {
     let version = try MedicalPresetVersion.version1
     let presentationIdentifier = try MedicalSemanticIdentifier(identifier)
@@ -499,7 +588,8 @@ public enum MedicalPresentationPresetLibrary {
       transferFunction: legacyMaterial.transferFunction,
       scalarBinding: .windowRelative(reference: window),
       provenance: provenance,
-      validationProfile: legacyMaterial.validationProfile
+      validationProfile: legacyMaterial.validationProfile,
+      surfaceShading: surfaceShading
     )
     return try MedicalPresentationPreset(
       identifier: presentationIdentifier,

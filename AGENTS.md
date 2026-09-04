@@ -135,3 +135,23 @@ mapping mathematics and target state, and the product owns selection. Validate
 with deterministic synthetic analytical probes, replay the WLVOI-04A
 predecessor in a disposable no-local checkout, and make no release, clinical or
 patient-use claim.
+
+## Surface-shading confidence successor
+
+The product owner's 2026-09-04 instruction to correct visible grain in the
+integrated Voxelia 3D presentation within the Voxelia stack authorises branch
+`claude/surface-shading-confidence` from exact Medical commit
+`4f20042205a053a26e2fb3b1aa0f74ab8021120e` and tree `eb7a146a9e0d2bae988f09193cc9b118eb65f272`. It repins the sole production
+dependency to VoxeliaCore gradient-confidence headlight successor
+`4d9bdf91571baffcc601ced52b9d13424aa0d301`.
+
+Medical owns the CT meaning of headlight confidence: `MedicalSurfaceShadingPolicy`
+(ramp in Hounsfield units per millimetre, central-difference stencil radius in
+voxels, attributed rationale) is carried by the optional 3D material and resolves
+into Core's `RenderMaterialMapping.headlightPolicy`. Lung and Soft Tissue use
+200 HU/mm over a two-voxel stencil; Bone uses 300 HU/mm over a two-voxel
+stencil; Brain remains display-only. Numeric validation is delegated to Core so
+the contracts cannot drift. Preserve every legacy material control point,
+display window, prior preset, historical governance record and checker. This
+candidate makes no main-merge, tag, release, clinical, patient-use,
+product-default or performance claim.
