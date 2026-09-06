@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 import VoxeliaCore
+import VoxeliaImaging
 import VoxeliaRendering
 import XCTest
 
@@ -401,6 +402,34 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
         )
       ),
       provenance: nil
+    )
+  }
+
+  // MARK: - Presentation field (D-99 successor)
+
+  func testPresentationFieldPolicyTargetsOneMillimetreAndDerivesFactorsThroughCore() throws {
+    let policy = try MedicalPresentationFieldPolicy.computedTomographyVolumeRendering()
+    XCTAssertEqual(policy.targetVoxelSpacingMillimetres, 1.0)
+    XCTAssertFalse(policy.rationale.isEmpty)
+    let thin = try policy.reductionFactors(for: VoxelSpacing3D(x: 0.527, y: 0.527, z: 0.3))
+    XCTAssertEqual([thin.x, thin.y, thin.z], [2, 2, 3])
+    let thick = try policy.reductionFactors(for: VoxelSpacing3D(x: 0.53, y: 0.53, z: 1.0))
+    XCTAssertEqual([thick.x, thick.y, thick.z], [2, 2, 1])
+    let native = try policy.reductionFactors(for: VoxelSpacing3D(x: 0.8, y: 0.8, z: 1.5))
+    XCTAssertTrue(native.isIdentity)
+    let again = try MedicalPresentationFieldPolicy.computedTomographyVolumeRendering()
+    XCTAssertEqual(again.contentIdentity, policy.contentIdentity)
+    let other = try MedicalPresentationFieldPolicy(
+      targetVoxelSpacingMillimetres: 1.5, rationale: "test"
+    )
+    XCTAssertNotEqual(other.contentIdentity, policy.contentIdentity)
+    XCTAssertThrowsError(
+      try MedicalPresentationFieldPolicy(targetVoxelSpacingMillimetres: 0, rationale: "test")
+    ) { error in
+      XCTAssertTrue(error is ImagingContractError)
+    }
+    XCTAssertThrowsError(
+      try MedicalPresentationFieldPolicy(targetVoxelSpacingMillimetres: 1, rationale: " ")
     )
   }
 }

@@ -143,7 +143,7 @@ integrated Voxelia 3D presentation within the Voxelia stack authorises branch
 `claude/surface-shading-confidence` from exact Medical commit
 `4f20042205a053a26e2fb3b1aa0f74ab8021120e` and tree `eb7a146a9e0d2bae988f09193cc9b118eb65f272`. It repins the sole production
 dependency to VoxeliaCore presentation reconstruction successor
-`d40a2770ba09c8e7397fcc7e0360136f941a4723`.
+`927253eb01b8fa563fab7e03c1d18f0144f2d342`.
 
 Medical owns the CT meaning of headlight confidence: `MedicalSurfaceShadingPolicy`
 (ramp in Hounsfield units per millimetre, central-difference stencil radius in
@@ -157,3 +157,14 @@ Core so the contracts cannot drift. Preserve every legacy material control point
 display window, prior preset, historical governance record and checker. This
 candidate makes no main-merge, tag, release, clinical, patient-use,
 product-default or performance claim.
+
+## Presentation-field successor
+
+- The product owner's 2026-09-06 direction that both the interactive and the
+  settled CT presentation read one reduced field authorizes
+  `MedicalPresentationFieldPolicy` on branch `claude/surface-shading-confidence`:
+  Medical owns the CT target voxel size (one millimetre isotropic, with its
+  rationale); Core owns the box-reduction mechanism and the nearest-factor
+  derivation (`ScalarVolumeReductionFactors.nearest`), to which numeric
+  validation is delegated. Series at or above the target keep their native
+  sampling. No material, display or shading value changes.
