@@ -13,7 +13,7 @@
  },
  "coreDependency": {
   "repository": "Raster-Lab/VoxeliaCore",
-  "commit": "4d9bdf91571baffcc601ced52b9d13424aa0d301",
+  "commit": "a292ff597e79bd7ef14461c050390e04e819c28f",
   "tree": "43b30cf83deaacbc8c1617f5a190c2388bf72f0c",
   "successor": "gradient-confidence headlight"
  },
