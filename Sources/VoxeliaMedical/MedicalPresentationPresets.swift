@@ -449,17 +449,12 @@ public enum MedicalPresentationPresetLibrary {
     )
   }
 
-  /// Headlight confidence for mineralised-tissue materials. Cortical and
-  /// trabecular interfaces exceed 500 HU/mm, so a 300 HU/mm ramp suppresses
-  /// noise shading in the surrounding soft tissue without dimming bone.
-  public static func boneSurfaceShading() throws -> MedicalSurfaceShadingPolicy {
-    try MedicalSurfaceShadingPolicy(
-      gradientConfidenceRamp: 300,
-      gradientStencilRadius: 2,
-      rationale:
-        "Treat gradients below 300 HU per millimetre over a two-voxel baseline as acquisition noise with no mineralised-tissue surface direction; keep full headlight shading at and above it."
-    )
-  }
+  /// The Bone material declares no headlight confidence. Mineralised-tissue
+  /// presentation depends on crisp per-voxel cortical and trabecular shading;
+  /// a wider central-difference stencil visibly softens those edges and the
+  /// ramp gains almost nothing on a material that is transparent in soft
+  /// tissue, so Bone keeps Core's historical hard shading over a one-voxel
+  /// stencil. Only the soft-tissue and lung materials carry a policy.
 
   public static func computedTomographyLung() throws -> MedicalPresentationPreset {
     try make(
@@ -490,7 +485,7 @@ public enum MedicalPresentationPresetLibrary {
       centre: MedicalBoneWindowLevel.defaultLevel,
       width: MedicalBoneWindowLevel.defaultWidth,
       legacyMaterial: MedicalPresetLibrary.computedTomographyBone(),
-      surfaceShading: boneSurfaceShading()
+      surfaceShading: nil
     )
   }
 
@@ -549,7 +544,7 @@ public enum MedicalPresentationPresetLibrary {
     centre: Double,
     width: Double,
     legacyMaterial: MedicalRenderingPreset,
-    surfaceShading: MedicalSurfaceShadingPolicy
+    surfaceShading: MedicalSurfaceShadingPolicy?
   ) throws -> MedicalPresentationPreset {
     let version = try MedicalPresetVersion.version1
     let presentationIdentifier = try MedicalSemanticIdentifier(identifier)

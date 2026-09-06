@@ -88,7 +88,6 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
     let expectations: [(MedicalPresentationPreset, Double, Int)] = [
       (try MedicalPresentationPresetLibrary.computedTomographyLung(), 200, 2),
       (try MedicalPresentationPresetLibrary.computedTomographySoftTissue(), 200, 2),
-      (try MedicalPresentationPresetLibrary.computedTomographyBone(), 300, 2),
     ]
     for (preset, ramp, radius) in expectations {
       let material = try XCTUnwrap(preset.material)
@@ -105,16 +104,18 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
       XCTAssertEqual(resolution.mapping?.materialMapping?.headlightPolicy, core.headlightPolicy)
     }
     XCTAssertNil(try MedicalPresentationPresetLibrary.computedTomographyBrain().material)
+    // Bone keeps Core's historical hard shading: crisp cortical and
+    // trabecular edges matter more than the small noise gain.
+    let bone = try XCTUnwrap(MedicalPresentationPresetLibrary.computedTomographyBone().material)
+    XCTAssertNil(bone.surfaceShading)
+    XCTAssertNil(try bone.coreMapping().headlightPolicy)
     let guidance = try MedicalBoneWindowLevel(level: 500, width: 900).presentationMapping()
-    XCTAssertEqual(
-      guidance.materialMapping?.headlightPolicy,
-      try RenderHeadlightPolicy(gradientConfidenceRamp: 300, gradientStencilRadius: 2)
-    )
+    XCTAssertNil(guidance.materialMapping?.headlightPolicy)
   }
 
   func testSurfaceShadingIsIdentityBearingAndDelegatesNumericValidationToCore() throws {
-    let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
-    let material = try XCTUnwrap(bone.material)
+    let softTissue = try MedicalPresentationPresetLibrary.computedTomographySoftTissue()
+    let material = try XCTUnwrap(softTissue.material)
     let unshaded = try MedicalVolumeMaterialPreset(
       identifier: material.identifier,
       version: material.version,
@@ -147,7 +148,11 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
     XCTAssertEqual(first.contentIdentity, second.contentIdentity)
     XCTAssertNotEqual(
       first.contentIdentity,
-      try MedicalPresentationPresetLibrary.boneSurfaceShading().contentIdentity
+      try MedicalSurfaceShadingPolicy(
+        gradientConfidenceRamp: 300,
+        gradientStencilRadius: 1,
+        rationale: "Synthetic comparison policy."
+      ).contentIdentity
     )
   }
 

@@ -149,9 +149,11 @@ Medical owns the CT meaning of headlight confidence: `MedicalSurfaceShadingPolic
 (ramp in Hounsfield units per millimetre, central-difference stencil radius in
 voxels, attributed rationale) is carried by the optional 3D material and resolves
 into Core's `RenderMaterialMapping.headlightPolicy`. Lung and Soft Tissue use
-200 HU/mm over a two-voxel stencil; Bone uses 300 HU/mm over a two-voxel
-stencil; Brain remains display-only. Numeric validation is delegated to Core so
-the contracts cannot drift. Preserve every legacy material control point,
+200 HU/mm over a two-voxel stencil; Bone declares no policy and keeps Core's
+historical hard shading over a one-voxel stencil (the owner judged the wider
+stencil to soften cortical and trabecular edges on thin-slice bone-kernel CT,
+2026-09-06); Brain remains display-only. Numeric validation is delegated to
+Core so the contracts cannot drift. Preserve every legacy material control point,
 display window, prior preset, historical governance record and checker. This
 candidate makes no main-merge, tag, release, clinical, patient-use,
 product-default or performance claim.

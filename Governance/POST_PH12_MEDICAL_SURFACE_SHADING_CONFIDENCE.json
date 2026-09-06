@@ -4,7 +4,8 @@
  "authority": {
   "kind": "product_owner_instruction",
   "date": "2026-09-04",
-  "statement": "Visible grain in the integrated Voxelia 3D presentation; correct it in the Voxelia stack. Core supplies the gradient-confidence headlight mechanism; Medical owns the CT values."
+  "statement": "Visible grain in the integrated Voxelia 3D presentation; correct it in the Voxelia stack. Core supplies the gradient-confidence headlight mechanism; Medical owns the CT values.",
+  "revision": "2026-09-06: Bone policy withdrawn on the owner's quality judgement; Lung and Soft Tissue unchanged."
  },
  "entryBase": {
   "commit": "4f20042205a053a26e2fb3b1aa0f74ab8021120e",
@@ -27,20 +28,20 @@
     ],
     "gradientConfidenceRamp": 200,
     "gradientStencilRadius": 2
-   },
-   {
-    "materials": [
-     "preset.ct.bone.material"
-    ],
-    "gradientConfidenceRamp": 300,
-    "gradientStencilRadius": 2
    }
   ],
   "displayOnlyPresetsUnchanged": [
    "preset.ct.brain"
   ],
   "materialIdentityDomainWhenPresent": "voxelia.medical.volume-material-preset.v2",
-  "numericValidationDelegatedToCore": true
+  "numericValidationDelegatedToCore": true,
+  "materialsWithoutPolicy": {
+   "materials": [
+    "preset.ct.bone.material",
+    "preset.ct.brain (display-only)"
+   ],
+   "reason": "Bone keeps Core's historical hard shading over a one-voxel stencil: on a 0.3 mm thin-slice bone-kernel whole-spine CT the two-voxel stencil visibly softened cortical and trabecular edges (owner judged the previous quality better) and the ramp gained under 2% on a material transparent in soft tissue."
+  }
  },
  "evidenceBasis": "Product-side headless measurement on one 773-slice thin-slice clinical CT (not committed): the ramp with a two-voxel stencil reduced settled-frame high-frequency luminance energy under the soft-tissue material by about 46% and adjacent-pose flicker by about 48%, retaining surface shading; deterministic synthetic grain witness lives in Core.",
  "boundary": {
