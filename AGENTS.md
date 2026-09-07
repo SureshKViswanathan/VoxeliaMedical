@@ -204,3 +204,10 @@ one thin-kernel whole-spine series the soft-tissue veil energy under the Bone
 material fell from 0.061 to 0.015 with the bone surface unchanged. This is a
 rendering-quality value, not a performance, diagnostic, clinical, patient-use,
 release or distribution claim.
+
+## Rotation-quality integration repin
+
+The owner's 2026-09-07 rotation instruction authorizes the Core dependency
+repin to `f26666e8ae7c340928b266dfb8ed1d467577b8e9` on
+`codex/voxelia-bounded-dispatch-repin`. No Medical production source, preset,
+field, support or shading value changes. Preserve protected licence records.
