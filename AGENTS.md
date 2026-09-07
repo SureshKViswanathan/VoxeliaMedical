@@ -143,7 +143,7 @@ integrated Voxelia 3D presentation within the Voxelia stack authorises branch
 `claude/surface-shading-confidence` from exact Medical commit
 `4f20042205a053a26e2fb3b1aa0f74ab8021120e` and tree `eb7a146a9e0d2bae988f09193cc9b118eb65f272`. It repins the sole production
 dependency to VoxeliaCore presentation field support exclusion successor
-`a545c00bd3ec193b364066badd849d49d3089a84`.
+`aea914ff38b6aec21c426ac6dfe1b42fdaaeb2d7`.
 
 Medical owns the CT meaning of headlight confidence: `MedicalSurfaceShadingPolicy`
 (ramp in Hounsfield units per millimetre, central-difference stencil radius in
