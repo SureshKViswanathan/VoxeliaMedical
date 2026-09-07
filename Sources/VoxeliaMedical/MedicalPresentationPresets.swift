@@ -478,10 +478,20 @@ public enum MedicalPresentationPresetLibrary {
     )
   }
 
+  /// The Bone presentation preset is revision 1.1.0: its material opacity
+  /// onset moved from +120 HU to +200 HU (see `MedicalPresetLibrary
+  /// .computedTomographyBone()`); the display window is unchanged. The version
+  /// is part of the provenance and content identity, so no consumer can take
+  /// the revised material for the 1.0.0 definition.
+  public static var boneRevision: MedicalPresetVersion {
+    get throws { try MedicalPresetVersion(major: 1, minor: 1, patch: 0) }
+  }
+
   public static func computedTomographyBone() throws -> MedicalPresentationPreset {
     try make(
       identifier: "preset.ct.bone",
       displayName: "Bone",
+      version: boneRevision,
       centre: MedicalBoneWindowLevel.defaultLevel,
       width: MedicalBoneWindowLevel.defaultWidth,
       legacyMaterial: MedicalPresetLibrary.computedTomographyBone(),
@@ -541,12 +551,13 @@ public enum MedicalPresentationPresetLibrary {
   private static func make(
     identifier: String,
     displayName: String,
+    version: MedicalPresetVersion? = nil,
     centre: Double,
     width: Double,
     legacyMaterial: MedicalRenderingPreset,
     surfaceShading: MedicalSurfaceShadingPolicy?
   ) throws -> MedicalPresentationPreset {
-    let version = try MedicalPresetVersion.version1
+    let version = try version ?? MedicalPresetVersion.version1
     let presentationIdentifier = try MedicalSemanticIdentifier(identifier)
     let window = try WindowMapping(
       centre: centre,

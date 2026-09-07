@@ -186,3 +186,21 @@ held 60 voxels at or above +700 HU where the body held 868,494, while at
 +300 HU the couch held 663,646: the cortical anchor is what tells a composite
 support from bone-bearing anatomy. This is a rendering-quality value, not a
 performance, diagnostic, clinical, patient-use, release or distribution claim.
+
+## Bone opacity-onset successor
+
+The product owner's 2026-09-07 instruction that the integrated Voxelia 3D
+presentation still fall short of the quality bar, with a residual veil over the
+mineralised anatomy once the patient support is excluded, authorises Bone
+presentation preset revision 1.1.0 on branch `claude/surface-shading-confidence`.
+Medical owns the CT value: the Bone material's opacity onset moves from +120 HU
+to +200 HU, an `enhanced parenchyma` intent probe at +150 HU (opacity exactly 0)
+guards it, and every knot from +250 HU upward, the colour, the absence of a
+surface-shading policy and the 400/1800 display window are unchanged. The
+revision is part of the provenance and content identity so no consumer can
+mistake the revised material for the 1.0.0 definition; Lung, Soft Tissue and
+Brain stay at 1.0.0. Core owns the mapping mathematics. Measured headlessly on
+one thin-kernel whole-spine series the soft-tissue veil energy under the Bone
+material fell from 0.061 to 0.015 with the bone surface unchanged. This is a
+rendering-quality value, not a performance, diagnostic, clinical, patient-use,
+release or distribution claim.

@@ -18,7 +18,10 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
       catalog.presets.map(\.display.displayName),
       ["Lung", "Soft Tissue", "Bone", "Brain"]
     )
-    XCTAssertTrue(catalog.presets.allSatisfy { $0.version.description == "1.0.0" })
+    XCTAssertEqual(
+      catalog.presets.map(\.version.description),
+      ["1.0.0", "1.0.0", "1.1.0", "1.0.0"]
+    )
     XCTAssertEqual(Set(catalog.presets.map(\.contentIdentity.digest)).count, 4)
   }
 

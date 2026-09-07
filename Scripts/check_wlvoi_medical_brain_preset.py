@@ -52,6 +52,11 @@ EXPECTED_INVENTORY = {
     # body and cortical thresholds the Core support exclusion is derived from.
     ("A", "Sources/VoxeliaMedical/MedicalPresentationSupportExclusion.swift"),
     ("A", "Governance/POST_PH12_MEDICAL_PRESENTATION_SUPPORT_EXCLUSION.json"),
+    # Bone opacity-onset successor (AGENTS.md, 2026-09-07): the Bone material
+    # revision 1.1.0 begins opacity at +200 HU; the Brain preset is untouched.
+    ("M", "Sources/VoxeliaMedical/MedicalPresets.swift"),
+    ("A", "Governance/POST_PH12_MEDICAL_BONE_OPACITY_ONSET.json"),
+    ("A", "Tests/VoxeliaMedicalTests/MedicalBoneOpacityOnsetTests.swift"),
 }
 
 
