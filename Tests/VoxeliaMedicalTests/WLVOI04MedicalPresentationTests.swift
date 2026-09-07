@@ -411,12 +411,24 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
     let policy = try MedicalPresentationFieldPolicy.computedTomographyVolumeRendering()
     XCTAssertEqual(policy.targetVoxelSpacingMillimetres, 1.0)
     XCTAssertFalse(policy.rationale.isEmpty)
-    let thin = try policy.reductionFactors(for: VoxelSpacing3D(x: 0.527, y: 0.527, z: 0.3))
+    let large = try VolumeDimensions(x: 512, y: 512, z: 2_580)
+    let thin = try policy.reductionFactors(
+      for: VoxelSpacing3D(x: 0.527, y: 0.527, z: 0.3), dimensions: large
+    )
     XCTAssertEqual([thin.x, thin.y, thin.z], [2, 2, 3])
-    let thick = try policy.reductionFactors(for: VoxelSpacing3D(x: 0.53, y: 0.53, z: 1.0))
+    let thick = try policy.reductionFactors(
+      for: VoxelSpacing3D(x: 0.53, y: 0.53, z: 1.0), dimensions: large
+    )
     XCTAssertEqual([thick.x, thick.y, thick.z], [2, 2, 1])
-    let native = try policy.reductionFactors(for: VoxelSpacing3D(x: 0.8, y: 0.8, z: 1.5))
+    let native = try policy.reductionFactors(
+      for: VoxelSpacing3D(x: 0.8, y: 0.8, z: 1.5), dimensions: large
+    )
     XCTAssertTrue(native.isIdentity)
+    // A two-voxel synthetic extent is never reduced below Core's minimum.
+    let tiny = try policy.reductionFactors(
+      for: VoxelSpacing3D(x: 0.5, y: 0.5, z: 0.5), dimensions: VolumeDimensions(x: 2, y: 2, z: 2)
+    )
+    XCTAssertTrue(tiny.isIdentity)
     let again = try MedicalPresentationFieldPolicy.computedTomographyVolumeRendering()
     XCTAssertEqual(again.contentIdentity, policy.contentIdentity)
     let other = try MedicalPresentationFieldPolicy(

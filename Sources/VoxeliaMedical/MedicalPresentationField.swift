@@ -22,7 +22,8 @@ public struct MedicalPresentationFieldPolicy: Hashable, Sendable {
     // Numeric validation is delegated to Core so the two contracts cannot drift.
     _ = try ScalarVolumeReductionFactors.nearest(
       toTargetSpacing: targetVoxelSpacingMillimetres,
-      for: VoxelSpacing3D(x: 1, y: 1, z: 1)
+      for: VoxelSpacing3D(x: 1, y: 1, z: 1),
+      dimensions: VolumeDimensions(x: 64, y: 64, z: 64)
     )
     let validatedRationale = try validateMedicalText(rationale, field: .intendedMeaning)
     contentIdentity = try MedicalPresentationContentIdentity(
@@ -50,13 +51,15 @@ public struct MedicalPresentationFieldPolicy: Hashable, Sendable {
     )
   }
 
-  /// Core reduction factors for a source spacing under this policy.
-  public func reductionFactors(for spacing: VoxelSpacing3D) throws
-    -> ScalarVolumeReductionFactors
-  {
+  /// Core reduction factors for a source spacing and extent under this policy;
+  /// Core keeps at least two voxels per axis.
+  public func reductionFactors(
+    for spacing: VoxelSpacing3D, dimensions: VolumeDimensions
+  ) throws -> ScalarVolumeReductionFactors {
     try ScalarVolumeReductionFactors.nearest(
       toTargetSpacing: targetVoxelSpacingMillimetres,
-      for: spacing
+      for: spacing,
+      dimensions: dimensions
     )
   }
 }
