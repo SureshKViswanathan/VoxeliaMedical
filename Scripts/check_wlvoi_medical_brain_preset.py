@@ -20,12 +20,12 @@ GOVERNANCE = "Governance/POST_PH12_WLVOI_MEDICAL_BRAIN_PRESET.json"
 GOVERNANCE_SHA256 = "f0505df6071d533d0a33884df529f9d457fb8e4b382f3d49993bb12e3fd22460"
 SOURCE = "Sources/VoxeliaMedical/MedicalPresentationPresets.swift"
 TEST = "Tests/VoxeliaMedicalTests/WLVOI04MedicalPresentationTests.swift"
-# Repinned to VoxeliaCore 366dc813 (presentation raster mapping successor).
+# Repinned to VoxeliaCore a545c00b (presentation field support exclusion successor).
 # The sole production dependency is allowed to move
 # from the base-commit snapshot to exactly this accepted Core revision; the
 # freeze is replaced by an exact-pin check (core_pin_errors), not removed.
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_COMMIT = "366dc8133dac11fb7c3ff8744b949f48d4a7832d"
+CORE_COMMIT = "a545c00bd3ec193b364066badd849d49d3089a84"
 EXPECTED_INVENTORY = {
     ("M", "AGENTS.md"),
     ("A", GOVERNANCE),
@@ -48,6 +48,10 @@ EXPECTED_INVENTORY = {
     # CT target voxel size the Core box reduction is derived from.
     ("A", "Sources/VoxeliaMedical/MedicalPresentationField.swift"),
     ("A", "Governance/POST_PH12_MEDICAL_PRESENTATION_FIELD.json"),
+    # Support-exclusion successor (AGENTS.md, 2026-09-07): Medical owns the CT
+    # body and cortical thresholds the Core support exclusion is derived from.
+    ("A", "Sources/VoxeliaMedical/MedicalPresentationSupportExclusion.swift"),
+    ("A", "Governance/POST_PH12_MEDICAL_PRESENTATION_SUPPORT_EXCLUSION.json"),
 }
 
 

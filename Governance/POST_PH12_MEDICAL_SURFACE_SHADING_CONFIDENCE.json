@@ -13,8 +13,8 @@
  },
  "coreDependency": {
   "repository": "Raster-Lab/VoxeliaCore",
-  "commit": "366dc8133dac11fb7c3ff8744b949f48d4a7832d",
-  "tree": "959c0349d7cefd49bbbfe0dcdca4f3eba46cc660",
+  "commit": "a545c00bd3ec193b364066badd849d49d3089a84",
+  "tree": "b4263cd8cf7cdad54c7bf22b76a561c49c6831d0",
   "successor": "volume box reduction"
  },
  "policy": {

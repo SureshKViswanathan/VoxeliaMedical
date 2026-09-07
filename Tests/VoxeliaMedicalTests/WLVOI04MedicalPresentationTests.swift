@@ -444,4 +444,63 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
       try MedicalPresentationFieldPolicy(targetVoxelSpacingMillimetres: 1, rationale: " ")
     )
   }
+
+  // MARK: - Support exclusion (presentation-field successor)
+
+  func testSupportExclusionPolicyAnchorsThePatientOnCorticalBoneThroughCore() throws {
+    let policy = try MedicalPresentationSupportExclusionPolicy.computedTomographyVolumeRendering()
+    XCTAssertEqual(policy.bodyThresholdHounsfield, -500)
+    XCTAssertEqual(policy.corticalThresholdHounsfield, 700)
+    XCTAssertEqual(policy.minimumCorticalVoxelCount, 1_000)
+    XCTAssertEqual(policy.minimumBoundaryFaces, 2)
+    XCTAssertEqual(policy.maximumExcludedFraction, 0.30)
+    XCTAssertFalse(policy.rationale.isEmpty)
+    let core = try policy.corePolicy()
+    XCTAssertEqual(core.calibratedThreshold, -500)
+    XCTAssertEqual(core.calibratedDenseThreshold, 700)
+    XCTAssertEqual(core.minimumDenseVoxelCount, 1_000)
+    XCTAssertEqual(core.minimumBoundaryFaces, 2)
+    XCTAssertEqual(core.maximumExcludedFraction, 0.30)
+    let again = try MedicalPresentationSupportExclusionPolicy.computedTomographyVolumeRendering()
+    XCTAssertEqual(again.contentIdentity, policy.contentIdentity)
+    let other = try MedicalPresentationSupportExclusionPolicy(
+      bodyThresholdHounsfield: -500,
+      corticalThresholdHounsfield: 700,
+      minimumCorticalVoxelCount: 2_000,
+      minimumBoundaryFaces: 2,
+      maximumExcludedFraction: 0.30,
+      rationale: policy.rationale
+    )
+    XCTAssertNotEqual(other.contentIdentity, policy.contentIdentity)
+    // Numeric validation is Core's: a cortical threshold below the body
+    // threshold, a zero count, seven faces or an empty rationale refuse.
+    XCTAssertThrowsError(
+      try MedicalPresentationSupportExclusionPolicy(
+        bodyThresholdHounsfield: -500, corticalThresholdHounsfield: -600,
+        minimumCorticalVoxelCount: 1_000, minimumBoundaryFaces: 2,
+        maximumExcludedFraction: 0.30, rationale: policy.rationale
+      )
+    )
+    XCTAssertThrowsError(
+      try MedicalPresentationSupportExclusionPolicy(
+        bodyThresholdHounsfield: -500, corticalThresholdHounsfield: 700,
+        minimumCorticalVoxelCount: 0, minimumBoundaryFaces: 2,
+        maximumExcludedFraction: 0.30, rationale: policy.rationale
+      )
+    )
+    XCTAssertThrowsError(
+      try MedicalPresentationSupportExclusionPolicy(
+        bodyThresholdHounsfield: -500, corticalThresholdHounsfield: 700,
+        minimumCorticalVoxelCount: 1_000, minimumBoundaryFaces: 7,
+        maximumExcludedFraction: 0.30, rationale: policy.rationale
+      )
+    )
+    XCTAssertThrowsError(
+      try MedicalPresentationSupportExclusionPolicy(
+        bodyThresholdHounsfield: -500, corticalThresholdHounsfield: 700,
+        minimumCorticalVoxelCount: 1_000, minimumBoundaryFaces: 2,
+        maximumExcludedFraction: 0.30, rationale: " "
+      )
+    )
+  }
 }
