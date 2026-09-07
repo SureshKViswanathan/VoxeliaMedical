@@ -142,8 +142,8 @@ The product owner's 2026-09-04 instruction to correct visible grain in the
 integrated Voxelia 3D presentation within the Voxelia stack authorises branch
 `claude/surface-shading-confidence` from exact Medical commit
 `4f20042205a053a26e2fb3b1aa0f74ab8021120e` and tree `eb7a146a9e0d2bae988f09193cc9b118eb65f272`. It repins the sole production
-dependency to VoxeliaCore resident block skipping and history correction successor
-`bf77962977e2123416a1f1da69c238d59feaf17a`.
+dependency to VoxeliaCore constant field interpolation correction successor
+`1c4b970f69d9becd8fcc5f9098eb30cccff34247`.
 
 Medical owns the CT meaning of headlight confidence: `MedicalSurfaceShadingPolicy`
 (ramp in Hounsfield units per millimetre, central-difference stencil radius in
