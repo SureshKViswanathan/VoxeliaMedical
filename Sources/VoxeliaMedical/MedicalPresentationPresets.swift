@@ -179,6 +179,8 @@ public struct MedicalSurfaceShadingPolicy: Hashable, Sendable {
   public let gradientConfidenceRamp: Double
   /// Central-difference half-width in voxels used for the surface normal.
   public let gradientStencilRadius: Int
+  /// Alternate half-width used only by an explicit preview quality commitment.
+  public let previewGradientStencilRadius: Int?
   /// Human-readable justification of the chosen values.
   public let rationale: String
   public let contentIdentity: MedicalPresentationContentIdentity
@@ -186,11 +188,13 @@ public struct MedicalSurfaceShadingPolicy: Hashable, Sendable {
   public init(
     gradientConfidenceRamp: Double,
     gradientStencilRadius: Int,
-    rationale: String
+    rationale: String,
+    previewGradientStencilRadius: Int? = nil
   ) throws {
     let core = try RenderHeadlightPolicy(
       gradientConfidenceRamp: gradientConfidenceRamp,
-      gradientStencilRadius: gradientStencilRadius
+      gradientStencilRadius: gradientStencilRadius,
+      previewGradientStencilRadius: previewGradientStencilRadius
     )
     let validatedRationale = try validateMedicalText(rationale, field: .intendedMeaning)
     contentIdentity = try MedicalPresentationContentIdentity(
@@ -201,13 +205,15 @@ public struct MedicalSurfaceShadingPolicy: Hashable, Sendable {
     }
     self.gradientConfidenceRamp = core.gradientConfidenceRamp
     self.gradientStencilRadius = core.gradientStencilRadius
+    self.previewGradientStencilRadius = core.previewGradientStencilRadius
     self.rationale = validatedRationale
   }
 
   public func coreHeadlightPolicy() throws -> RenderHeadlightPolicy {
     try RenderHeadlightPolicy(
       gradientConfidenceRamp: gradientConfidenceRamp,
-      gradientStencilRadius: gradientStencilRadius
+      gradientStencilRadius: gradientStencilRadius,
+      previewGradientStencilRadius: previewGradientStencilRadius
     )
   }
 }
@@ -449,12 +455,18 @@ public enum MedicalPresentationPresetLibrary {
     )
   }
 
-  /// The Bone material declares no headlight confidence. Mineralised-tissue
-  /// presentation depends on crisp per-voxel cortical and trabecular shading;
-  /// a wider central-difference stencil visibly softens those edges and the
-  /// ramp gains almost nothing on a material that is transparent in soft
-  /// tissue, so Bone keeps Core's historical hard shading over a one-voxel
-  /// stencil. Only the soft-tissue and lung materials carry a policy.
+  /// Preserve Bone's one-voxel primary shading. A renderer that explicitly
+  /// commits preview quality may use the wider stencil during motion;
+  /// returning to primary quality restores the original fine shading.
+  public static func boneSurfaceShading() throws -> MedicalSurfaceShadingPolicy {
+    try MedicalSurfaceShadingPolicy(
+      gradientConfidenceRamp: 0,
+      gradientStencilRadius: 1,
+      rationale:
+        "Keep the one-voxel hard headlight for primary Bone detail; use a two-voxel normal stencil only when the renderer explicitly commits preview shading, with unchanged material opacity and scalar window.",
+      previewGradientStencilRadius: 2
+    )
+  }
 
   public static func computedTomographyLung() throws -> MedicalPresentationPreset {
     try make(
@@ -478,13 +490,11 @@ public enum MedicalPresentationPresetLibrary {
     )
   }
 
-  /// The Bone presentation preset is revision 1.1.0: its material opacity
-  /// onset moved from +120 HU to +200 HU (see `MedicalPresetLibrary
-  /// .computedTomographyBone()`); the display window is unchanged. The version
-  /// is part of the provenance and content identity, so no consumer can take
-  /// the revised material for the 1.0.0 definition.
+  /// Revision 1.2.0 adds an explicit preview-only shading stencil. The 1.1.0
+  /// opacity onset, all knots, display window and primary shading remain.
+  /// Version and provenance bind the complete presentation definition.
   public static var boneRevision: MedicalPresetVersion {
-    get throws { try MedicalPresetVersion(major: 1, minor: 1, patch: 0) }
+    get throws { try MedicalPresetVersion(major: 1, minor: 2, patch: 0) }
   }
 
   public static func computedTomographyBone() throws -> MedicalPresentationPreset {
@@ -495,7 +505,7 @@ public enum MedicalPresentationPresetLibrary {
       centre: MedicalBoneWindowLevel.defaultLevel,
       width: MedicalBoneWindowLevel.defaultWidth,
       legacyMaterial: MedicalPresetLibrary.computedTomographyBone(),
-      surfaceShading: nil
+      surfaceShading: boneSurfaceShading()
     )
   }
 

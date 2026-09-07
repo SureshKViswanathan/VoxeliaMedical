@@ -204,3 +204,19 @@ one thin-kernel whole-spine series the soft-tissue veil energy under the Bone
 material fell from 0.061 to 0.015 with the bone surface unchanged. This is a
 rendering-quality value, not a performance, diagnostic, clinical, patient-use,
 release or distribution claim.
+
+
+## Bone preview-only shading successor
+
+The owner's 2026-09-07 request to reduce zoom/rotation grain without slower
+interaction authorizes `codex/voxelia-bone-preview-shading`. Bone presentation
+revision 1.2.0 keeps its primary one-voxel hard headlight, opacity knots, colours
+and display window. Medical supplies a two-voxel alternate only for an explicit
+Core preview quality commitment. This preserves the prior decision against
+widening settled Bone shading. Core owns numerical validation and execution;
+Raster owns entering and ending preview quality. The new value is bound in
+Medical provenance/content identity and passed through Bone W/L mappings.
+Other presets retain their prior values. Update exact Core pins and append
+successor governance; preserve protected licence and historical records.
+Studies and derived measurements stay outside Git. Verification does not
+constitute clinical, patient-use, performance or release authorization.

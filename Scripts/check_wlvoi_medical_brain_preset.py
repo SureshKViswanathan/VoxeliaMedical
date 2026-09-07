@@ -25,7 +25,7 @@ TEST = "Tests/VoxeliaMedicalTests/WLVOI04MedicalPresentationTests.swift"
 # from the base-commit snapshot to exactly this accepted Core revision; the
 # freeze is replaced by an exact-pin check (core_pin_errors), not removed.
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_COMMIT = "1c4b970f69d9becd8fcc5f9098eb30cccff34247"
+CORE_COMMIT = "f70ad314304376f68b1711b4eeaaf5da373de2c8"
 EXPECTED_INVENTORY = {
     ("M", "AGENTS.md"),
     ("A", GOVERNANCE),
@@ -57,6 +57,8 @@ EXPECTED_INVENTORY = {
     ("M", "Sources/VoxeliaMedical/MedicalPresets.swift"),
     ("A", "Governance/POST_PH12_MEDICAL_BONE_OPACITY_ONSET.json"),
     ("A", "Tests/VoxeliaMedicalTests/MedicalBoneOpacityOnsetTests.swift"),
+    # Bone preview-only stencil successor: primary shading stays unchanged.
+    ("A", "Governance/POST_PH12_MEDICAL_BONE_PREVIEW_SHADING.json"),
 }
 
 
