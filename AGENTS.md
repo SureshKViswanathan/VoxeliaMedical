@@ -135,3 +135,72 @@ mapping mathematics and target state, and the product owns selection. Validate
 with deterministic synthetic analytical probes, replay the WLVOI-04A
 predecessor in a disposable no-local checkout, and make no release, clinical or
 patient-use claim.
+
+## Surface-shading confidence successor
+
+The product owner's 2026-09-04 instruction to correct visible grain in the
+integrated Voxelia 3D presentation within the Voxelia stack authorises branch
+`claude/surface-shading-confidence` from exact Medical commit
+`4f20042205a053a26e2fb3b1aa0f74ab8021120e` and tree `eb7a146a9e0d2bae988f09193cc9b118eb65f272`. It repins the sole production
+dependency to VoxeliaCore constant field interpolation correction successor
+`1c4b970f69d9becd8fcc5f9098eb30cccff34247`.
+
+Medical owns the CT meaning of headlight confidence: `MedicalSurfaceShadingPolicy`
+(ramp in Hounsfield units per millimetre, central-difference stencil radius in
+voxels, attributed rationale) is carried by the optional 3D material and resolves
+into Core's `RenderMaterialMapping.headlightPolicy`. Lung and Soft Tissue use
+200 HU/mm over a two-voxel stencil; Bone declares no policy and keeps Core's
+historical hard shading over a one-voxel stencil (the owner judged the wider
+stencil to soften cortical and trabecular edges on thin-slice bone-kernel CT,
+2026-09-06); Brain remains display-only. Numeric validation is delegated to
+Core so the contracts cannot drift. Preserve every legacy material control point,
+display window, prior preset, historical governance record and checker. This
+candidate makes no main-merge, tag, release, clinical, patient-use,
+product-default or performance claim.
+
+## Presentation-field successor
+
+- The product owner's 2026-09-06 direction that both the interactive and the
+  settled CT presentation read one reduced field authorizes
+  `MedicalPresentationFieldPolicy` on branch `claude/surface-shading-confidence`:
+  Medical owns the CT target voxel size (one millimetre isotropic, with its
+  rationale); Core owns the box-reduction mechanism and the nearest-factor
+  derivation (`ScalarVolumeReductionFactors.nearest`), to which numeric
+  validation is delegated. Series at or above the target keep their native
+  sampling. No material, display or shading value changes.
+
+## Presentation-field support-exclusion successor
+
+The product owner's 2026-09-07 instruction that the integrated Voxelia 3D
+presentation still fall short of the quality bar, with the patient support
+rendering through the mineralised-tissue material, authorises
+`MedicalPresentationSupportExclusionPolicy` on branch
+`claude/surface-shading-confidence`. Medical owns the CT values: structure
+from -500 HU, cortical bone from +700 HU with at least one cubic centimetre
+(1,000 one-millimetre voxels) anchoring the patient and retaining any
+bone-bearing structure, a spanning structure touching at least two field
+faces, and at most 30 % of structure excluded. Core owns the mechanism
+(`ScalarVolumeSupportExclusion`) and the numeric validation; Medical validates
+only its rationale. Measured on one thin-kernel whole-spine series the couch
+held 60 voxels at or above +700 HU where the body held 868,494, while at
++300 HU the couch held 663,646: the cortical anchor is what tells a composite
+support from bone-bearing anatomy. This is a rendering-quality value, not a
+performance, diagnostic, clinical, patient-use, release or distribution claim.
+
+## Bone opacity-onset successor
+
+The product owner's 2026-09-07 instruction that the integrated Voxelia 3D
+presentation still fall short of the quality bar, with a residual veil over the
+mineralised anatomy once the patient support is excluded, authorises Bone
+presentation preset revision 1.1.0 on branch `claude/surface-shading-confidence`.
+Medical owns the CT value: the Bone material's opacity onset moves from +120 HU
+to +200 HU, an `enhanced parenchyma` intent probe at +150 HU (opacity exactly 0)
+guards it, and every knot from +250 HU upward, the colour, the absence of a
+surface-shading policy and the 400/1800 display window are unchanged. The
+revision is part of the provenance and content identity so no consumer can
+mistake the revised material for the 1.0.0 definition; Lung, Soft Tissue and
+Brain stay at 1.0.0. Core owns the mapping mathematics. Measured headlessly on
+one thin-kernel whole-spine series the soft-tissue veil energy under the Bone
+material fell from 0.061 to 0.015 with the bone surface unchanged. This is a
+rendering-quality value, not a performance, diagnostic, clinical, patient-use,
+release or distribution claim.

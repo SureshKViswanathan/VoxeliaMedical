@@ -1,0 +1,51 @@
+{
+ "schemaVersion": "1.0.0",
+ "recordType": "post_ph12_medical_bone_opacity_onset",
+ "repository": "Raster-Lab/VoxeliaMedical",
+ "recordId": "POST-PH12-MEDICAL-BONE-OPACITY-ONSET-001",
+ "authority": {
+  "kind": "product_owner_instruction",
+  "date": "2026-09-07",
+  "statement": "The integrated Voxelia 3D presentation still falls short of the quality bar: with the patient support excluded, a residual veil remains over the mineralised anatomy. Medical owns the CT value at which the Bone material becomes opaque."
+ },
+ "definition": {
+  "presentationPreset": "preset.ct.bone",
+  "previousVersion": "1.0.0",
+  "version": "1.1.0",
+  "material": {
+   "identifier": "preset.ct.bone.material",
+   "previousOpacityOnsetHounsfield": 120,
+   "opacityOnsetHounsfield": 200,
+   "unchangedKnotsHounsfield": [250, 450, 700, 1500],
+   "unchangedColour": true,
+   "surfaceShadingPolicy": null
+  },
+  "display": {
+   "identifier": "preset.ct.bone.display",
+   "centre": 400,
+   "width": 1800,
+   "changed": false
+  },
+  "intentProfile": {
+   "addedProbe": {"label": "enhanced parenchyma", "calibratedScalar": 150, "minimumOpacity": 0, "maximumOpacity": 0},
+   "retainedProbes": ["aerated lung", "soft tissue", "cortical bone"]
+  },
+  "versionInProvenanceAndContentIdentity": true
+ },
+ "rationale": "Thin-slice clinical CT carries tens of Hounsfield units of quantum noise per voxel. With opacity beginning at +120 HU the positive tail of that noise in dense soft tissue (enhanced parenchyma, vessels) accumulated along every ray into a veil over bone. Beginning at +200 HU clears enhanced parenchyma while the first visible knot (+250 HU, opacity 0.04) and everything above it, and so the cortical and trabecular appearance, are unchanged. Trabecular bone below +200 HU no longer contributes to the Bone presentation; it never rendered above 0.025 opacity before.",
+ "evidenceBasis": "Product-side headless measurement on one thin-kernel whole-spine clinical CT (not committed): with the onset rewritten to +200 HU the settled-frame soft-tissue veil energy under the Bone material fell from 0.061 to 0.015 with the bone surface signal unchanged. Deterministic witnesses live in MedicalBoneOpacityOnsetTests.",
+ "boundary": {
+  "medicalOwnsNamedValue": true,
+  "coreOwnsMappingMathematics": true,
+  "applicationInventsNoValue": true,
+  "otherPresetsUnchanged": ["preset.ct.lung", "preset.ct.soft-tissue", "preset.ct.brain"],
+  "displayWindowsUnchanged": true
+ },
+ "claims": {
+  "renderingQualityCorrection": true,
+  "performance": false,
+  "clinical": false,
+  "patientUse": false,
+  "release": false
+ }
+}

@@ -202,6 +202,13 @@ public enum MedicalPresetLibrary {
     )
   }
 
+  /// Bone material revision 1.1.0 (2026-09-07): opacity begins at +200 HU, not
+  /// +120 HU. Thin-slice clinical CT carries tens of Hounsfield units of
+  /// quantum noise per voxel; with the onset at +120 HU the positive tail of
+  /// that noise in dense soft tissue accumulated along every ray into a veil
+  /// over the mineralised anatomy. The new onset clears enhanced parenchyma
+  /// (validated at +150 HU) while every knot from +250 HU upward, and so the
+  /// cortical and trabecular appearance, is unchanged.
   public static func computedTomographyBone() throws -> MedicalRenderingPreset {
     try preset(
       identifier: "preset.ct.bone",
@@ -210,11 +217,12 @@ public enum MedicalPresetLibrary {
       probes: [
         probe("aerated lung", -700, 0, 0.01),
         probe("soft tissue", 40, 0, 0.02),
+        probe("enhanced parenchyma", 150, 0, 0),
         probe("cortical bone", 700, 0.45, 0.75),
       ],
       points: [
         point(-1024, 1.00, 0.86, 0.66, 0),
-        point(120, 1.00, 0.86, 0.66, 0),
+        point(200, 1.00, 0.86, 0.66, 0),
         point(250, 1.00, 0.82, 0.58, 0.04),
         point(450, 1.00, 0.86, 0.65, 0.25),
         point(700, 1.00, 0.92, 0.78, 0.60),

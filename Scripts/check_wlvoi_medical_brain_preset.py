@@ -20,12 +20,12 @@ GOVERNANCE = "Governance/POST_PH12_WLVOI_MEDICAL_BRAIN_PRESET.json"
 GOVERNANCE_SHA256 = "f0505df6071d533d0a33884df529f9d457fb8e4b382f3d49993bb12e3fd22460"
 SOURCE = "Sources/VoxeliaMedical/MedicalPresentationPresets.swift"
 TEST = "Tests/VoxeliaMedicalTests/WLVOI04MedicalPresentationTests.swift"
-# Repinned to VoxeliaCore 32100515 (immutable-storage adoption successor).
+# Repinned to VoxeliaCore 1c4b970f (constant field interpolation correction successor).
 # The sole production dependency is allowed to move
 # from the base-commit snapshot to exactly this accepted Core revision; the
 # freeze is replaced by an exact-pin check (core_pin_errors), not removed.
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_COMMIT = "32100515e01972f7b4707dce36c13b1373ae1ca0"
+CORE_COMMIT = "1c4b970f69d9becd8fcc5f9098eb30cccff34247"
 EXPECTED_INVENTORY = {
     ("M", "AGENTS.md"),
     ("A", GOVERNANCE),
@@ -40,6 +40,23 @@ EXPECTED_INVENTORY = {
     ("A", "Scripts/Tests/test_check_wlvoi_medical_brain_preset.py"),
     ("M", SOURCE),
     ("M", TEST),
+    # Surface-shading confidence successor (AGENTS.md, 2026-09-04): Medical
+    # owns the CT headlight confidence values consumed through the repinned
+    # Core gradient-confidence headlight contract.
+    ("A", "Governance/POST_PH12_MEDICAL_SURFACE_SHADING_CONFIDENCE.json"),
+    # Presentation-field successor (AGENTS.md, 2026-09-06): Medical owns the
+    # CT target voxel size the Core box reduction is derived from.
+    ("A", "Sources/VoxeliaMedical/MedicalPresentationField.swift"),
+    ("A", "Governance/POST_PH12_MEDICAL_PRESENTATION_FIELD.json"),
+    # Support-exclusion successor (AGENTS.md, 2026-09-07): Medical owns the CT
+    # body and cortical thresholds the Core support exclusion is derived from.
+    ("A", "Sources/VoxeliaMedical/MedicalPresentationSupportExclusion.swift"),
+    ("A", "Governance/POST_PH12_MEDICAL_PRESENTATION_SUPPORT_EXCLUSION.json"),
+    # Bone opacity-onset successor (AGENTS.md, 2026-09-07): the Bone material
+    # revision 1.1.0 begins opacity at +200 HU; the Brain preset is untouched.
+    ("M", "Sources/VoxeliaMedical/MedicalPresets.swift"),
+    ("A", "Governance/POST_PH12_MEDICAL_BONE_OPACITY_ONSET.json"),
+    ("A", "Tests/VoxeliaMedicalTests/MedicalBoneOpacityOnsetTests.swift"),
 }
 
 

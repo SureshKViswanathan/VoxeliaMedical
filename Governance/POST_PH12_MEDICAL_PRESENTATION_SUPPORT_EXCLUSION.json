@@ -1,0 +1,36 @@
+{
+ "schemaVersion": "1.0.0",
+ "recordType": "post_ph12_medical_presentation_support_exclusion",
+ "repository": "Raster-Lab/VoxeliaMedical",
+ "recordId": "POST-PH12-MEDICAL-PRESENTATION-SUPPORT-EXCLUSION-001",
+ "authority": {
+  "kind": "product_owner_instruction",
+  "date": "2026-09-07",
+  "statement": "The patient support still renders through the mineralised-tissue material of the integrated Voxelia 3D presentation; Medical owns the CT values under which Core's support exclusion removes it without touching anatomy."
+ },
+ "coreDependency": {
+  "commit": "1c4b970f69d9becd8fcc5f9098eb30cccff34247",
+  "tree": "9db199388d5ef641ca36e8249907948a9b0e1382"
+ },
+ "policy": {
+  "type": "MedicalPresentationSupportExclusionPolicy",
+  "identityDomain": "voxelia.medical.presentation-support-exclusion-policy.v1",
+  "value": {
+   "bodyThresholdHounsfield": -500,
+   "corticalThresholdHounsfield": 700,
+   "minimumCorticalVoxelCount": 1000,
+   "minimumBoundaryFaces": 2,
+   "maximumExcludedFraction": 0.3
+  },
+  "measurement": "On one thin-kernel whole-spine series at a one-millimetre field the couch held 60 voxels at or above +700 HU (663,646 at or above +300 HU) where the body held 868,494; the couch spanned five field faces.",
+  "appliesTo": "the Core presentation field after reduction and depth bounding, before residency",
+  "numericValidationDelegatedToCore": true
+ },
+ "claims": {
+  "renderingQualityCorrection": true,
+  "performance": false,
+  "clinical": false,
+  "patientUse": false,
+  "release": false
+ }
+}

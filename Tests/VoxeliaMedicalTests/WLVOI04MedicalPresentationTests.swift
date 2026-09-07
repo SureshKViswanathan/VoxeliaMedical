@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 import VoxeliaCore
+import VoxeliaImaging
 import VoxeliaRendering
 import XCTest
 
@@ -17,7 +18,10 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
       catalog.presets.map(\.display.displayName),
       ["Lung", "Soft Tissue", "Bone", "Brain"]
     )
-    XCTAssertTrue(catalog.presets.allSatisfy { $0.version.description == "1.0.0" })
+    XCTAssertEqual(
+      catalog.presets.map(\.version.description),
+      ["1.0.0", "1.0.0", "1.1.0", "1.0.0"]
+    )
     XCTAssertEqual(Set(catalog.presets.map(\.contentIdentity.digest)).count, 4)
   }
 
@@ -82,6 +86,78 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
         legacy.transferFunction
       )
     }
+  }
+
+  func testCuratedMaterialsCarryMedicalOwnedHeadlightConfidence() throws {
+    let expectations: [(MedicalPresentationPreset, Double, Int)] = [
+      (try MedicalPresentationPresetLibrary.computedTomographyLung(), 200, 2),
+      (try MedicalPresentationPresetLibrary.computedTomographySoftTissue(), 200, 2),
+    ]
+    for (preset, ramp, radius) in expectations {
+      let material = try XCTUnwrap(preset.material)
+      let shading = try XCTUnwrap(material.surfaceShading)
+      XCTAssertEqual(shading.gradientConfidenceRamp, ramp)
+      XCTAssertEqual(shading.gradientStencilRadius, radius)
+      XCTAssertFalse(shading.rationale.isEmpty)
+      let core = try material.coreMapping()
+      XCTAssertEqual(
+        core.headlightPolicy,
+        try RenderHeadlightPolicy(gradientConfidenceRamp: ramp, gradientStencilRadius: radius)
+      )
+      let resolution = try preset.resolve(in: compatibleContext())
+      XCTAssertEqual(resolution.mapping?.materialMapping?.headlightPolicy, core.headlightPolicy)
+    }
+    XCTAssertNil(try MedicalPresentationPresetLibrary.computedTomographyBrain().material)
+    // Bone keeps Core's historical hard shading: crisp cortical and
+    // trabecular edges matter more than the small noise gain.
+    let bone = try XCTUnwrap(MedicalPresentationPresetLibrary.computedTomographyBone().material)
+    XCTAssertNil(bone.surfaceShading)
+    XCTAssertNil(try bone.coreMapping().headlightPolicy)
+    let guidance = try MedicalBoneWindowLevel(level: 500, width: 900).presentationMapping()
+    XCTAssertNil(guidance.materialMapping?.headlightPolicy)
+  }
+
+  func testSurfaceShadingIsIdentityBearingAndDelegatesNumericValidationToCore() throws {
+    let softTissue = try MedicalPresentationPresetLibrary.computedTomographySoftTissue()
+    let material = try XCTUnwrap(softTissue.material)
+    let unshaded = try MedicalVolumeMaterialPreset(
+      identifier: material.identifier,
+      version: material.version,
+      intendedMeaning: material.intendedMeaning,
+      modalityProfile: material.modalityProfile,
+      valueRequirement: material.valueRequirement,
+      transferFunction: material.transferFunction,
+      scalarBinding: material.scalarBinding,
+      provenance: material.provenance,
+      validationProfile: material.validationProfile
+    )
+    XCTAssertNil(unshaded.surfaceShading)
+    XCTAssertNil(try unshaded.coreMapping().headlightPolicy)
+    XCTAssertNotEqual(unshaded.contentIdentity, material.contentIdentity)
+    XCTAssertEqual(unshaded.transferFunction, material.transferFunction)
+    XCTAssertThrowsError(
+      try MedicalSurfaceShadingPolicy(
+        gradientConfidenceRamp: -1, gradientStencilRadius: 2, rationale: "negative"
+      )
+    ) { error in
+      XCTAssertEqual(error as? RenderingContractError, .invalidHeadlightPolicy)
+    }
+    XCTAssertThrowsError(
+      try MedicalSurfaceShadingPolicy(
+        gradientConfidenceRamp: 200, gradientStencilRadius: 9, rationale: "radius"
+      )
+    )
+    let first = try MedicalPresentationPresetLibrary.softTissueSurfaceShading()
+    let second = try MedicalPresentationPresetLibrary.softTissueSurfaceShading()
+    XCTAssertEqual(first.contentIdentity, second.contentIdentity)
+    XCTAssertNotEqual(
+      first.contentIdentity,
+      try MedicalSurfaceShadingPolicy(
+        gradientConfidenceRamp: 300,
+        gradientStencilRadius: 1,
+        rationale: "Synthetic comparison policy."
+      ).contentIdentity
+    )
   }
 
   func testCompatibilityReturnsAllFiveStatusesWithDeterministicReasons() throws {
@@ -329,6 +405,105 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
         )
       ),
       provenance: nil
+    )
+  }
+
+  // MARK: - Presentation field (D-99 successor)
+
+  func testPresentationFieldPolicyTargetsOneMillimetreAndDerivesFactorsThroughCore() throws {
+    let policy = try MedicalPresentationFieldPolicy.computedTomographyVolumeRendering()
+    XCTAssertEqual(policy.targetVoxelSpacingMillimetres, 1.0)
+    XCTAssertFalse(policy.rationale.isEmpty)
+    let large = try VolumeDimensions(x: 512, y: 512, z: 2_580)
+    let thin = try policy.reductionFactors(
+      for: VoxelSpacing3D(x: 0.527, y: 0.527, z: 0.3), dimensions: large
+    )
+    XCTAssertEqual([thin.x, thin.y, thin.z], [2, 2, 3])
+    let thick = try policy.reductionFactors(
+      for: VoxelSpacing3D(x: 0.53, y: 0.53, z: 1.0), dimensions: large
+    )
+    XCTAssertEqual([thick.x, thick.y, thick.z], [2, 2, 1])
+    let native = try policy.reductionFactors(
+      for: VoxelSpacing3D(x: 0.8, y: 0.8, z: 1.5), dimensions: large
+    )
+    XCTAssertTrue(native.isIdentity)
+    // A two-voxel synthetic extent is never reduced below Core's minimum.
+    let tiny = try policy.reductionFactors(
+      for: VoxelSpacing3D(x: 0.5, y: 0.5, z: 0.5), dimensions: VolumeDimensions(x: 2, y: 2, z: 2)
+    )
+    XCTAssertTrue(tiny.isIdentity)
+    let again = try MedicalPresentationFieldPolicy.computedTomographyVolumeRendering()
+    XCTAssertEqual(again.contentIdentity, policy.contentIdentity)
+    let other = try MedicalPresentationFieldPolicy(
+      targetVoxelSpacingMillimetres: 1.5, rationale: "test"
+    )
+    XCTAssertNotEqual(other.contentIdentity, policy.contentIdentity)
+    XCTAssertThrowsError(
+      try MedicalPresentationFieldPolicy(targetVoxelSpacingMillimetres: 0, rationale: "test")
+    ) { error in
+      XCTAssertTrue(error is ImagingContractError)
+    }
+    XCTAssertThrowsError(
+      try MedicalPresentationFieldPolicy(targetVoxelSpacingMillimetres: 1, rationale: " ")
+    )
+  }
+
+  // MARK: - Support exclusion (presentation-field successor)
+
+  func testSupportExclusionPolicyAnchorsThePatientOnCorticalBoneThroughCore() throws {
+    let policy = try MedicalPresentationSupportExclusionPolicy.computedTomographyVolumeRendering()
+    XCTAssertEqual(policy.bodyThresholdHounsfield, -500)
+    XCTAssertEqual(policy.corticalThresholdHounsfield, 700)
+    XCTAssertEqual(policy.minimumCorticalVoxelCount, 1_000)
+    XCTAssertEqual(policy.minimumBoundaryFaces, 2)
+    XCTAssertEqual(policy.maximumExcludedFraction, 0.30)
+    XCTAssertFalse(policy.rationale.isEmpty)
+    let core = try policy.corePolicy()
+    XCTAssertEqual(core.calibratedThreshold, -500)
+    XCTAssertEqual(core.calibratedDenseThreshold, 700)
+    XCTAssertEqual(core.minimumDenseVoxelCount, 1_000)
+    XCTAssertEqual(core.minimumBoundaryFaces, 2)
+    XCTAssertEqual(core.maximumExcludedFraction, 0.30)
+    let again = try MedicalPresentationSupportExclusionPolicy.computedTomographyVolumeRendering()
+    XCTAssertEqual(again.contentIdentity, policy.contentIdentity)
+    let other = try MedicalPresentationSupportExclusionPolicy(
+      bodyThresholdHounsfield: -500,
+      corticalThresholdHounsfield: 700,
+      minimumCorticalVoxelCount: 2_000,
+      minimumBoundaryFaces: 2,
+      maximumExcludedFraction: 0.30,
+      rationale: policy.rationale
+    )
+    XCTAssertNotEqual(other.contentIdentity, policy.contentIdentity)
+    // Numeric validation is Core's: a cortical threshold below the body
+    // threshold, a zero count, seven faces or an empty rationale refuse.
+    XCTAssertThrowsError(
+      try MedicalPresentationSupportExclusionPolicy(
+        bodyThresholdHounsfield: -500, corticalThresholdHounsfield: -600,
+        minimumCorticalVoxelCount: 1_000, minimumBoundaryFaces: 2,
+        maximumExcludedFraction: 0.30, rationale: policy.rationale
+      )
+    )
+    XCTAssertThrowsError(
+      try MedicalPresentationSupportExclusionPolicy(
+        bodyThresholdHounsfield: -500, corticalThresholdHounsfield: 700,
+        minimumCorticalVoxelCount: 0, minimumBoundaryFaces: 2,
+        maximumExcludedFraction: 0.30, rationale: policy.rationale
+      )
+    )
+    XCTAssertThrowsError(
+      try MedicalPresentationSupportExclusionPolicy(
+        bodyThresholdHounsfield: -500, corticalThresholdHounsfield: 700,
+        minimumCorticalVoxelCount: 1_000, minimumBoundaryFaces: 7,
+        maximumExcludedFraction: 0.30, rationale: policy.rationale
+      )
+    )
+    XCTAssertThrowsError(
+      try MedicalPresentationSupportExclusionPolicy(
+        bodyThresholdHounsfield: -500, corticalThresholdHounsfield: 700,
+        minimumCorticalVoxelCount: 1_000, minimumBoundaryFaces: 2,
+        maximumExcludedFraction: 0.30, rationale: " "
+      )
     )
   }
 }
