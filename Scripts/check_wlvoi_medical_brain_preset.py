@@ -20,12 +20,12 @@ GOVERNANCE = "Governance/POST_PH12_WLVOI_MEDICAL_BRAIN_PRESET.json"
 GOVERNANCE_SHA256 = "f0505df6071d533d0a33884df529f9d457fb8e4b382f3d49993bb12e3fd22460"
 SOURCE = "Sources/VoxeliaMedical/MedicalPresentationPresets.swift"
 TEST = "Tests/VoxeliaMedicalTests/WLVOI04MedicalPresentationTests.swift"
-# Repinned to VoxeliaCore a4524c2d (exclusion sentinel adoption successor).
+# Repinned to VoxeliaCore bf779629 (resident block skipping and history correction successor).
 # The sole production dependency is allowed to move
 # from the base-commit snapshot to exactly this accepted Core revision; the
 # freeze is replaced by an exact-pin check (core_pin_errors), not removed.
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_COMMIT = "a4524c2d5a8868ec851805dba426e059d72455b2"
+CORE_COMMIT = "bf77962977e2123416a1f1da69c238d59feaf17a"
 EXPECTED_INVENTORY = {
     ("M", "AGENTS.md"),
     ("A", GOVERNANCE),

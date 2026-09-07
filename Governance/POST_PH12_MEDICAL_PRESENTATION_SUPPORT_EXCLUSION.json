@@ -9,8 +9,8 @@
   "statement": "The patient support still renders through the mineralised-tissue material of the integrated Voxelia 3D presentation; Medical owns the CT values under which Core's support exclusion removes it without touching anatomy."
  },
  "coreDependency": {
-  "commit": "a4524c2d5a8868ec851805dba426e059d72455b2",
-  "tree": "e58db2a56e0250c1a503332309a256d020f0cb79"
+  "commit": "bf77962977e2123416a1f1da69c238d59feaf17a",
+  "tree": "59e6be3505bc4dc07befad940a61277d8a0767ac"
  },
  "policy": {
   "type": "MedicalPresentationSupportExclusionPolicy",
