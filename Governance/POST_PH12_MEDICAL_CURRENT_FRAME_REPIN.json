@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordId": "POST-PH12-MEDICAL-CURRENT-FRAME-REPIN-001",
+  "entryBase": {
+    "commit": "ca03272996602a35905d044270575dc400bc4dfa"
+  },
+  "coreDependency": {
+    "repository": "Raster-Lab/VoxeliaCore",
+    "commit": "935bf111e70e6150965d62bb3650036e7191ced0",
+    "tree": "163a356fce7a73b8f8303c7ecf571904d7447952"
+  },
+  "scope": "Dependency alignment only; all Medical source and preset values remain unchanged. The consumer selects Core reconstruction.",
+  "verification": "Clean Scripts/verify.sh passed: lint, conformance and all 44 tests against the declared Core revision.",
+  "clinicalClaim": false,
+  "releaseClaim": false
+}

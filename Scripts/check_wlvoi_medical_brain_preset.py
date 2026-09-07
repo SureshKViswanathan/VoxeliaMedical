@@ -20,12 +20,12 @@ GOVERNANCE = "Governance/POST_PH12_WLVOI_MEDICAL_BRAIN_PRESET.json"
 GOVERNANCE_SHA256 = "f0505df6071d533d0a33884df529f9d457fb8e4b382f3d49993bb12e3fd22460"
 SOURCE = "Sources/VoxeliaMedical/MedicalPresentationPresets.swift"
 TEST = "Tests/VoxeliaMedicalTests/WLVOI04MedicalPresentationTests.swift"
-# Repinned to VoxeliaCore 1c4b970f (constant field interpolation correction successor).
+# Repinned to VoxeliaCore 935bf111 (explicit current-frame reconstruction successor).
 # The sole production dependency is allowed to move
 # from the base-commit snapshot to exactly this accepted Core revision; the
 # freeze is replaced by an exact-pin check (core_pin_errors), not removed.
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_COMMIT = "f70ad314304376f68b1711b4eeaaf5da373de2c8"
+CORE_COMMIT = "935bf111e70e6150965d62bb3650036e7191ced0"
 EXPECTED_INVENTORY = {
     ("M", "AGENTS.md"),
     ("A", GOVERNANCE),
@@ -57,6 +57,7 @@ EXPECTED_INVENTORY = {
     ("M", "Sources/VoxeliaMedical/MedicalPresets.swift"),
     ("A", "Governance/POST_PH12_MEDICAL_BONE_OPACITY_ONSET.json"),
     ("A", "Tests/VoxeliaMedicalTests/MedicalBoneOpacityOnsetTests.swift"),
+    ("A", "Governance/POST_PH12_MEDICAL_CURRENT_FRAME_REPIN.json"),
     # Bone preview-only stencil successor: primary shading stays unchanged.
     ("A", "Governance/POST_PH12_MEDICAL_BONE_PREVIEW_SHADING.json"),
 }

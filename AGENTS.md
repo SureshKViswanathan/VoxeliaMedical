@@ -220,3 +220,10 @@ Other presets retain their prior values. Update exact Core pins and append
 successor governance; preserve protected licence and historical records.
 Studies and derived measurements stay outside Git. Verification does not
 constitute clinical, patient-use, performance or release authorization.
+
+## Current-frame reconstruction dependency alignment
+
+The owner's 2026-09-07 request to remove remaining motion grain authorizes an
+exact Core repin for its generic current-frame reconstruction option. Medical
+source and every preset value stay unchanged. Preserve prior verification
+records and add the current dependency record; the consumer owns selection.
