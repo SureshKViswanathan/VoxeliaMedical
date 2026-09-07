@@ -44,14 +44,17 @@ final class MedicalBoneOpacityOnsetTests: XCTestCase {
     XCTAssertTrue(try preset.validateIntent().isEmpty)
   }
 
-  func testBonePresentationPresetIsRevisionOneOneWithTheDisplayWindowUnchanged() throws {
+  func testBonePresentationPresetRevisionOneTwoPreservesPrimaryDetailAndWindow() throws {
     let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
-    XCTAssertEqual(bone.version.description, "1.1.0")
-    XCTAssertEqual(bone.display.version.description, "1.1.0")
-    XCTAssertEqual(bone.display.provenance.sourceVersion.description, "1.1.0")
+    XCTAssertEqual(bone.version.description, "1.2.0")
+    XCTAssertEqual(bone.display.version.description, "1.2.0")
+    XCTAssertEqual(bone.display.provenance.sourceVersion.description, "1.2.0")
     let material = try XCTUnwrap(bone.material)
-    XCTAssertEqual(material.version.description, "1.1.0")
-    XCTAssertNil(material.surfaceShading)
+    XCTAssertEqual(material.version.description, "1.2.0")
+    let shading = try XCTUnwrap(material.surfaceShading)
+    XCTAssertEqual(shading.gradientConfidenceRamp, 0)
+    XCTAssertEqual(shading.gradientStencilRadius, 1)
+    XCTAssertEqual(shading.previewGradientStencilRadius, 2)
     XCTAssertEqual(bone.display.mapping, .window(try WindowMapping(centre: 400, width: 1800, function: .linearExact)))
     for other in [
       try MedicalPresentationPresetLibrary.computedTomographyLung(),
@@ -75,7 +78,7 @@ final class MedicalBoneOpacityOnsetTests: XCTestCase {
       scalarBinding: material.scalarBinding,
       provenance: material.provenance,
       validationProfile: material.validationProfile,
-      surfaceShading: nil
+      surfaceShading: material.surfaceShading
     )
     XCTAssertNotEqual(asVersionOne.contentIdentity, material.contentIdentity)
     XCTAssertNotEqual(asVersionOne.contentIdentity, bone.contentIdentity)
@@ -86,4 +89,20 @@ final class MedicalBoneOpacityOnsetTests: XCTestCase {
     XCTAssertEqual(try resolved.classify(150).opacity, 0, accuracy: 0)
     XCTAssertEqual(try resolved.classify(700).opacity, 0.60, accuracy: 1e-12)
   }
+  func testPreviewStencilIsIdentityBearingAndUsesCoreBounds() throws {
+    let primary = try MedicalSurfaceShadingPolicy(
+      gradientConfidenceRamp: 0, gradientStencilRadius: 1, rationale: "Synthetic identity witness")
+    let preview = try MedicalSurfaceShadingPolicy(
+      gradientConfidenceRamp: 0, gradientStencilRadius: 1, rationale: "Synthetic identity witness",
+      previewGradientStencilRadius: 2)
+    XCTAssertNotEqual(primary.contentIdentity, preview.contentIdentity)
+    XCTAssertEqual(primary.gradientStencilRadius, preview.gradientStencilRadius)
+    XCTAssertEqual(try preview.coreHeadlightPolicy().previewGradientStencilRadius, 2)
+    for radius in [0, 5] {
+      XCTAssertThrowsError(try MedicalSurfaceShadingPolicy(
+        gradientConfidenceRamp: 0, gradientStencilRadius: 1, rationale: "Invalid preview witness",
+        previewGradientStencilRadius: radius))
+    }
+  }
+
 }

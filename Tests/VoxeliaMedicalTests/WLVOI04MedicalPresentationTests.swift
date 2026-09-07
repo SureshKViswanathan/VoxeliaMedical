@@ -20,7 +20,7 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
     )
     XCTAssertEqual(
       catalog.presets.map(\.version.description),
-      ["1.0.0", "1.0.0", "1.1.0", "1.0.0"]
+      ["1.0.0", "1.0.0", "1.2.0", "1.0.0"]
     )
     XCTAssertEqual(Set(catalog.presets.map(\.contentIdentity.digest)).count, 4)
   }
@@ -108,13 +108,18 @@ final class WLVOI04MedicalPresentationTests: XCTestCase {
       XCTAssertEqual(resolution.mapping?.materialMapping?.headlightPolicy, core.headlightPolicy)
     }
     XCTAssertNil(try MedicalPresentationPresetLibrary.computedTomographyBrain().material)
-    // Bone keeps Core's historical hard shading: crisp cortical and
-    // trabecular edges matter more than the small noise gain.
+    // Bone preserves primary detail and exposes a separate explicit preview stencil.
     let bone = try XCTUnwrap(MedicalPresentationPresetLibrary.computedTomographyBone().material)
-    XCTAssertNil(bone.surfaceShading)
-    XCTAssertNil(try bone.coreMapping().headlightPolicy)
+    let policy = try XCTUnwrap(bone.surfaceShading)
+    XCTAssertEqual(policy.gradientConfidenceRamp, 0)
+    XCTAssertEqual(policy.gradientStencilRadius, 1)
+    XCTAssertEqual(policy.previewGradientStencilRadius, 2)
+    let core = try XCTUnwrap(bone.coreMapping().headlightPolicy)
+    XCTAssertEqual(core.gradientStencilRadius, 1)
+    XCTAssertEqual(core.previewGradientStencilRadius, 2)
     let guidance = try MedicalBoneWindowLevel(level: 500, width: 900).presentationMapping()
-    XCTAssertNil(guidance.materialMapping?.headlightPolicy)
+    XCTAssertEqual(guidance.materialMapping?.headlightPolicy, core)
+
   }
 
   func testSurfaceShadingIsIdentityBearingAndDelegatesNumericValidationToCore() throws {

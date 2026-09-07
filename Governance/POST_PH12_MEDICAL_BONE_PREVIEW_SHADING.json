@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordId": "POST-PH12-MEDICAL-BONE-PREVIEW-SHADING-001",
+  "authority": {
+    "kind": "product_owner_instruction",
+    "date": "2026-09-07",
+    "statement": "Reduce zoom and rotation grain without slower interaction; preserve settled Bone detail."
+  },
+  "coreDependency": {
+    "repository": "Raster-Lab/VoxeliaCore",
+    "commit": "f70ad314304376f68b1711b4eeaaf5da373de2c8",
+    "tree": "75b075b1c8eb26c98669c0a7b52392919893f71d"
+  },
+  "policy": {
+    "presentationPreset": "preset.ct.bone",
+    "version": "1.2.0",
+    "gradientConfidenceRamp": 0,
+    "gradientStencilRadius": 1,
+    "previewGradientStencilRadius": 2,
+    "activation": "Explicit Core quality commitment selected by the consumer"
+  },
+  "invariants": [
+    "Primary shading remains the historical one-voxel hard headlight",
+    "Opacity knots, colours and scalar window unchanged",
+    "No scalar-volume preprocessing change",
+    "Lung, Soft Tissue and Brain unchanged",
+    "Bone W/L retains the complete policy"
+  ],
+  "verification": {
+    "tests": [
+      "MedicalBoneOpacityOnsetTests",
+      "WLVOI04MedicalPresentationTests"
+    ],
+    "status": "Full Scripts/verify.sh passed with 44 tests against the exact declared Core revision"
+  },
+  "claims": {
+    "clinical": false,
+    "patientUse": false,
+    "release": false,
+    "universalPerformance": false
+  }
+}
