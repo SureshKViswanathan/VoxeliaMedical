@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordId": "POST-PH12-MEDICAL-CURRENT-FRAME-COST-REPIN-001",
+  "entryBase": {
+    "commit": "aa1110f536293ffab2089c6b638956972e42b119"
+  },
+  "coreDependency": {
+    "repository": "Raster-Lab/VoxeliaCore",
+    "commit": "ab0015f519fcbfc74961ec8d7661380fd8efc7c6",
+    "tree": "121c0a3eba59c517ade461dece091758b4483989"
+  },
+  "scope": "Dependency alignment for the generic reconstruction cost correction only. All Medical source and preset values remain unchanged.",
+  "verification": "Scripts/verify.sh passed: lint, conformance and all 44 tests against the declared Core revision.",
+  "clinicalClaim": false,
+  "releaseClaim": false
+}

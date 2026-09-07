@@ -227,3 +227,9 @@ The owner's 2026-09-07 request to remove remaining motion grain authorizes an
 exact Core repin for its generic current-frame reconstruction option. Medical
 source and every preset value stay unchanged. Preserve prior verification
 records and add the current dependency record; the consumer owns selection.
+
+## Reconstruction cost dependency alignment
+
+The same unchanged-speed instruction authorizes the 2026-09-08 Core cost
+correction repin. Preserve the earlier dependency record, all Medical source
+and preset values; append the exact new dependency and verification record.
