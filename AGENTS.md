@@ -208,6 +208,6 @@ release or distribution claim.
 ## Rotation-quality integration repin
 
 The owner's 2026-09-07 rotation instruction authorizes the Core dependency
-repin to `f26666e8ae7c340928b266dfb8ed1d467577b8e9` on
+repin to `d523b261660357e87e0bb41f75a80905dacfadd2` on
 `codex/voxelia-bounded-dispatch-repin`. No Medical production source, preset,
 field, support or shading value changes. Preserve protected licence records.
