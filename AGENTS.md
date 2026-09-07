@@ -142,8 +142,8 @@ The product owner's 2026-09-04 instruction to correct visible grain in the
 integrated Voxelia 3D presentation within the Voxelia stack authorises branch
 `claude/surface-shading-confidence` from exact Medical commit
 `4f20042205a053a26e2fb3b1aa0f74ab8021120e` and tree `eb7a146a9e0d2bae988f09193cc9b118eb65f272`. It repins the sole production
-dependency to VoxeliaCore constant field interpolation correction successor
-`1c4b970f69d9becd8fcc5f9098eb30cccff34247`.
+dependency to VoxeliaCore conservative empty-ray culling successor
+`cafa0b838289100d83a3edd7e7bb52b95c748dc1`.
 
 Medical owns the CT meaning of headlight confidence: `MedicalSurfaceShadingPolicy`
 (ramp in Hounsfield units per millimetre, central-difference stencil radius in
@@ -204,3 +204,10 @@ one thin-kernel whole-spine series the soft-tissue veil energy under the Bone
 material fell from 0.061 to 0.015 with the bone surface unchanged. This is a
 rendering-quality value, not a performance, diagnostic, clinical, patient-use,
 release or distribution claim.
+
+## Empty-ray execution repin
+
+The owner's zoom/rotation grain instruction authorizes a dependency-only
+repin on `codex/voxelia-empty-ray-repin` to Core `cafa0b838289100d83a3edd7e7bb52b95c748dc1`.
+All Medical production source, field, material, shading and support values
+remain unchanged. Preserve protected licence records.
