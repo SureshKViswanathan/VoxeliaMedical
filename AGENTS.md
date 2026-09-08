@@ -239,3 +239,9 @@ and preset values; append the exact new dependency and verification record.
 The owner's 2026-09-08 request to remove persistent rings and optimize Spin
 authorizes an exact Core dependency alignment on `codex/voxelia-rings-dependency`.
 Preserve all Medical source, preset and material values and prior records.
+
+## Interior-gradient dependency successor (2026-09-08)
+
+The existing owner instruction also admits exact Core `e257a6bb3f52b4c58a212a5bd21d38119fc99423`
+for shared interior-gradient execution. This is dependency alignment only; all
+Medical source, material values and preset identities remain unchanged.

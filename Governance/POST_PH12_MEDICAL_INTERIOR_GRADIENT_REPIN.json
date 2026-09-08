@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordId": "POST-PH12-MEDICAL-INTERIOR-GRADIENT-REPIN-001",
+  "entryBase": {
+    "commit": "a6030421dbe92d15b2de2fd91b66dec314480d92"
+  },
+  "coreDependency": {
+    "repository": "Raster-Lab/VoxeliaCore",
+    "commit": "e257a6bb3f52b4c58a212a5bd21d38119fc99423",
+    "tree": "b10e1121a17e904b981e6f62d907037eafd97d52"
+  },
+  "scope": "Exact dependency alignment only; all Medical source, material values, preset identities and tests are unchanged.",
+  "verification": "make verify passed: build, lint, conformance and all 44 tests against the declared Core revision.",
+  "clinicalClaim": false,
+  "releaseClaim": false
+}
