@@ -245,3 +245,16 @@ Preserve all Medical source, preset and material values and prior records.
 The existing owner instruction also admits exact Core `e257a6bb3f52b4c58a212a5bd21d38119fc99423`
 for shared interior-gradient execution. This is dependency alignment only; all
 Medical source, material values and preset identities remain unchanged.
+
+## Bone lighting-field successor (2026-09-08)
+
+The owner's request to remove rings both at rest and during Spin authorizes
+Bone presentation revision 1.3.0 on the current candidate branch. Medical
+selects Core's explicit seven-tap binomial field for surface gradients only.
+This supersedes the preceding source/value freeze solely for that selection,
+its rationale and provenance identity. Preserve source values, opacity knots,
+colours, window and existing gradient stencil values; other presets retain
+their definitions and version. Core owns filtering, resource admission and
+execution; Raster binds the committed field at publication. Add independent
+mapping/identity witnesses and exact dependency governance. Local visual
+checks remain private; no clinical, release or universal performance claim.

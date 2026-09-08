@@ -181,6 +181,8 @@ public struct MedicalSurfaceShadingPolicy: Hashable, Sendable {
   public let gradientStencilRadius: Int
   /// Alternate half-width used only by an explicit preview quality commitment.
   public let previewGradientStencilRadius: Int?
+  /// Core reconstruction applied only to the surface-lighting scalar field.
+  public let gradientFieldFilter: RenderGradientFieldFilter
   /// Human-readable justification of the chosen values.
   public let rationale: String
   public let contentIdentity: MedicalPresentationContentIdentity
@@ -189,12 +191,14 @@ public struct MedicalSurfaceShadingPolicy: Hashable, Sendable {
     gradientConfidenceRamp: Double,
     gradientStencilRadius: Int,
     rationale: String,
-    previewGradientStencilRadius: Int? = nil
+    previewGradientStencilRadius: Int? = nil,
+    gradientFieldFilter: RenderGradientFieldFilter = .none
   ) throws {
     let core = try RenderHeadlightPolicy(
       gradientConfidenceRamp: gradientConfidenceRamp,
       gradientStencilRadius: gradientStencilRadius,
-      previewGradientStencilRadius: previewGradientStencilRadius
+      previewGradientStencilRadius: previewGradientStencilRadius,
+      gradientFieldFilter: gradientFieldFilter
     )
     let validatedRationale = try validateMedicalText(rationale, field: .intendedMeaning)
     contentIdentity = try MedicalPresentationContentIdentity(
@@ -206,6 +210,7 @@ public struct MedicalSurfaceShadingPolicy: Hashable, Sendable {
     self.gradientConfidenceRamp = core.gradientConfidenceRamp
     self.gradientStencilRadius = core.gradientStencilRadius
     self.previewGradientStencilRadius = core.previewGradientStencilRadius
+    self.gradientFieldFilter = core.gradientFieldFilter
     self.rationale = validatedRationale
   }
 
@@ -213,7 +218,8 @@ public struct MedicalSurfaceShadingPolicy: Hashable, Sendable {
     try RenderHeadlightPolicy(
       gradientConfidenceRamp: gradientConfidenceRamp,
       gradientStencilRadius: gradientStencilRadius,
-      previewGradientStencilRadius: previewGradientStencilRadius
+      previewGradientStencilRadius: previewGradientStencilRadius,
+      gradientFieldFilter: gradientFieldFilter
     )
   }
 }
@@ -455,16 +461,17 @@ public enum MedicalPresentationPresetLibrary {
     )
   }
 
-  /// Preserve Bone's one-voxel primary shading. A renderer that explicitly
-  /// commits preview quality may use the wider stencil during motion;
-  /// returning to primary quality restores the original fine shading.
+  /// Bone uses a separately filtered field for surface direction, reducing
+  /// voxel-scale contouring without filtering classification or opacity.
+  /// The same field supplies primary and explicitly selected preview shading.
   public static func boneSurfaceShading() throws -> MedicalSurfaceShadingPolicy {
     try MedicalSurfaceShadingPolicy(
       gradientConfidenceRamp: 0,
       gradientStencilRadius: 1,
       rationale:
-        "Keep the one-voxel hard headlight for primary Bone detail; use a two-voxel normal stencil only when the renderer explicitly commits preview shading, with unchanged material opacity and scalar window.",
-      previewGradientStencilRadius: 2
+        "Use seven-tap binomial reconstruction only for Bone surface lighting to reduce voxel-scale normal contouring; retain calibrated image values, material opacity, colours and the scalar window.",
+      previewGradientStencilRadius: 2,
+      gradientFieldFilter: .binomialSevenTap
     )
   }
 
@@ -490,11 +497,11 @@ public enum MedicalPresentationPresetLibrary {
     )
   }
 
-  /// Revision 1.2.0 adds an explicit preview-only shading stencil. The 1.1.0
-  /// opacity onset, all knots, display window and primary shading remain.
+  /// Revision 1.3.0 filters only the field used to calculate surface lighting.
+  /// The 1.1.0 opacity onset, all knots and the display window remain.
   /// Version and provenance bind the complete presentation definition.
   public static var boneRevision: MedicalPresetVersion {
-    get throws { try MedicalPresetVersion(major: 1, minor: 2, patch: 0) }
+    get throws { try MedicalPresetVersion(major: 1, minor: 3, patch: 0) }
   }
 
   public static func computedTomographyBone() throws -> MedicalPresentationPreset {
