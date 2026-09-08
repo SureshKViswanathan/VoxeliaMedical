@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "milestone": "VOX-CONSOLIDATION-2026-09-08",
+  "authority": "Owner-adopted unified architecture milestone",
+  "baseCommit": "ce72fe8a18e79968076efad52d5cbbe48db2e17d",
+  "coreRevision": "9fdf19d2e481992b831933681fd69d72508678da",
+  "scope": "dependency-only; Medical source, presets and tests unchanged; permits coherent scalar-stage qualification",
+  "acceptanceClaim": false,
+  "releaseClaim": false
+}

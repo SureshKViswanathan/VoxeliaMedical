@@ -290,3 +290,13 @@ resource owner, source-format interpretation or presentation loop. Preserve
 existing source, presets, checkers and historical records. A successor gate
 checks the new scope and replays the prior checker at its exact revision.
 Local passage does not qualify product cutover, release or clinical use.
+
+## Consolidation scalar-stage dependency alignment
+
+The same owner milestone now aligns only the exact Core dependency to
+9fdf19d2e481992b831933681fd69d72508678da so the cross-layer qualification host
+can combine source-resolution Medical prescriptions with the Adapter's ordered
+scalar presentation translation. Medical production source, presets and tests
+remain unchanged. The current bounded checker replays the reformat predecessor
+at ce72fe8a18e79968076efad52d5cbbe48db2e17d. This supplies no new display response,
+renderer, modality or selection policy and makes no product-cutover claim.
