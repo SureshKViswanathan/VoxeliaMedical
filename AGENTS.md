@@ -276,3 +276,17 @@ unchanged. The successor checker enforces that bounded diff and replays the
 previous checker and its mutation tests at the recorded predecessor commit.
 All existing layer, source-fidelity, privacy and dependency boundaries remain
 mandatory. The update makes no release or clinical qualification claim.
+
+## Unified consolidation — source-resolution reformat planning
+
+The same owner-adopted milestone authorizes source-only Medical MPR and slab
+prescriptions from Medical bbcbe31f45993e23206e09d85173e5a53bb2b4ca.
+This supersedes the preceding dependency-only scope only for the independently
+authored reformat source, plane, slab and plan contracts and focused tests.
+Core 376d703bc2eae3c8ddd1a6d92cc1121c8589b7a9 owns the shared sampler and
+bounded grid/depth execution. Medical owns radiological axes, spatial
+applicability and the calibrated coverage profile; it adds no sampler, renderer,
+resource owner, source-format interpretation or presentation loop. Preserve
+existing source, presets, checkers and historical records. A successor gate
+checks the new scope and replays the prior checker at its exact revision.
+Local passage does not qualify product cutover, release or clinical use.
