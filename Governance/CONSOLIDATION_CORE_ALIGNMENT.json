@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "milestone": "VOX-CONSOLIDATION-2026-09-08",
+  "authority": "Owner-adopted unified architecture milestone",
+  "baseCommit": "811350b41f20cbbe75d3b3fb16a6d85598302d14",
+  "coreRevision": "5532a105d3c798241817feae351b2c4d94913210",
+  "scope": "dependency-only; no production behavior change",
+  "acceptanceClaim": false,
+  "releaseClaim": false
+}

@@ -265,3 +265,14 @@ The continued owner instruction permits exact Core `6ffe80d4441744770f9b2b00bf28
 for generic current-frame reconstruction and shared gradient loads. Medical
 source and policies remain unchanged; Raster owns the quality selection.
 Preserve historical records, correcting the prior dependency tree transcription.
+
+## Unified Voxelia consolidation — owner-adopted target, 2026-09-08
+
+The owner requested completion of the unified Core / Medical / DICOM Adapter
+architecture. This first successor aligns only the exact Core dependency with
+the independently implemented generic area-reduction operator. Production
+sources, tests, existing governance records and historical checkers remain
+unchanged. The successor checker enforces that bounded diff and replays the
+previous checker and its mutation tests at the recorded predecessor commit.
+All existing layer, source-fidelity, privacy and dependency boundaries remain
+mandatory. The update makes no release or clinical qualification claim.
