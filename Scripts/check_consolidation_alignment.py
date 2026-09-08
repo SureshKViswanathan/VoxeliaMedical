@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "811350b41f20cbbe75d3b3fb16a6d85598302d14"
-CORE = "5532a105d3c798241817feae351b2c4d94913210"
+CORE = "cf79fea7ec4a244d069f7ef8fc274c5662c020e0"
 PREVIOUS_CORE = "6ffe80d4441744770f9b2b00bf285f953fef278d"
 RECORD = "Governance/CONSOLIDATION_CORE_ALIGNMENT.json"
 ALLOWED = {
