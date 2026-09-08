@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordId": "POST-PH12-MEDICAL-CONTOUR-RECONSTRUCTION-REPIN-001",
+  "entryBase": {
+    "commit": "9360db25d022b91c18e48b756f4d069a54cff464"
+  },
+  "coreDependency": {
+    "repository": "Raster-Lab/VoxeliaCore",
+    "commit": "6ffe80d4441744770f9b2b00bf285f953fef278d",
+    "tree": "123db621c3c19bcc4b772e5d79445d4a401e7078"
+  },
+  "scope": "Exact generic Core contour reconstruction and gradient execution repin. All Medical source, preset identities and values unchanged. Correct the predecessor record tree to the tree of its already named commit.",
+  "verification": "Candidate; exact make verify evidence reported in pull request and ignored .build gate records.",
+  "clinicalClaim": false,
+  "releaseClaim": false
+}

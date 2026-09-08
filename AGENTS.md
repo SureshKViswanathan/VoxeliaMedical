@@ -233,3 +233,35 @@ records and add the current dependency record; the consumer owns selection.
 The same unchanged-speed instruction authorizes the 2026-09-08 Core cost
 correction repin. Preserve the earlier dependency record, all Medical source
 and preset values; append the exact new dependency and verification record.
+
+## Display quantization dependency alignment
+
+The owner's 2026-09-08 request to remove persistent rings and optimize Spin
+authorizes an exact Core dependency alignment on `codex/voxelia-rings-dependency`.
+Preserve all Medical source, preset and material values and prior records.
+
+## Interior-gradient dependency successor (2026-09-08)
+
+The existing owner instruction also admits exact Core `e257a6bb3f52b4c58a212a5bd21d38119fc99423`
+for shared interior-gradient execution. This is dependency alignment only; all
+Medical source, material values and preset identities remain unchanged.
+
+## Bone lighting-field successor (2026-09-08)
+
+The owner's request to remove rings both at rest and during Spin authorizes
+Bone presentation revision 1.3.0 on the current candidate branch. Medical
+selects Core's explicit seven-tap binomial field for surface gradients only.
+This supersedes the preceding source/value freeze solely for that selection,
+its rationale and provenance identity. Preserve source values, opacity knots,
+colours, window and existing gradient stencil values; other presets retain
+their definitions and version. Core owns filtering, resource admission and
+execution; Raster binds the committed field at publication. Add independent
+mapping/identity witnesses and exact dependency governance. Local visual
+checks remain private; no clinical, release or universal performance claim.
+
+## Contour reconstruction dependency alignment (2026-09-08)
+
+The continued owner instruction permits exact Core `6ffe80d4441744770f9b2b00bf285f953fef278d`
+for generic current-frame reconstruction and shared gradient loads. Medical
+source and policies remain unchanged; Raster owns the quality selection.
+Preserve historical records, correcting the prior dependency tree transcription.

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordId": "POST-PH12-MEDICAL-DISPLAY-QUANTIZATION-REPIN-001",
+  "entryBase": {
+    "commit": "8f02b8646824fe60dfcb9f6a7952b208549e34f8"
+  },
+  "coreDependency": {
+    "repository": "Raster-Lab/VoxeliaCore",
+    "commit": "1b77ce85862dd666cf90f487ef71d36b1cf4f9fb",
+    "tree": "e6b7972a6cbeac33d563b31153305eef2b799c1e"
+  },
+  "scope": "Exact dependency alignment only; all Medical source, material values, preset identities and tests are unchanged.",
+  "verification": "make verify passed: build, lint, conformance and all 44 tests against the declared Core revision.",
+  "clinicalClaim": false,
+  "releaseClaim": false
+}

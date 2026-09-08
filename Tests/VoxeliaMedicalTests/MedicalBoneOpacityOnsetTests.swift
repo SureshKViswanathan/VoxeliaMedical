@@ -44,17 +44,19 @@ final class MedicalBoneOpacityOnsetTests: XCTestCase {
     XCTAssertTrue(try preset.validateIntent().isEmpty)
   }
 
-  func testBonePresentationPresetRevisionOneTwoPreservesPrimaryDetailAndWindow() throws {
+  func testBonePresentationPresetRevisionOneThreePreservesMaterialAndWindow() throws {
     let bone = try MedicalPresentationPresetLibrary.computedTomographyBone()
-    XCTAssertEqual(bone.version.description, "1.2.0")
-    XCTAssertEqual(bone.display.version.description, "1.2.0")
-    XCTAssertEqual(bone.display.provenance.sourceVersion.description, "1.2.0")
+    XCTAssertEqual(bone.version.description, "1.3.0")
+    XCTAssertEqual(bone.display.version.description, "1.3.0")
+    XCTAssertEqual(bone.display.provenance.sourceVersion.description, "1.3.0")
     let material = try XCTUnwrap(bone.material)
-    XCTAssertEqual(material.version.description, "1.2.0")
+    XCTAssertEqual(material.version.description, "1.3.0")
     let shading = try XCTUnwrap(material.surfaceShading)
     XCTAssertEqual(shading.gradientConfidenceRamp, 0)
     XCTAssertEqual(shading.gradientStencilRadius, 1)
     XCTAssertEqual(shading.previewGradientStencilRadius, 2)
+    XCTAssertEqual(shading.gradientFieldFilter, .binomialSevenTap)
+    XCTAssertEqual(try shading.coreHeadlightPolicy().gradientFieldFilter, .binomialSevenTap)
     XCTAssertEqual(bone.display.mapping, .window(try WindowMapping(centre: 400, width: 1800, function: .linearExact)))
     for other in [
       try MedicalPresentationPresetLibrary.computedTomographyLung(),
@@ -89,6 +91,24 @@ final class MedicalBoneOpacityOnsetTests: XCTestCase {
     XCTAssertEqual(try resolved.classify(150).opacity, 0, accuracy: 0)
     XCTAssertEqual(try resolved.classify(700).opacity, 0.60, accuracy: 1e-12)
   }
+  func testFilteredLightingIsBoundAcrossWindowsAndOtherPresetsStayUnfiltered() throws {
+    let unfiltered = try MedicalSurfaceShadingPolicy(
+      gradientConfidenceRamp: 0, gradientStencilRadius: 1, rationale: "Independent policy witness")
+    let filtered = try MedicalSurfaceShadingPolicy(
+      gradientConfidenceRamp: 0, gradientStencilRadius: 1, rationale: "Independent policy witness",
+      gradientFieldFilter: .binomialSevenTap)
+    XCTAssertNotEqual(unfiltered.contentIdentity, filtered.contentIdentity)
+    for (level, width) in [(400.0, 1800.0), (533, 1807), (100, 500)] {
+      let mapping = try MedicalBoneWindowLevel(level: level, width: width).presentationMapping()
+      XCTAssertEqual(mapping.materialMapping?.headlightPolicy?.gradientFieldFilter, .binomialSevenTap)
+    }
+    for preset in [try MedicalPresentationPresetLibrary.computedTomographyLung(),
+      try MedicalPresentationPresetLibrary.computedTomographySoftTissue()] {
+      let material = try XCTUnwrap(preset.material)
+      XCTAssertEqual(try material.coreMapping().headlightPolicy?.gradientFieldFilter, RenderGradientFieldFilter.none)
+    }
+  }
+
   func testPreviewStencilIsIdentityBearingAndUsesCoreBounds() throws {
     let primary = try MedicalSurfaceShadingPolicy(
       gradientConfidenceRamp: 0, gradientStencilRadius: 1, rationale: "Synthetic identity witness")

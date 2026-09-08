@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordId": "POST-PH12-MEDICAL-BONE-GRADIENT-FIELD-001",
+  "entryBase": {
+    "commit": "876fe91cf33060b8b0be8f13b2b79e908b1625df"
+  },
+  "coreDependency": {
+    "repository": "Raster-Lab/VoxeliaCore",
+    "commit": "e2607f4e19202975cc7cc877e061ea4999455339",
+    "tree": "15fe0ff3cf04e622208a946eabccea6203c0b8b4"
+  },
+  "scope": "Bone presentation revision 1.3.0 selects the explicit binomialSevenTap lighting field; source values, material knots, colours, window and stencil radii stay unchanged. Other preset definitions remain unchanged.",
+  "verification": "Candidate; make verify evidence is reported by the pull request and ignored .build/ph10 gate records.",
+  "clinicalClaim": false,
+  "releaseClaim": false
+}
