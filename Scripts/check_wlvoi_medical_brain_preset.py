@@ -20,13 +20,14 @@ GOVERNANCE = "Governance/POST_PH12_WLVOI_MEDICAL_BRAIN_PRESET.json"
 GOVERNANCE_SHA256 = "f0505df6071d533d0a33884df529f9d457fb8e4b382f3d49993bb12e3fd22460"
 SOURCE = "Sources/VoxeliaMedical/MedicalPresentationPresets.swift"
 TEST = "Tests/VoxeliaMedicalTests/WLVOI04MedicalPresentationTests.swift"
-# Repinned to VoxeliaCore 45f44a56 (explicit lighting-field filtering).
+# Repinned to VoxeliaCore 6ffe80d4 (current-frame contour reconstruction).
 # The sole production dependency is allowed to move
 # from the base-commit snapshot to exactly this accepted Core revision; the
 # freeze is replaced by an exact-pin check (core_pin_errors), not removed.
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_COMMIT = "e2607f4e19202975cc7cc877e061ea4999455339"
+CORE_COMMIT = "6ffe80d4441744770f9b2b00bf285f953fef278d"
 EXPECTED_INVENTORY = {
+    ("A", "Governance/POST_PH12_MEDICAL_CONTOUR_RECONSTRUCTION_REPIN.json"),
     ("A", "Governance/POST_PH12_MEDICAL_BONE_GRADIENT_FIELD.json"),
     ("A", "Governance/POST_PH12_MEDICAL_INTERIOR_GRADIENT_REPIN.json"),
     ("A", "Governance/POST_PH12_MEDICAL_DISPLAY_QUANTIZATION_REPIN.json"),

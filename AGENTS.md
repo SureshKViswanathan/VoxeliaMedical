@@ -258,3 +258,10 @@ their definitions and version. Core owns filtering, resource admission and
 execution; Raster binds the committed field at publication. Add independent
 mapping/identity witnesses and exact dependency governance. Local visual
 checks remain private; no clinical, release or universal performance claim.
+
+## Contour reconstruction dependency alignment (2026-09-08)
+
+The continued owner instruction permits exact Core `6ffe80d4441744770f9b2b00bf285f953fef278d`
+for generic current-frame reconstruction and shared gradient loads. Medical
+source and policies remain unchanged; Raster owns the quality selection.
+Preserve historical records, correcting the prior dependency tree transcription.
