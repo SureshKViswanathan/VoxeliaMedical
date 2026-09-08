@@ -233,3 +233,9 @@ records and add the current dependency record; the consumer owns selection.
 The same unchanged-speed instruction authorizes the 2026-09-08 Core cost
 correction repin. Preserve the earlier dependency record, all Medical source
 and preset values; append the exact new dependency and verification record.
+
+## Display quantization dependency alignment
+
+The owner's 2026-09-08 request to remove persistent rings and optimize Spin
+authorizes an exact Core dependency alignment on `codex/voxelia-rings-dependency`.
+Preserve all Medical source, preset and material values and prior records.
