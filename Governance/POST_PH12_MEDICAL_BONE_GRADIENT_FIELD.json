@@ -6,7 +6,7 @@
   },
   "coreDependency": {
     "repository": "Raster-Lab/VoxeliaCore",
-    "commit": "45f44a5667b25599761bc43a57bea60d695c7e7f",
+    "commit": "e2607f4e19202975cc7cc877e061ea4999455339",
     "tree": "d105843fc367947ec6a9490ba696301de09eca14"
   },
   "scope": "Bone presentation revision 1.3.0 selects the explicit binomialSevenTap lighting field; source values, material knots, colours, window and stencil radii stay unchanged. Other preset definitions remain unchanged.",

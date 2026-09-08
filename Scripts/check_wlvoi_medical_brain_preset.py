@@ -25,7 +25,7 @@ TEST = "Tests/VoxeliaMedicalTests/WLVOI04MedicalPresentationTests.swift"
 # from the base-commit snapshot to exactly this accepted Core revision; the
 # freeze is replaced by an exact-pin check (core_pin_errors), not removed.
 CORE_URL = "https://github.com/Raster-Lab/VoxeliaCore.git"
-CORE_COMMIT = "45f44a5667b25599761bc43a57bea60d695c7e7f"
+CORE_COMMIT = "e2607f4e19202975cc7cc877e061ea4999455339"
 EXPECTED_INVENTORY = {
     ("A", "Governance/POST_PH12_MEDICAL_BONE_GRADIENT_FIELD.json"),
     ("A", "Governance/POST_PH12_MEDICAL_INTERIOR_GRADIENT_REPIN.json"),
