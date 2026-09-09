@@ -300,3 +300,13 @@ scalar presentation translation. Medical production source, presets and tests
 remain unchanged. The current bounded checker replays the reformat predecessor
 at ce72fe8a18e79968076efad52d5cbbe48db2e17d. This supplies no new display response,
 renderer, modality or selection policy and makes no product-cutover claim.
+
+## Consolidation shared-context dependency alignment
+
+The same full owner milestone aligns Core to
+1733b938f62b6bd8e676900f8677483b1d47ca44 for the coherent plane/volume application
+integration. This successor changes only the exact dependency, resolver lock
+and bounded governance. Medical source, presets, tests and module dependencies
+remain unchanged; Medical adds no rendering backend or GPU owner. Replay the
+scalar-stage alignment checker at b7dd870ff4178a46549ac9f18bb93e03b017cf12.
+Owner verification is distinct from product cutover and full qualification.
