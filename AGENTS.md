@@ -347,3 +347,15 @@ The application supplies sampling/count maxima and selects the active plane.
 No source parsing, renderer, inherited cap or silent coarsening is introduced.
 Align the exact verified Core successor and replay the viewport predecessor.
 Local verification is not product-cutover, clinical, patient-use or release authority.
+
+## Consolidation explicit plane windowing
+
+The full owner-adopted milestone authorizes this successor from 46db9191ab82b120660585615fe7bd823fa3d7a7.
+Medical adds explicit immutable window/level and final inversion over Core mappings.
+Preserve calibrated-source binding, normalized output and the existing integral-input
+applicability proof. An explicit window replaces only classification; output LUT
+and polarity survive. No source VOI or default window is required. Canonical
+construction is shared; presets and existing tests remain unchanged.
+Core remains exactly 0556ca1f1b4f0f66407c36aea8d7136016b72e3f. Preserve all historical
+checkers and records and replay the exact predecessor. Product adoption, clinical
+qualification, performance and release remain separate unfinished work.

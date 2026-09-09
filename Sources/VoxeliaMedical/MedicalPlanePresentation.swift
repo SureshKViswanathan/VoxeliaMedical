@@ -40,12 +40,31 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     source: MedicalReformatSource, pipeline: ScalarDisplayPipeline,
     inputContract: MedicalPlanePresentationInput
   ) throws {
+    try self.init(sourceFieldIdentity: source.field.fieldIdentity,
+      valuePipelineIdentity: source.valuePipeline.contentIdentity,
+      inputValueDomain: source.valuePipeline.outputDomain,
+      pipeline: pipeline, inputContract: inputContract)
+  }
+
+  /// Explicit windowing needs source value authority and output behavior, even
+  /// when no source VOI alternative exists. This selects no default window.
+  public init(source: MedicalReformatSource, windowLevel: MedicalWindowLevel,
+    outputStyle: MedicalPlaneOutputStyle
+  ) throws {
+    try self.init(source: source, pipeline: outputStyle.pipeline(windowLevel: windowLevel),
+      inputContract: .continuousScalar)
+  }
+
+  private init(sourceFieldIdentity: VoxeliaDigest, valuePipelineIdentity: VoxeliaDigest,
+    inputValueDomain: ScalarValueDomainDescriptor, pipeline: ScalarDisplayPipeline,
+    inputContract: MedicalPlanePresentationInput
+  ) throws {
     guard pipeline.outputRange == .normalized else {
       throw MedicalPlanePresentationRefusal.normalizedPresentationOutputRequired
     }
-    sourceFieldIdentity = source.field.fieldIdentity
-    valuePipelineIdentity = source.valuePipeline.contentIdentity
-    inputValueDomain = source.valuePipeline.outputDomain
+    self.sourceFieldIdentity = sourceFieldIdentity
+    self.valuePipelineIdentity = valuePipelineIdentity
+    self.inputValueDomain = inputValueDomain
     self.pipeline = pipeline
     self.inputContract = inputContract
     var encoder = CanonicalDigestEncoder(
@@ -55,6 +74,24 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     encoder.append(pipeline.contentIdentity)
     encoder.append(inputContract.rawValue)
     contentIdentity = encoder.finalize()
+  }
+
+  /// The window expressed in this alternative's already-calibrated input domain.
+  /// A lookup/transfer alternative does not imply window/level values.
+  public var windowLevel: MedicalWindowLevel? {
+    guard case .window(let window) = pipeline.mapping else { return nil }
+    return MedicalWindowLevel(window)
+  }
+
+  /// An immutable reader-selected presentation change. A new window replaces
+  /// only the scalar classification stage; output lookup and source binding
+  /// remain intact. Inversion applies once at the final output stage.
+  public func applying(_ adjustment: MedicalPlanePresentationAdjustment) throws -> Self {
+    if adjustment == .identity { return self }
+    return try Self(sourceFieldIdentity: sourceFieldIdentity,
+      valuePipelineIdentity: valuePipelineIdentity, inputValueDomain: inputValueDomain,
+      pipeline: adjustment.applying(to: pipeline),
+      inputContract: adjustment.windowLevel == nil ? inputContract : .continuousScalar)
   }
 
   /// Conservative applicability proof. Nearest reconstruction preserves an
