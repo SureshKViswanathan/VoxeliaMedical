@@ -1,0 +1,95 @@
+{
+  "baseCommit": "9953e4a41d211214de9771e21af15f2af040bc69",
+  "previousCore": "82b4b56a0f928f60c7cbb082e2714d626ae7bb8e",
+  "coreRevision": "0d8c72c11902eeb1f96f60459754b62d32095e3d",
+  "sourceCopiedFromLegacy": false,
+  "inputProfileExpanded": false,
+  "rendererAdded": false,
+  "activeSelectionMade": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "liveProductAdoptionClaim": false,
+  "imageFrameContractsAdded": true,
+  "semantics": [
+    "Original frame binding without a volume or patient-space admission requirement",
+    "Explicit display aspect compiled by Core without changing source/metric coordinates",
+    "Shared source-frame-bound windowing, output inversion and integral-input applicability",
+    "Independent optional pixel spacing, calibration provenance, patient plane and coordinate-space identity",
+    "Metric and patient operations require their own evidence; singleton zero spacing creates no subpixel extent",
+    "Locations bind the complete geometry interpretation; anatomical labels follow the actual output axes"
+  ],
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalImageFrame.swift": "1deb920285945e7e4a2ec1dcd4080fcde4ee50fd8df7c2d02061268b32f6fa53",
+    "Sources/VoxeliaMedical/MedicalImageFrameGeometry.swift": "0b032f53f5640668934fce7d89bd63d7ceae9c018544e756060e193857ff70d5",
+    "Sources/VoxeliaMedical/MedicalPlanePresentation.swift": "62dadf167737c055e331eeedb04f877e7279a677219b4a38534f6a14f5820ffb",
+    "Tests/VoxeliaMedicalTests/MedicalImageFrameTests.swift": "3dcc798d9a45d69a1988581d1164831c6dbf2328965af0239aa72729164a64f9"
+  },
+  "verification": {
+    "status": "ownerVerifyPassed",
+    "newTests": 12,
+    "failedRuns": [
+      {
+        "log": "/tmp/voxelia-medical-image-frame-tests.log",
+        "reason": "Two new test macro expressions omitted explicit inner try for throwing convention construction/label lookup; corrected the test expressions."
+      }
+    ],
+    "command": "make verify",
+    "log": "/tmp/voxelia-medical-image-frame-verify.log",
+    "logSHA256": "e53591977bf364ec18bb6dcb30f5d2c20d157d561f35c743f283463b190623fb",
+    "xctestTests": 45,
+    "swiftTestingTests": 45,
+    "checkerRegressionTests": 4,
+    "gateResults": {
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      },
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      }
+    }
+  }
+}

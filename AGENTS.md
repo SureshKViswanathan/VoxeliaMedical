@@ -367,3 +367,17 @@ at 82b4b56a0f928f60c7cbb082e2714d626ae7bb8e. Medical owns source-bound locations
 physical measurements and projection-depth applicability. Adapter translation
 and source admission remain unchanged. Verify owner boundaries and all tests;
 local verification does not confer product parity or release qualification.
+
+## Consolidation individual image frames
+
+The full owner milestone authorizes original image-frame semantics independently
+of spatial volume admission. Core 0d8c72c11902eeb1f96f60459754b62d32095e3d supplies
+the exact source-plane grid and separate display aspect. Medical binds source
+frames, value pipelines, optional metric/patient evidence and presentation
+applicability; it never invents patient geometry from display geometry. Reuse the
+existing window/level, inversion, measurement, orientation and integral-input
+checks. No source-format parser, backend, active display state, default window or
+resource owner is introduced. Preserve historical source evidence and replay the
+coordinate predecessor at 9953e4a41d211214de9771e21af15f2af040bc69. Independently
+written synthetic tests and a conceptual reuse entry accompany this successor.
+Full owner verification is required; product adoption and full parity remain open.

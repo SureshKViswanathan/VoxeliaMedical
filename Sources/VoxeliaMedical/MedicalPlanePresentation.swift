@@ -30,6 +30,7 @@ public enum MedicalPlaneDisplayResponse: Hashable, Sendable {
 /// contract to this source. Medical never parses source-format attributes.
 public struct MedicalPlanePresentation: Hashable, Sendable {
   public let sourceFieldIdentity: VoxeliaDigest
+  public let sourceFrameIdentity: VoxeliaDigest?
   public let valuePipelineIdentity: VoxeliaDigest
   public let inputValueDomain: ScalarValueDomainDescriptor
   public let pipeline: ScalarDisplayPipeline
@@ -55,14 +56,32 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
       inputContract: .continuousScalar)
   }
 
+  public init(
+    source: MedicalImageFrameSource, pipeline: ScalarDisplayPipeline,
+    inputContract: MedicalPlanePresentationInput
+  ) throws {
+    try self.init(sourceFieldIdentity: source.frame.plane.field.fieldIdentity,
+      valuePipelineIdentity: source.valuePipeline.contentIdentity,
+      inputValueDomain: source.valuePipeline.outputDomain, pipeline: pipeline,
+      inputContract: inputContract, sourceFrameIdentity: source.frame.contentIdentity)
+  }
+
+  public init(source: MedicalImageFrameSource, windowLevel: MedicalWindowLevel,
+    outputStyle: MedicalPlaneOutputStyle
+  ) throws {
+    try self.init(source: source, pipeline: outputStyle.pipeline(windowLevel: windowLevel),
+      inputContract: .continuousScalar)
+  }
+
   private init(sourceFieldIdentity: VoxeliaDigest, valuePipelineIdentity: VoxeliaDigest,
     inputValueDomain: ScalarValueDomainDescriptor, pipeline: ScalarDisplayPipeline,
-    inputContract: MedicalPlanePresentationInput
+    inputContract: MedicalPlanePresentationInput, sourceFrameIdentity: VoxeliaDigest? = nil
   ) throws {
     guard pipeline.outputRange == .normalized else {
       throw MedicalPlanePresentationRefusal.normalizedPresentationOutputRequired
     }
     self.sourceFieldIdentity = sourceFieldIdentity
+    self.sourceFrameIdentity = sourceFrameIdentity
     self.valuePipelineIdentity = valuePipelineIdentity
     self.inputValueDomain = inputValueDomain
     self.pipeline = pipeline
@@ -73,6 +92,10 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     encoder.append(valuePipelineIdentity)
     encoder.append(pipeline.contentIdentity)
     encoder.append(inputContract.rawValue)
+    if let sourceFrameIdentity {
+      encoder.append("image-frame")
+      encoder.append(sourceFrameIdentity)
+    }
     contentIdentity = encoder.finalize()
   }
 
@@ -91,7 +114,8 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     return try Self(sourceFieldIdentity: sourceFieldIdentity,
       valuePipelineIdentity: valuePipelineIdentity, inputValueDomain: inputValueDomain,
       pipeline: adjustment.applying(to: pipeline),
-      inputContract: adjustment.windowLevel == nil ? inputContract : .continuousScalar)
+      inputContract: adjustment.windowLevel == nil ? inputContract : .continuousScalar,
+      sourceFrameIdentity: sourceFrameIdentity)
   }
 
   /// Conservative applicability proof. Nearest reconstruction preserves an
@@ -101,20 +125,34 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
   public func resolve(for plan: MedicalReformatPlan, response: MedicalPlaneDisplayResponse) throws
     -> MedicalResolvedPlanePresentation
   {
-    guard plan.request.field.fieldIdentity == sourceFieldIdentity else {
+    try resolve(request: plan.request, outputValueDomain: plan.outputValueDomain,
+      frameIdentity: nil, planIdentity: plan.contentIdentity, response: response)
+  }
+
+  public func resolve(for plan: MedicalImageFramePlan, response: MedicalPlaneDisplayResponse) throws
+    -> MedicalResolvedPlanePresentation
+  {
+    try resolve(request: plan.request, outputValueDomain: plan.outputValueDomain,
+      frameIdentity: plan.sourceFrameIdentity, planIdentity: plan.contentIdentity, response: response)
+  }
+
+  private func resolve(request: ScalarGridSamplingRequest, outputValueDomain: ScalarValueDomainDescriptor,
+    frameIdentity: VoxeliaDigest?, planIdentity: VoxeliaDigest, response: MedicalPlaneDisplayResponse
+  ) throws -> MedicalResolvedPlanePresentation {
+    guard request.field.fieldIdentity == sourceFieldIdentity, frameIdentity == sourceFrameIdentity else {
       throw MedicalPlanePresentationRefusal.sourceMismatch
     }
-    guard case .pipeline(let values) = plan.request.values,
+    guard case .pipeline(let values) = request.values,
       values.contentIdentity == valuePipelineIdentity,
-      plan.outputValueDomain == inputValueDomain
+      outputValueDomain == inputValueDomain
     else {
       throw MedicalPlanePresentationRefusal.valuePipelineMismatch
     }
     if inputContract == .integralSourceSamples {
       let integralReduction =
-        plan.request.depth.sampleCount == 1
-        || plan.request.reduction == .maximum || plan.request.reduction == .minimum
-      guard plan.request.interpolation == .nearest, integralReduction else {
+        request.depth.sampleCount == 1
+        || request.reduction == .maximum || request.reduction == .minimum
+      guard request.interpolation == .nearest, integralReduction else {
         throw MedicalPlanePresentationRefusal.integralReformatInputUnproven
       }
     }
@@ -123,7 +161,7 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     case .uncalibratedGrayscale(let value): encoding = value
     }
     return MedicalResolvedPlanePresentation(
-      definitionIdentity: contentIdentity, planIdentity: plan.contentIdentity,
+      definitionIdentity: contentIdentity, planIdentity: planIdentity,
       sourceFieldIdentity: sourceFieldIdentity, inputValueDomain: inputValueDomain,
       mapping: .intensity(pipeline), mappingColorEncoding: encoding)
   }

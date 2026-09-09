@@ -19,6 +19,25 @@
         "high-density transparency for soft-tissue visibility",
         "typed refusals and synthetic tissue-intent probes"
       ]
+    },
+    {
+      "source": "Unified imaging milestone; legacy image display and metric/orientation separation",
+      "disposition": "knowledge_only_independent_reimplementation",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Image display does not establish patient coordinates or metric calibration",
+        "Presentations and saved locations need exact frame and interpretation binding",
+        "Display aspect, source coordinates, source spacing and patient registration are separate evidence",
+        "Use existing Core sampling/viewport and existing Medical window, orientation and measurement algorithms"
+      ],
+      "independentOracles": [
+        "Analytical non-square frame sampling/window output",
+        "Frame/pipeline substitution refusals",
+        "Five-millimetre anisotropic distance and explicit uncertainty",
+        "Anatomical labels after quarter rotations and reflection",
+        "Missing geometry and singleton zero-spacing semantics"
+      ]
     }
   ]
 }
