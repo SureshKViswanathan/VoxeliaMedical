@@ -334,3 +334,16 @@ or device policy. Align only the exact verified Core viewport revision; keep
 all existing Medical source, presets, tests, checkers and records unchanged.
 Replay the plane-applicability predecessor at its exact entry revision. Local
 verification supplies no product-cutover, release or clinical qualification.
+
+## Consolidation whole-source reference framing
+
+The same full owner milestone adds complete original-source reference stacks
+from Medical 74b094542d94defa0b8c5446028790f6d18f5093. Core owns complete-support
+projection, bounded count/spacing derivation and grid construction. Medical
+uses the established radiological axes and binds source, space and convention.
+Extract the existing radiological frame without changing explicit-plane or slab
+behavior; preserve every other source, preset, test and historical checker.
+The application supplies sampling/count maxima and selects the active plane.
+No source parsing, renderer, inherited cap or silent coarsening is introduced.
+Align the exact verified Core successor and replay the viewport predecessor.
+Local verification is not product-cutover, clinical, patient-use or release authority.

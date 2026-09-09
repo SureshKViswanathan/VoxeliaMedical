@@ -62,6 +62,16 @@ public struct MedicalPlanePrescription: Hashable, Sendable {
       columnSpacingMM: Double, rowSpacingMM: Double,
       coordinateSpaceIdentity: VoxeliaOpaqueIdentity,
       convention: MedicalCoordinateConvention) throws -> Self {
+    let frame = try radiologicalFrame(orientation, origin: firstCenter, convention: convention)
+    return try Self(grid: ScalarSamplingGrid(frame: frame, columns: columns, rows: rows,
+        columnSpacing: columnSpacingMM, rowSpacing: rowSpacingMM),
+        coordinateSpaceIdentity: coordinateSpaceIdentity, convention: convention)
+  }
+
+  /// The same radiological axes used by explicit planes, without selecting a
+  /// field of view, sampling density, source or active position.
+  public static func radiologicalFrame(_ orientation: MedicalReferenceOrientation,
+      origin: FinitePoint3D, convention: MedicalCoordinateConvention) throws -> CartesianFrame3D {
     let horizontal: AnatomicalDirection
     let vertical: AnatomicalDirection
     let normal: AnatomicalDirection
@@ -70,13 +80,10 @@ public struct MedicalPlanePrescription: Hashable, Sendable {
     case .coronal: (horizontal, vertical, normal) = (.left, .inferior, .posterior)
     case .sagittal: (horizontal, vertical, normal) = (.posterior, .inferior, .right)
     }
-    let frame = try CartesianFrame3D(origin: firstCenter,
+    return try CartesianFrame3D(origin: origin,
         xAxis: vector(horizontal, convention: convention),
         yAxis: vector(vertical, convention: convention),
         zAxis: vector(normal, convention: convention))
-    return try Self(grid: ScalarSamplingGrid(frame: frame, columns: columns, rows: rows,
-        columnSpacing: columnSpacingMM, rowSpacing: rowSpacingMM),
-        coordinateSpaceIdentity: coordinateSpaceIdentity, convention: convention)
   }
 
   public var rightEdge: MedicalDirectionLabel {

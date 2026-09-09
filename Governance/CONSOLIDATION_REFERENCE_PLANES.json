@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "milestone": "VOX-CONSOLIDATION-2026-09-08",
+  "baseCommit": "74b094542d94defa0b8c5446028790f6d18f5093",
+  "coreRevision": "0556ca1f1b4f0f66407c36aea8d7136016b72e3f",
+  "status": "owner-verified-product-adoption-pending",
+  "sourceCopiedFromLegacy": false,
+  "activeSelectionMade": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "liveProductAdoptionClaim": false,
+  "scope": "Source-bound radiological whole-field reference stacks over generic Core geometry, with explicit sampling/count maxima.",
+  "decisions": [
+    "Extract the existing radiological frame from MedicalPlanePrescription and reuse it for reference stacks. Explicit planes retain exactly the same axes and geometry; slab behavior and presets remain unchanged.",
+    "Require an original source and bind its field identity, coordinate-space identity and complete convention. Retain no source storage in the plan.",
+    "Core owns support/centre projection, count derivation, spacing, singleton geometry and on-demand grid construction. Medical defines no source-format interpretation, rendering, hidden count cap or coarsening.",
+    "Bind Core geometry and Medical source/convention/orientation in deterministic identities; return source-space prescriptions without choosing an active slice or presentation."
+  ],
+  "conceptualReuse": [
+    {
+      "id": "C07-C14-medical-reference-planes",
+      "sourceRepository": "VoxeliaMedical",
+      "sourceCommit": "74b094542d94defa0b8c5446028790f6d18f5093",
+      "sourcePath": "Sources/VoxeliaMedical/MedicalReformatPlan.swift",
+      "concept": "Reuse the established radiological L/P/S, L/I/P and P/I/R axes with explicit coordinate-convention translation.",
+      "implementation": "Exact extraction of the existing frame constructor and independent source-bound composition over the verified Core virtual stack; no legacy source copied.",
+      "tests": "LPS/RAS support, old explicit-frame compatibility, original calibrated sampling, singletons, source/space/policy identity and refusal without coarsening."
+    }
+  ],
+  "remaining": [
+    "Facade and application controller adoption together with native MPR interaction consumers.",
+    "Audit the older convention-relative MedicalOrientationAlgorithms.referenceFrame API during final camera API cleanup; this stack uses the established radiological prescription axes.",
+    "Broader input and visual/performance/memory qualification and both legacy exits."
+  ],
+  "checks": [
+    {
+      "command": "MedicalReferencePlaneStackTests Debug warnings-as-errors",
+      "status": "passed",
+      "testFunctions": 6,
+      "log": "/tmp/voxelia-medical-reference-stack-debug-initial.log"
+    },
+    {
+      "command": "MedicalReferencePlaneStackTests Release warnings-as-errors",
+      "status": "passed",
+      "testFunctions": 6,
+      "log": "/tmp/voxelia-medical-reference-stack-release.log"
+    },
+    {
+      "command": "TMPDIR=/tmp PYTHONDONTWRITEBYTECODE=1 DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer make verify",
+      "status": "passed",
+      "xctestFunctions": 45,
+      "swiftTestingFunctions": 20,
+      "boundaryMutationFunctions": 6,
+      "log": "/tmp/voxelia-medical-reference-stack-verify-second.log",
+      "reports": {
+        "verify": {
+          "schemaVersion": "1.0.0",
+          "command": "verify",
+          "phase": "PH-10",
+          "status": "passed",
+          "components": {
+            "lintExitCode": 0,
+            "conformanceExitCode": 0,
+            "buildExitCode": 0,
+            "testExitCode": 0
+          }
+        },
+        "lint": {
+          "schemaVersion": "1.0.0",
+          "command": "lint",
+          "phase": "PH-10",
+          "status": "passed",
+          "components": {
+            "manifestParseExitCode": 0,
+            "medicalBoundaryExitCode": 0,
+            "repositoryLintExitCode": 0
+          }
+        },
+        "conformance": {
+          "schemaVersion": "1.0.0",
+          "command": "conformance",
+          "phase": "VOX-CONSOLIDATION-001",
+          "status": "passed",
+          "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+          "components": {
+            "medicalBrainPresetConformanceExitCode": 0,
+            "medicalBrainPresetCheckerSelfTestExitCode": 0
+          }
+        },
+        "build": {
+          "schemaVersion": "1.0.0",
+          "command": "build",
+          "phase": "PH-10",
+          "status": "passed",
+          "reason": "swift_build_and_test_targets_compiled",
+          "exitCode": 0
+        },
+        "test": {
+          "schemaVersion": "1.0.0",
+          "command": "test",
+          "phase": "PH-10",
+          "status": "passed",
+          "reason": "swift_tests_passed",
+          "exitCode": 0
+        }
+      }
+    }
+  ],
+  "priorAttempts": [
+    {
+      "status": "failed",
+      "log": "/tmp/voxelia-medical-reference-stack-verify.log",
+      "reason": "A direct Python unittest command wrote two untracked bytecode files. Scope gate refused them. Removed only those generated files and reran verification with bytecode suppression; all compiled tests already passed."
+    }
+  ],
+  "verifiedFiles": [
+    {
+      "path": "Package.swift",
+      "sha256": "764ad77788229cdc7b4e44426138a9d27e4e7429c1c356f627f7867d4d21ba00"
+    },
+    {
+      "path": "Package.resolved",
+      "sha256": "c0d6c93b5b41ba44064a268e7cbe0d65890bcf7bb7c59be5f0297ba1ad536414"
+    },
+    {
+      "path": "Sources/VoxeliaMedical/MedicalReferencePlaneStack.swift",
+      "sha256": "a45c473dc4e909861989f6b4c713862dcf4f28eaa8b8f0c33b4f873af29d6c54"
+    },
+    {
+      "path": "Sources/VoxeliaMedical/MedicalReformatPlan.swift",
+      "sha256": "70d2222ba6c5c105bd04917e5a42b9c2c761286817a4ce7d75d9f9d85c0ae1fc"
+    },
+    {
+      "path": "Tests/VoxeliaMedicalTests/MedicalReferencePlaneStackTests.swift",
+      "sha256": "eda49c1ed1c3c426343aa11e65b55f19a738802eee420d05e39d2b83ee1d3ecf"
+    },
+    {
+      "path": "Scripts/check_consolidation_reference_planes.py",
+      "sha256": "328d58bbb4845323bb5867e39ddfa5e737a2936107fd266cd3606efaff89016a"
+    },
+    {
+      "path": "Scripts/Tests/test_check_consolidation_reference_planes.py",
+      "sha256": "394fee301166418a6132260b4ea73861a677d520fdc3a7cde1ed50a7c846c551"
+    }
+  ]
+}
