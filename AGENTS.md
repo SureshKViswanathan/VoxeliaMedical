@@ -389,3 +389,12 @@ Core 63969e0216499ea00954dba17940ae6c3c70201d. Preserve all owner Sources and Te
 input profiles, translation/domain behavior and other dependency pins. Replay the
 exact predecessor f61efb06ab98943618252a799414be3c2f9f4431. Run full owner verification;
 this alignment does not claim product snapshot adoption, parity or release.
+
+## Consolidation native presentation retry alignment
+
+The full owner milestone authorizes dependency-only alignment to verified Core
+7fe568f4af7204418189854ffb33c0622768ddaf from 4e8d509302cd99c5143556d7cca35195f4f2723b.
+Preserve all Sources and Tests, input profiles, domain/translation semantics and
+other dependency pins. Replay the exact predecessor alignment and run full owner
+verification. The Core fix stays in the rendering backend; no rendering or retry
+policy moves into this owner. Product adoption and final parity remain pending.
