@@ -32,8 +32,8 @@
     "xctestCases": 45,
     "swiftTestingFunctions": 10,
     "newApplicabilityTests": 5,
-    "checkerTests": 3,
-    "logSHA256": "f3b15141db84b96c45227e960d21e668f95de452966d27b5db18e812d5410cc8",
+    "checkerTests": 4,
+    "logSHA256": "584bff49d1a94266cdccade017bab04c539c29fbcf5aef627eedb154b90a9efe",
     "gates": {
       "lintExitCode": 0,
       "conformanceExitCode": 0,
@@ -53,10 +53,20 @@
   },
   "candidateSourceSHA256": {
     "AGENTS.md": "af343c686525a765a7e9b13eac0d862a6a84c4233d72b13f0a4992e1b4b81689",
-    "Scripts/Tests/test_check_consolidation_plane_presentation.py": "6c8164c827a010d648a8113562933aaca9c944e93da0ab390105a6a241f543b2",
-    "Scripts/check_consolidation_plane_presentation.py": "b45cd63a4977449b8ecd92f411a319b5493aa1e9b8dacd8b76696c9f8dbdd63b",
+    "Scripts/Tests/test_check_consolidation_plane_presentation.py": "74cbc07ec537cdb374b4b02c15a21a4be5df4c4df44effafbc176bef1f3bd182",
+    "Scripts/check_consolidation_plane_presentation.py": "fffaa8f14c665c5f1215ab6fe51fdbf7ca1f4f0f258469bc73995513cf28b618",
     "Scripts/conformance.sh": "209aade5629132038def66e488b4f943557c75803d93af5c24fb75a74419bc36",
     "Sources/VoxeliaMedical/MedicalPlanePresentation.swift": "7f45ba55951747bcfad42fc319ba150a27d12abc2df82be61b68b02ca77c1be6",
     "Tests/VoxeliaMedicalTests/MedicalPlanePresentationTests.swift": "f49acc3eba5bfda447facb6e4c079bb6e34825d7a5a77cb88a2413096464c43c"
+  },
+  "verificationHarnessFailure": {
+    "reason": "Direct checker invocation did not propagate PYTHONDONTWRITEBYTECODE to nested predecessor processes. Python created untracked bytecode in disposable historical clones, so the unchanged clean-tree oracle correctly refused. make verify had passed because its shell exported the setting. The current entry checker now exports it for all descendants.",
+    "failedLogSHA256": "ac638bad4423348fe9e906f0bef2f835fac78d664f055df41f32f9d420bc7c0c",
+    "initialLocalImplementationCommit": "b802ee342ba91dd120683261f5f5e1e2a3d86edb",
+    "productAdopted": false,
+    "correctedDirectReplay": {
+      "exitCode": 0,
+      "logSHA256": "e890fff099ce8b7e74a5068c90395dcc2fa6d1c650f79675f8d55ac1c27fd600"
+    }
   }
 }

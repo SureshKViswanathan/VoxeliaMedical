@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 import sys
+import os
+import subprocess
 import unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
@@ -9,6 +11,14 @@ import check_consolidation_plane_presentation as gate
 
 
 class PlanePresentationGateTests(unittest.TestCase):
+    def test_direct_replay_does_not_depend_on_inherited_bytecode_setting(self):
+        environment = os.environ.copy()
+        environment.pop('PYTHONDONTWRITEBYTECODE', None)
+        result = subprocess.run(
+            [sys.executable, str(ROOT/'Scripts/check_consolidation_plane_presentation.py'), 'conformance'],
+            cwd=ROOT, env=environment, capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_source_and_its_binding_guards(self):
         source = (ROOT/gate.SOURCE).read_text()
         self.assertEqual(gate.source_errors(source), [])

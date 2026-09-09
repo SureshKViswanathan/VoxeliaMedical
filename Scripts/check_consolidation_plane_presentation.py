@@ -2,12 +2,16 @@
 # SPDX-License-Identifier: MIT
 """Bound Medical plane applicability and preserve its source/preset predecessor."""
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 sys.dont_write_bytecode = True
+# Preserve the predecessor's clean-tree oracle in every nested Python process.
+# make verify already supplies this; direct checker invocation must do so too.
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 from check_consolidation_scalar_stage_alignment import command
 
 ROOT = Path(__file__).resolve().parents[1]
