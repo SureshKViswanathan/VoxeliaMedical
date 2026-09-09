@@ -9,10 +9,10 @@ mkdir -p "$(dirname -- "$OUTPUT")"
 
 brain_check_code=0
 brain_self_test_code=0
-python3 "$ROOT/Scripts/check_consolidation_context_alignment.py" conformance || brain_check_code=$?
+python3 "$ROOT/Scripts/check_consolidation_plane_presentation.py" conformance || brain_check_code=$?
 python3 -m unittest discover \
     -s "$ROOT/Scripts/Tests" \
-    -p "test_check_consolidation_context_alignment.py" || brain_self_test_code=$?
+    -p "test_check_consolidation_plane_presentation.py" || brain_self_test_code=$?
 
 if [ "$brain_check_code" -eq 0 ] && \
    [ "$brain_self_test_code" -eq 0 ]; then
@@ -23,7 +23,7 @@ else
     exit_code=1
 fi
 
-printf '{\n  "schemaVersion": "1.0.0",\n  "command": "conformance",\n  "phase": "VOX-CONSOLIDATION-001",\n  "status": "%s",\n  "description": "Exact shared-context Core alignment with unchanged Medical source and immutable predecessor replay",\n  "components": {\n    "medicalBrainPresetConformanceExitCode": %s,\n    "medicalBrainPresetCheckerSelfTestExitCode": %s\n  }\n}\n' \
+printf '{\n  "schemaVersion": "1.0.0",\n  "command": "conformance",\n  "phase": "VOX-CONSOLIDATION-001",\n  "status": "%s",\n  "description": "Medical plane presentation applicability with immutable source, preset and dependency predecessor replay",\n  "components": {\n    "medicalBrainPresetConformanceExitCode": %s,\n    "medicalBrainPresetCheckerSelfTestExitCode": %s\n  }\n}\n' \
     "$status" "$brain_check_code" "$brain_self_test_code" > "$OUTPUT"
 
 exit "$exit_code"

@@ -1,0 +1,104 @@
+// SPDX-License-Identifier: MIT
+
+import VoxeliaCore
+import VoxeliaImaging
+import VoxeliaRendering
+
+/// Already-interpreted applicability supplied by the source or semantic owner.
+/// An integral-source promise is not a promise about reconstructed values.
+public enum MedicalPlanePresentationInput: String, Hashable, Sendable {
+  case continuousScalar
+  case integralSourceSamples
+}
+
+public enum MedicalPlanePresentationRefusal: String, CaseIterable, Error, Sendable {
+  case sourceMismatch = "VOX-MED-PLN-001"
+  case valuePipelineMismatch = "VOX-MED-PLN-002"
+  case normalizedPresentationOutputRequired = "VOX-MED-PLN-003"
+  case integralReformatInputUnproven = "VOX-MED-PLN-004"
+}
+
+/// Explicit interpretation of normalized presentation output. This preview
+/// response maps it directly to grayscale codes in the chosen color encoding.
+/// It is not GSDF, a measured display calibration, or a diagnostic display claim.
+public enum MedicalPlaneDisplayResponse: Hashable, Sendable {
+  case uncalibratedGrayscale(RenderColorEncoding)
+}
+
+/// Source-bound, immutable alternative; it does not select an active option.
+/// The composition host must bind the already-interpreted mapping and its input
+/// contract to this source. Medical never parses source-format attributes.
+public struct MedicalPlanePresentation: Hashable, Sendable {
+  public let sourceFieldIdentity: VoxeliaDigest
+  public let valuePipelineIdentity: VoxeliaDigest
+  public let inputValueDomain: ScalarValueDomainDescriptor
+  public let pipeline: ScalarDisplayPipeline
+  public let inputContract: MedicalPlanePresentationInput
+  public let contentIdentity: VoxeliaDigest
+
+  public init(
+    source: MedicalReformatSource, pipeline: ScalarDisplayPipeline,
+    inputContract: MedicalPlanePresentationInput
+  ) throws {
+    guard pipeline.outputRange == .normalized else {
+      throw MedicalPlanePresentationRefusal.normalizedPresentationOutputRequired
+    }
+    sourceFieldIdentity = source.field.fieldIdentity
+    valuePipelineIdentity = source.valuePipeline.contentIdentity
+    inputValueDomain = source.valuePipeline.outputDomain
+    self.pipeline = pipeline
+    self.inputContract = inputContract
+    var encoder = CanonicalDigestEncoder(
+      domain: try VoxeliaDigestDomain("voxelia.medical.plane-presentation.v1"))
+    encoder.append(sourceFieldIdentity)
+    encoder.append(valuePipelineIdentity)
+    encoder.append(pipeline.contentIdentity)
+    encoder.append(inputContract.rawValue)
+    contentIdentity = encoder.finalize()
+  }
+
+  /// Conservative applicability proof. Nearest reconstruction preserves an
+  /// established integral source domain; extrema also preserve it. Linear
+  /// interpolation and multi-sample means do not, even when a particular plane
+  /// happens to land on integer centers. No sampling policy is changed here.
+  public func resolve(for plan: MedicalReformatPlan, response: MedicalPlaneDisplayResponse) throws
+    -> MedicalResolvedPlanePresentation
+  {
+    guard plan.request.field.fieldIdentity == sourceFieldIdentity else {
+      throw MedicalPlanePresentationRefusal.sourceMismatch
+    }
+    guard case .pipeline(let values) = plan.request.values,
+      values.contentIdentity == valuePipelineIdentity,
+      plan.outputValueDomain == inputValueDomain
+    else {
+      throw MedicalPlanePresentationRefusal.valuePipelineMismatch
+    }
+    if inputContract == .integralSourceSamples {
+      let integralReduction =
+        plan.request.depth.sampleCount == 1
+        || plan.request.reduction == .maximum || plan.request.reduction == .minimum
+      guard plan.request.interpolation == .nearest, integralReduction else {
+        throw MedicalPlanePresentationRefusal.integralReformatInputUnproven
+      }
+    }
+    let encoding: RenderColorEncoding
+    switch response {
+    case .uncalibratedGrayscale(let value): encoding = value
+    }
+    return MedicalResolvedPlanePresentation(
+      definitionIdentity: contentIdentity, planIdentity: plan.contentIdentity,
+      sourceFieldIdentity: sourceFieldIdentity, inputValueDomain: inputValueDomain,
+      mapping: .intensity(pipeline), mappingColorEncoding: encoding)
+  }
+}
+
+/// A mapping resolved for one immutable plan. Core executes its mathematics;
+/// callers retain this receipt's source/plan binding when publishing a result.
+public struct MedicalResolvedPlanePresentation: Hashable, Sendable {
+  public let definitionIdentity: VoxeliaDigest
+  public let planIdentity: VoxeliaDigest
+  public let sourceFieldIdentity: VoxeliaDigest
+  public let inputValueDomain: ScalarValueDomainDescriptor
+  public let mapping: ScalarPlaneMapping
+  public let mappingColorEncoding: RenderColorEncoding
+}

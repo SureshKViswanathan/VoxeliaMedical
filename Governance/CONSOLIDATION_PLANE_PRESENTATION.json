@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "milestone": "VOX-CONSOLIDATION-2026-09-08",
+  "baseCommit": "dbd9027d99d3ca383cef449f56c39915df7fe58e",
+  "coreRevision": "1733b938f62b6bd8e676900f8677483b1d47ca44",
+  "capabilities": [
+    "C06",
+    "C13",
+    "C15",
+    "C16"
+  ],
+  "status": "implemented_owner_verified_product_adoption_pending",
+  "scope": "Source- and plan-bound Medical presentation applicability with explicit uncalibrated grayscale response; generic arithmetic and execution remain Core-owned.",
+  "sourceCopiedFromLegacy": false,
+  "activeSelectionMade": false,
+  "displayCalibrationClaim": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "decisions": [
+    "Bind alternatives to exact source field, value pipeline and output value domain; never select or infer an active source option.",
+    "Continuous mappings may resolve for all existing reformat plans. An established integral-source promise qualifies only nearest sampling with one depth sample or extrema reduction; linear reconstruction and multi-sample means refuse without changing the plan.",
+    "Require normalized presentation output and an explicit uncalibrated grayscale color encoding. This is not a measured device response or GSDF.",
+    "Return the exact Core pipeline with source/definition/plan identities. Preserve current Medical presets, source plans and all dependency bytes."
+  ],
+  "remaining": [
+    "Product facade selection and independent cross-layer enforcement tests.",
+    "Measured device response, richer presentation-state semantics, broader cohorts and complete parity/decommissioning."
+  ],
+  "verification": {
+    "command": "DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer make verify",
+    "exitCode": 0,
+    "xctestCases": 45,
+    "swiftTestingFunctions": 10,
+    "newApplicabilityTests": 5,
+    "checkerTests": 3,
+    "logSHA256": "f3b15141db84b96c45227e960d21e668f95de452966d27b5db18e812d5410cc8",
+    "gates": {
+      "lintExitCode": 0,
+      "conformanceExitCode": 0,
+      "buildExitCode": 0,
+      "testExitCode": 0
+    }
+  },
+  "correctedTestFailure": {
+    "reason": "New fixture used incorrect Core argument labels (center vs centre, slope/intercept vs scale/offset). Corrected only fixture calls; production source had already built.",
+    "logSHA256": "ca46411cace98e278e79dfa29ada45d5d3863cea428539c9420d5ef6df28da80"
+  },
+  "releaseTests": {
+    "command": "DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer swift test --configuration release --disable-build-manifest-caching -Xswiftc -warnings-as-errors --filter MedicalPlanePresentationTests",
+    "exitCode": 0,
+    "tests": 5,
+    "logSHA256": "927d15982564b19e4ddf7ae89954450a5a7519a76dc365e4458000713ccbebd2"
+  },
+  "candidateSourceSHA256": {
+    "AGENTS.md": "af343c686525a765a7e9b13eac0d862a6a84c4233d72b13f0a4992e1b4b81689",
+    "Scripts/Tests/test_check_consolidation_plane_presentation.py": "6c8164c827a010d648a8113562933aaca9c944e93da0ab390105a6a241f543b2",
+    "Scripts/check_consolidation_plane_presentation.py": "b45cd63a4977449b8ecd92f411a319b5493aa1e9b8dacd8b76696c9f8dbdd63b",
+    "Scripts/conformance.sh": "209aade5629132038def66e488b4f943557c75803d93af5c24fb75a74419bc36",
+    "Sources/VoxeliaMedical/MedicalPlanePresentation.swift": "7f45ba55951747bcfad42fc319ba150a27d12abc2df82be61b68b02ca77c1be6",
+    "Tests/VoxeliaMedicalTests/MedicalPlanePresentationTests.swift": "f49acc3eba5bfda447facb6e4c079bb6e34825d7a5a77cb88a2413096464c43c"
+  }
+}

@@ -310,3 +310,15 @@ and bounded governance. Medical source, presets, tests and module dependencies
 remain unchanged; Medical adds no rendering backend or GPU owner. Replay the
 scalar-stage alignment checker at b7dd870ff4178a46549ac9f18bb93e03b017cf12.
 Owner verification is distinct from product cutover and full qualification.
+
+## Consolidation plane presentation applicability
+
+The same full owner milestone adds source-bound Medical plane presentation
+alternatives and explicit uncalibrated grayscale response on Core 1733b938.
+Medical checks the already-interpreted input domain against the reformat plan;
+it refuses integral-only inputs for linear interpolation or multi-sample means.
+Nearest slice/extrema may retain an established integral source promise. It
+selects no active alternative, changes no sampling policy and implements no
+mapping mathematics, renderer, DICOM interpretation or device calibration.
+Preserve every existing source, preset, test and dependency byte. Replay the
+context-alignment predecessor at dbd9027d99d3ca383cef449f56c39915df7fe58e.
