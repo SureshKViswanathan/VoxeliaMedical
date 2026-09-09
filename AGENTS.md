@@ -398,3 +398,15 @@ Preserve all Sources and Tests, input profiles, domain/translation semantics and
 other dependency pins. Replay the exact predecessor alignment and run full owner
 verification. The Core fix stays in the rendering backend; no rendering or retry
 policy moves into this owner. Product adoption and final parity remain pending.
+
+## Consolidation source-bound frame probes
+
+The continuing full owner milestone authorizes additive nearest-source-pixel
+probe plans from f7541da6b653125e5f5f2f522f7bac9a286de27b. Medical binds original
+frame locations, stored/calibrated output identities and recognized medical
+units. Core executes both bounded one-sample requests and owns interpolation,
+exclusion and value transforms. No sampler, decoder, renderer, UI, active
+selection or resource owner is added. Existing source, presets, tests and exact
+Core pins remain unchanged. Preserve and replay the prior alignment checker.
+Full owner verification is required; product integration and final parity remain
+separate pending work under the same goal.

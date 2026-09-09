@@ -38,6 +38,22 @@
         "Anatomical labels after quarter rotations and reflection",
         "Missing geometry and singleton zero-spacing semantics"
       ]
+    },
+    {
+      "id": "consolidation-frame-probe",
+      "copiedCode": false,
+      "source": "Conceptual lessons from legacy pixel inspection; independently authored implementation and synthetic tests",
+      "lessonsApplied": [
+        "Stored and calibrated values must identify the same source location",
+        "Padding remains absent and HU needs calibrated domain/unit evidence",
+        "Core owns sampling and calibration; Medical binds query meaning"
+      ],
+      "independentOracles": [
+        "Nearest-pixel ties in pixel-centre coordinates on an oriented anisotropic source",
+        "Foreign location/output rejection",
+        "HU domain and unit mismatch",
+        "Native and pipeline exclusion preservation"
+      ]
     }
   ]
 }
