@@ -381,3 +381,11 @@ resource owner is introduced. Preserve historical source evidence and replay the
 coordinate predecessor at 9953e4a41d211214de9771e21af15f2af040bc69. Independently
 written synthetic tests and a conceptual reuse entry accompany this successor.
 Full owner verification is required; product adoption and full parity remain open.
+
+## Consolidation shared-context readback alignment
+
+The continuing full milestone authorizes dependency-only alignment to verified
+Core 63969e0216499ea00954dba17940ae6c3c70201d. Preserve all owner Sources and Tests,
+input profiles, translation/domain behavior and other dependency pins. Replay the
+exact predecessor f61efb06ab98943618252a799414be3c2f9f4431. Run full owner verification;
+this alignment does not claim product snapshot adoption, parity or release.

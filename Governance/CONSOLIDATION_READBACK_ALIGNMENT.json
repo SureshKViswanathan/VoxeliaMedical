@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "ownerVerifyPassed",
+  "baseCommit": "f61efb06ab98943618252a799414be3c2f9f4431",
+  "coreRevision": "63969e0216499ea00954dba17940ae6c3c70201d",
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "medicalBehaviorChanged": false,
+  "verification": {
+    "command": "make verify",
+    "log": "/tmp/voxelia-medical-readback-verify-v2.log",
+    "logSHA256": "2393162f45ccc3c5dd0844dc331e4d5ef5708f6bc46e3c93e63c1b5996bb2932",
+    "xctestTests": 45,
+    "swiftTestingTests": 45,
+    "checkerRegressionTests": 2,
+    "gateResults": {
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      },
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      }
+    },
+    "failedRuns": [
+      {
+        "log": "/tmp/voxelia-medical-readback-verify.log",
+        "reason": "New checker predecessor constant incorrectly matched the current revision; corrected the constant, retaining all source/test semantics. Full verification rerun passed."
+      }
+    ]
+  }
+}
