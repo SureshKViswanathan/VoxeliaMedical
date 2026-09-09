@@ -1,0 +1,15 @@
+{
+  "baseCommit": "4e594395ff20e0d84f7b9c16e31e94f025ef6b8d",
+  "coreRevision": "82b4b56a0f928f60c7cbb082e2714d626ae7bb8e",
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "sourceCopiedFromLegacy": false,
+  "conceptualReuse": {
+    "sourceRepository": "RasterOneImage",
+    "sourceCommit": "9a64bc0c3d84b11740a9bd892e1ac3cb08ce6ec4",
+    "concept": "Source-bound crosshair navigation and physical measurements; independently authored over generic Core coordinate projections.",
+    "destination": "MedicalImageGeometry",
+    "tests": "Synthetic source/space/convention refusal, physical distance and uncertainty, display transforms, support, slab ambiguity and reference navigation."
+  }
+}

@@ -359,3 +359,11 @@ construction is shared; presets and existing tests remain unchanged.
 Core remains exactly 0556ca1f1b4f0f66407c36aea8d7136016b72e3f. Preserve all historical
 checkers and records and replay the exact predecessor. Product adoption, clinical
 qualification, performance and release remain separate unfinished work.
+
+## Consolidation continuous geometry
+
+The full owner milestone and POC clarification authorize Core coordinate adoption
+at 82b4b56a0f928f60c7cbb082e2714d626ae7bb8e. Medical owns source-bound locations,
+physical measurements and projection-depth applicability. Adapter translation
+and source admission remain unchanged. Verify owner boundaries and all tests;
+local verification does not confer product parity or release qualification.
