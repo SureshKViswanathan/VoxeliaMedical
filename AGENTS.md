@@ -322,3 +322,15 @@ selects no active alternative, changes no sampling policy and implements no
 mapping mathematics, renderer, DICOM interpretation or device calibration.
 Preserve every existing source, preset, test and dependency byte. Replay the
 context-alignment predecessor at dbd9027d99d3ca383cef449f56c39915df7fe58e.
+
+## Consolidation shared plane viewport
+
+The same full owner milestone adds an immutable Medical viewport binding from
+Medical 34ee1bd29bfd06972436492abe8454d67a597403. Core owns physical fit, exact
+quarter turns, reflections, zoom, pan and the common sampling/pointer mapping.
+Medical retains coordinate-space identity and convention and derives labels
+from the actual output axes. It selects no source, slab, presentation, gesture
+or device policy. Align only the exact verified Core viewport revision; keep
+all existing Medical source, presets, tests, checkers and records unchanged.
+Replay the plane-applicability predecessor at its exact entry revision. Local
+verification supplies no product-cutover, release or clinical qualification.
