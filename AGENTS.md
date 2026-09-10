@@ -496,3 +496,13 @@ input profiles, translation behavior and all other dependency pins. Raster
 preservation remains generic Core geometry. Replay the exact predecessor and
 complete full owner verification before product adoption. No new domain policy,
 rendering path, qualification or release claim follows from this alignment.
+
+
+## Consolidation camera viewport Core alignment
+
+The full owner milestone authorizes dependency-only alignment from f7d81ba8c88aff9c084046ef703fdf2d9e9aff49
+to verified Core 68a355e4f8aff10af2002a6683def703d833a8ed. Preserve all owner sources/tests,
+input profiles, domain behavior, other pins and verification drivers. Core owns
+vertical-framing/pixel-aspect-preserving viewport changes. Replay the exact
+predecessor and complete owner verification before product adoption. No new
+medical or DICOM interpretation, rendering path or qualification is introduced.
