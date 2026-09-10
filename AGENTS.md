@@ -516,3 +516,14 @@ input profiles, domain behavior, other pins and verification drivers. Generic
 non-destructive crop selection, projection and execution remain Core-owned.
 Replay the exact predecessor and complete owner verification before product
 adoption. No new medical/DICOM meaning, rendering path or qualification follows.
+
+
+## Consolidation world-space clipping Core alignment
+
+The full owner milestone authorizes dependency-only alignment from 68bf0066ff9d748524c7ab00de33494f61d7aab8
+to verified Core 76c2576f2e20e84cde295840259ebfdd3ae82205. Preserve all owner sources/tests,
+input profiles, domain behavior, other pins and verification drivers. Generic
+half-space and polygonal-prism clipping, camera construction and execution remain
+Core-owned. Replay the exact predecessor and complete owner verification before
+product adoption. No new medical/DICOM meaning, rendering path or qualification
+follows from this alignment.
