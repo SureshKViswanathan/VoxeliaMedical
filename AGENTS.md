@@ -486,3 +486,13 @@ padding or acquisition-axis heuristic moves into Medical. Preserve earlier
 sources/tests, package graph and records. Append conceptual reuse, independently
 validate directions and oblique/reflected voxel geometry, and replay the exact
 predecessor. Full owner verification is required before product adoption.
+
+
+## Consolidation camera raster Core alignment
+
+The full owner milestone authorizes dependency-only alignment from 65d5f8d929217ee1f71e07653bb30640be9db355
+to fully verified Core 440df3538e6a369411a04087c5823507d3d780e2. Preserve owner sources, tests,
+input profiles, translation behavior and all other dependency pins. Raster
+preservation remains generic Core geometry. Replay the exact predecessor and
+complete full owner verification before product adoption. No new domain policy,
+rendering path, qualification or release claim follows from this alignment.
