@@ -215,3 +215,19 @@ public struct MedicalImageFrameGeometry: Sendable {
     guard projection.contains(location.pixel) else { throw MedicalImageFrameRefusal.outsideImage }
   }
 }
+
+extension MedicalImageFrameGeometry {
+  /// Angles use calibrated row/column spacing, never display pixel aspect.
+  /// Patient-plane orientation is not needed for a within-frame angle.
+  public func angle(from start: MedicalImageFrameLocation, at vertex: MedicalImageFrameLocation,
+    to end: MedicalImageFrameLocation, standardUncertaintyDegrees: Double) throws -> MedicalImagePlaneMeasurement {
+    try validate(start)
+    try validate(vertex)
+    try validate(end)
+    guard let pixelSpacing else { throw MedicalImageFrameRefusal.metricGeometryUnavailable }
+    let result = try MedicalMeasurementAlgorithms.angle(from: metricPoint(start.pixel),
+      at: metricPoint(vertex.pixel), to: metricPoint(end.pixel), standardUncertaintyDegrees: standardUncertaintyDegrees)
+    return MedicalImagePlaneMeasurement(measurement: result, calibration: pixelSpacing.calibration,
+      sourceFrameIdentity: sourceFrameIdentity)
+  }
+}

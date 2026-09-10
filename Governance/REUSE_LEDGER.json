@@ -84,6 +84,20 @@
       "newFiles": [
         "Sources/VoxeliaMedical/MedicalFullDepthProjection.swift"
       ]
+    },
+    {
+      "source": "Generic Core vector angle and existing Medical source/metric geometry validation",
+      "disposition": "compose_existing_verified_primitives",
+      "copiedCode": false,
+      "productionDependency": true,
+      "lessonsApplied": [
+        "Validate all three source-bound points before calculating an angle",
+        "Use actual row/column metric spacing, not display aspect, and retain its calibration witness",
+        "Require angular uncertainty explicitly; do not invent a coordinate-uncertainty propagation model"
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalAngleMeasurement.swift"
+      ]
     }
   ]
 }

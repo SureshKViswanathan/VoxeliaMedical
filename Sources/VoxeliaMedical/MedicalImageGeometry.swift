@@ -111,3 +111,16 @@ public struct MedicalImageGeometry: Sendable {
     guard try volume.contains(location.position) else { throw MedicalImageGeometryRefusal.outsideSource }
   }
 }
+
+extension MedicalImageGeometry {
+  /// All three points must belong to this original source and coordinate space.
+  /// Picking applicability remains the responsibility of measurementLocation.
+  public func angle(from start: MedicalImageLocation, at vertex: MedicalImageLocation,
+    to end: MedicalImageLocation, standardUncertaintyDegrees: Double) throws -> MedicalMeasurement {
+    try validate(start)
+    try validate(vertex)
+    try validate(end)
+    return try MedicalMeasurementAlgorithms.angle(from: start.position, at: vertex.position,
+      to: end.position, standardUncertaintyDegrees: standardUncertaintyDegrees)
+  }
+}

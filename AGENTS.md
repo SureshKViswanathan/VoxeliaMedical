@@ -435,3 +435,14 @@ explicit; no renderer, sampler, copied legacy source or silent coarsening is
 authorized here. Existing sources/tests, package pins and historical checks
 remain fixed. Append reuse evidence and replay the exact predecessor. Full
 owner verification precedes adoption; product integration and parity remain open.
+
+## Consolidation calibrated angle measurements
+
+The full owner milestone authorizes angle measurements from 980d138e9a93dd1f8851038f1df8d87970c20321
+on verified Core 57791bd7d05c06d83c324c017a807d2332b3239e. Medical owns source and metric
+applicability, degree units and explicitly supplied angular uncertainty. Core
+owns generic vector-angle mathematics. Append angle extensions without rewriting
+existing image/frame geometry; preserve presets, prior checks and records. Align
+only the exact Core pin, append conceptual reuse and replay the exact predecessor.
+Full owner verification is required before product adoption. No rendering, DICOM
+interpretation, UI, clinical or release claim is introduced.
