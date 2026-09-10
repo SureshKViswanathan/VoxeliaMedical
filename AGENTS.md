@@ -563,3 +563,22 @@ mask sampling, compositing and resource ownership remain Core responsibilities.
 Replay the exact predecessor and run full owner verification before product
 adoption. This alignment introduces no medical or DICOM interpretation, active
 2D segmentation, rendering path or qualification claim.
+
+
+## Consolidation source-bound segmentation plane planning
+
+The full owner milestone authorizes additive Medical plane planning from a4483066061d5716382d6d93fa4d6283846475d0
+on verified Core 7c645e4f230bc606feb83893074db79e17b9154a. This supersedes dependency-only
+scope for selecting admitted Medical segment identifiers and mapping explicit
+reference-plane, any-slab-sample or every-slab-sample intent to Core masking.
+Bind the original source, coordinate space and complete convention before
+selection. Preserve assessment facts; absence of projected membership is not a
+negative assessment. Keep canonical packed-data order separate from caller
+appearance order, impose selected-count/payload limits, and share original masks.
+
+Core owns sampling, compositing, resources and presentation. Do not parse source
+data, infer an intensity-winner overlay or introduce a renderer here. Preserve
+all prior sources/tests, dependency pins, graph and historical records/checkers.
+Append conceptual reuse, replay the exact predecessor and complete full owner
+verification before product adoption. Native selection/history, broader input
+profiles, visual/performance qualification and legacy exits remain pending.

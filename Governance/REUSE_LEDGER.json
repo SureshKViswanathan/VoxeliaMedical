@@ -141,6 +141,21 @@
         "Sources/VoxeliaMedical/MedicalSegmentation.swift",
         "Tests/VoxeliaMedicalTests/MedicalSegmentationTests.swift"
       ]
+    },
+    {
+      "source": "VoxeliaCore 7c645e4 RenderPlaneMasking; VoxeliaMedical a448306 MedicalSegmentation and MedicalReformatPlan",
+      "disposition": "medical_source_bound_plane_selection_over_shared_core_masking",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Validate complete Medical source/space/convention before planning selected segments.",
+        "Preserve unknown assessment and choose categorical projection independently from scalar intensity reduction.",
+        "Keep canonical upload identity independent of ordered display style; use existing Core plane sampling and compositing."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentationPlanePlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationPlanePlanTests.swift"
+      ]
     }
   ]
 }
