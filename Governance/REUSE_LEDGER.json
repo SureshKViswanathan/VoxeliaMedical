@@ -156,6 +156,21 @@
         "Sources/VoxeliaMedical/MedicalSegmentationPlanePlan.swift",
         "Tests/VoxeliaMedicalTests/MedicalSegmentationPlanePlanTests.swift"
       ]
+    },
+    {
+      "source": "RasterOneImage 3b1f47bf OneRender VolumeSegmentationSelection; VoxeliaMedical 47d53c9 MedicalSegmentationPlanePlan",
+      "disposition": "shared_medical_display_plan_over_core_union_and_projected_complement",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Multi-segment hide/isolate is Medical policy; generic Boolean algebra and projection belong in Core.",
+        "Share source/space/convention and assessment handling across plane and volume presentation.",
+        "Admit final packed data and peak union working payload before allocation; retain canonical data independently of tint order."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentationDisplayPlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationDisplayPlanTests.swift"
+      ]
     }
   ]
 }

@@ -582,3 +582,20 @@ all prior sources/tests, dependency pins, graph and historical records/checkers.
 Append conceptual reuse, replay the exact predecessor and complete full owner
 verification before product adoption. Native selection/history, broader input
 profiles, visual/performance qualification and legacy exits remain pending.
+
+
+## Consolidation shared segmentation display planning
+
+The full owner milestone authorizes shared Medical multi-segment inside/outside
+selection from 47d53c9c0dda2ad56005c025771f731597fe53d5, on fully verified Core
+566e76a9495e1f1d25bf91b7373c30f225d900f3. Move Medical appearance and assessment contracts
+into the shared display plan; the plane plan delegates source applicability and
+selection while retaining explicit categorical depth policy. Preserve old single
+isolation identity and source compatibility through delegation. Validate source,
+patient space, full convention, identifier counts, union output and peak temporary
+bytes before Core mask algebra. Canonical mask order is independent of appearance;
+inside/outside reuse the same union data and Core complements after projection.
+Do not add pixel loops, a renderer, source parsing or DICOM dependencies. Preserve
+all historical tests and checks, append conceptual reuse and replay the exact
+predecessor. Full owner verification and four platform builds precede product
+adoption; this increment alone does not establish product parity or release.
