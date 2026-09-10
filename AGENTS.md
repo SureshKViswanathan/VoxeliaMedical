@@ -506,3 +506,13 @@ input profiles, domain behavior, other pins and verification drivers. Core owns
 vertical-framing/pixel-aspect-preserving viewport changes. Replay the exact
 predecessor and complete owner verification before product adoption. No new
 medical or DICOM interpretation, rendering path or qualification is introduced.
+
+
+## Consolidation voxel-region Core alignment
+
+The full owner milestone authorizes dependency-only alignment from 1c320c774cf9e01d4c5488e0ff5fe380c7b48523
+to verified Core c904e2dbd9ee4f9edc53a5c78beaa11e266e5e30. Preserve all owner sources/tests,
+input profiles, domain behavior, other pins and verification drivers. Generic
+non-destructive crop selection, projection and execution remain Core-owned.
+Replay the exact predecessor and complete owner verification before product
+adoption. No new medical/DICOM meaning, rendering path or qualification follows.
