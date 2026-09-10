@@ -1,0 +1,70 @@
+{
+  "baseCommit": "da1ac9c145ea6624a05371452c659301913f73b2",
+  "coreRevision": "f8481ca67daf1477859cd936e358304e47b37a75",
+  "medicalBehaviorChanged": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassed",
+    "fullLog": "/tmp/voxelia-medical-mask-alignment-verify.log",
+    "fullLogSHA256": "bc8405835bda5f82ed7f105bf0f1cb05ec11544884f8de829ad811ec4cf802bf",
+    "evidenceDirectory": "/tmp/voxelia-medical-mask-alignment-verification",
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    },
+    "tests": 74,
+    "suites": 14,
+    "checkerTests": 4,
+    "checkerCorrection": "The generated PREVIOUS_CORE constant was incorrect. Manifest/lock and mutation checks rejected it; corrected to the actual c4bc0933 predecessor before verification."
+  }
+}

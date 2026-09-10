@@ -1,14 +1,14 @@
 {
-  "originHash": "b2226a5cd6d9932e0ac7c623216807f60beac1287b846c9ae72cac96e8cf8a34",
-  "pins": [
+  "originHash" : "6577caacd23a68ff79a9c9685464cf2475fd2991a5bc74557dc9b8a37e83b319",
+  "pins" : [
     {
-      "identity": "voxeliacore",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/Raster-Lab/VoxeliaCore.git",
-      "state": {
-        "revision": "c4bc0933e0a14395009d4afcad57129610a43463"
+      "identity" : "voxeliacore",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Raster-Lab/VoxeliaCore.git",
+      "state" : {
+        "revision" : "f8481ca67daf1477859cd936e358304e47b37a75"
       }
     }
   ],
-  "version": 3
+  "version" : 3
 }

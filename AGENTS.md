@@ -541,3 +541,14 @@ exact Core pin, append reuse evidence and replay the exact predecessor. No sourc
 parsing, automatic registration, renderer, UI or active selection moves here.
 Run full owner verification before downstream adoption; product integration,
 qualification and legacy removal remain separate unfinished milestone work.
+
+
+## Consolidation volume-mask Core alignment
+
+The full owner milestone authorizes dependency-only alignment from da1ac9c145ea6624a05371452c659301913f73b2
+to fully verified Core f8481ca67daf1477859cd936e358304e47b37a75. Preserve all owner sources/tests,
+input profiles, source/coverage semantics and other dependency pins. Generic mask
+sampling, compositing and GPU resource ownership remain in Core. Replay the exact
+segmentation predecessor and run full owner verification before product adoption.
+No new medical/DICOM interpretation, active segmentation, renderer or qualification
+claim follows from this alignment.
