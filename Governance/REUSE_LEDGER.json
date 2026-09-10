@@ -111,6 +111,20 @@
       "newFiles": [
         "Tests/VoxeliaMedicalTests/MedicalReferenceNavigationTests.swift"
       ]
+    },
+    {
+      "source": "RasterOneImage df4107bd OneVoxeliaCameraFraming source-axis initial-CT policy and legacy anatomical camera conventions",
+      "disposition": "replace_acquisition_axis_heuristic_with_explicit_medical_orientation",
+      "copiedCode": false,
+      "productionDependency": true,
+      "lessonsApplied": [
+        "An anatomical view is a patient-world convention, not a volume array axis",
+        "Reuse Medical radiological frames and Core vector primitives; keep fitting and padding outside this domain policy",
+        "Bind preset and complete convention semantics to identity and explicitly refuse unsupported reflected world conventions"
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalVolumeCamera.swift"
+      ]
     }
   ]
 }

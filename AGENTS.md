@@ -475,3 +475,14 @@ input profiles and other dependencies. Generic voxel-support camera fitting
 remains Core-owned. Replay the exact predecessor and complete owner verification
 before product adoption. This alignment adds no domain interpretation, rendering
 path, source-format behavior or release/qualification claim.
+
+## Consolidation anatomical volume camera presets
+
+The full owner milestone authorizes additive Medical camera policy from c450d005ad88794b6052d01a0735f86ac6e74674.
+Compose existing radiological frames into six explicit viewing sides; preserve
+patient convention identity, anatomical up and handedness refusal. Core owns all
+fit/projection/orbit arithmetic; no source interpretation, rendering, default
+padding or acquisition-axis heuristic moves into Medical. Preserve earlier
+sources/tests, package graph and records. Append conceptual reuse, independently
+validate directions and oblique/reflected voxel geometry, and replay the exact
+predecessor. Full owner verification is required before product adoption.
