@@ -125,6 +125,22 @@
       "newFiles": [
         "Sources/VoxeliaMedical/MedicalVolumeCamera.swift"
       ]
+    },
+    {
+      "source": "RasterOneImage 919ca85e OneSegment SegmentationMask and OneRender/OneRenderV2 segmentation and mask contracts",
+      "disposition": "independent_medical_semantics_over_verified_core_masks",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Replace dimension-only compatibility with exact original source, coordinate space, convention and complete geometry admission",
+        "Keep overlapping masks and unknown assessment coverage separate from negative membership",
+        "Move millimetre-cubed volume meaning to Medical while delegating storage, algebra and nearest-neighbour sampling to Core",
+        "Preserve scalar values and gradients; do not implement suppression by overwriting intensities"
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentation.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationTests.swift"
+      ]
     }
   ]
 }

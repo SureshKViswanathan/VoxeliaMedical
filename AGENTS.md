@@ -527,3 +527,17 @@ half-space and polygonal-prism clipping, camera construction and execution remai
 Core-owned. Replay the exact predecessor and complete owner verification before
 product adoption. No new medical/DICOM meaning, rendering path or qualification
 follows from this alignment.
+
+
+## Consolidation source-bound binary segmentation
+
+The full owner milestone authorizes additive Medical segmentation from 3b46af5e15e99af68940d21fffb0f4a54fb754a8
+on fully verified Core c4bc0933e0a14395009d4afcad57129610a43463. This supersedes the preceding
+dependency-only scope for source/space/convention admission, assessment coverage,
+segment identities, overlap-preserving sets and discrete medical volume units.
+Core owns packed storage, mask algebra and categorical sampling. Preserve all
+prior sources, tests, presets, historical records and checkers; change only the
+exact Core pin, append reuse evidence and replay the exact predecessor. No source
+parsing, automatic registration, renderer, UI or active selection moves here.
+Run full owner verification before downstream adoption; product integration,
+qualification and legacy removal remain separate unfinished milestone work.
