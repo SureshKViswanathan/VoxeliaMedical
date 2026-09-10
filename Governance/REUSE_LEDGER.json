@@ -171,6 +171,21 @@
         "Sources/VoxeliaMedical/MedicalSegmentationDisplayPlan.swift",
         "Tests/VoxeliaMedicalTests/MedicalSegmentationDisplayPlanTests.swift"
       ]
+    },
+    {
+      "source": "VoxeliaMedical fe0d9a5 shared segmentation display planning",
+      "disposition": "separate_immutable_prepared_data_from_style_and_projection",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Source-bound union data must be reusable without repeating allocation for palette and inside/outside edits.",
+        "Separate data preparation payload from lightweight display planning; hosts own cache admission, shared preparation and lifecycle.",
+        "Validate exact Medical selected and visibility identifier sets on reuse, preserving prior display identities and assessment facts."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentationDisplayData.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationDisplayDataTests.swift"
+      ]
     }
   ]
 }

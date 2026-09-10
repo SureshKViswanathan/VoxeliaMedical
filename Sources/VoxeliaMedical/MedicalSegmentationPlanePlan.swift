@@ -49,6 +49,17 @@ public struct MedicalSegmentationPlanePlan: Sendable {
     let display = try MedicalSegmentationDisplayPlan(segmentation: segmentation, reference: reference,
       appearances: appearances, visibility: visibility, maximumSelectedSegments: maximumSelectedSegments,
       maximumPackedBytes: maximumPackedBytes, maximumWorkingBytes: maximumWorkingBytes)
+    try self.init(display: display, reformat: reformat, projection: projection)
+  }
+
+  /// Reuse prepared selection for another plane without allocating union data.
+  public init(display: MedicalSegmentationDisplayPlan, reformat: MedicalReformatPlan,
+    projection: MedicalSegmentationPlaneProjection) throws {
+    try Task.checkCancellation()
+    let reference = MedicalSegmentationReference(sourceFieldIdentity: reformat.request.field.fieldIdentity,
+      coordinateSpaceIdentity: reformat.prescription.coordinateSpaceIdentity,
+      convention: reformat.prescription.convention)
+    try display.preparedData.reference.validate(reference)
     let depth: ScalarSamplingDepth
     let reduction: RenderMaskDepthReduction
     switch projection {
@@ -68,7 +79,7 @@ public struct MedicalSegmentationPlanePlan: Sendable {
     derivedMaskBytes = display.derivedMaskBytes
     workingMaskBytes = display.workingMaskBytes
     var encoder = CanonicalDigestEncoder(domain: try .init("voxelia.medical.segmentation-plane-plan.v1"))
-    encoder.append(segmentation.contentIdentity)
+    encoder.append(display.preparedData.segmentationIdentity)
     encoder.append(reformat.contentIdentity)
     encoder.append(projection.rawValue)
     encoder.append(masking.contentIdentity)

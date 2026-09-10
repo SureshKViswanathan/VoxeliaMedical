@@ -599,3 +599,19 @@ Do not add pixel loops, a renderer, source parsing or DICOM dependencies. Preser
 all historical tests and checks, append conceptual reuse and replay the exact
 predecessor. Full owner verification and four platform builds precede product
 adoption; this increment alone does not establish product parity or release.
+
+
+## Consolidation reusable segmentation display data
+
+The full owner milestone authorizes separating immutable prepared display data
+from style/visibility planning at fe0d9a533d2ac84ea6426af5f2166fdf2aacd377.
+Core stays at verified 566e76a9495e1f1d25bf91b7373c30f225d900f3. Only prepared-data
+construction invokes Core union algebra; appearance, inside/outside and plane
+reuse validate source/space/full convention and exact selected identifier sets.
+Keep canonical data independent of style, preserve prior plan identities and
+assessment facts, and expose exact derived/peak preparation payload for bounded
+host lifetime accounting. Do not add rendering, sampling, pixel loops or a cache
+owner to Medical. Preserve historical tests/checks and the dependency graph;
+replay the exact predecessor and complete full verification and all four platform
+builds before downstream adoption. Product asynchronous preparation, aggregate
+cache accounting and native multi-selection remain part of the active milestone.

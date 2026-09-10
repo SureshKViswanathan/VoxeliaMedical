@@ -18,6 +18,7 @@ public enum MedicalSegmentationDisplayRefusal: String, CaseIterable, Error, Send
   case unknownSegment = "VOX-MED-SEG-PLANE-003"
   case emptyVisibility = "VOX-MED-SEG-DISPLAY-001"
   case workingMaskLimitExceeded = "VOX-MED-SEG-DISPLAY-002"
+  case preparedSelectionMismatch = "VOX-MED-SEG-DISPLAY-003"
 }
 
 public typealias MedicalSegmentationPlaneRefusal = MedicalSegmentationDisplayRefusal
@@ -68,20 +69,17 @@ public struct MedicalSegmentAssessment: Hashable, Sendable {
   }
 }
 
-/// Shared source-bound selection for volume and plane presentation. Core owns
-/// all bit operations and rendering. Medical chooses meaning, validates source
-/// applicability and retains assessment facts. Ordered appearance never changes
-/// canonical data order. A multi-segment visibility union adds at most one field.
+/// Shared presentation over immutable prepared Medical data. Ordered appearance
+/// and inside/outside mode change without repeating Core union algebra. The
+/// source and complete selected sets must still match on every reuse.
 public struct MedicalSegmentationDisplayPlan: Sendable {
+  public let preparedData: MedicalSegmentationDisplayData
   public let masking: RenderVolumeMasking
-  public let assessments: [MedicalSegmentAssessment]
+  public var assessments: [MedicalSegmentAssessment] { preparedData.assessments }
   public let contentIdentity: VoxeliaDigest
-  /// New retained union payload; original immutable fields remain shared.
-  public let derivedMaskBytes: Int
-  /// Peak newly allocated union payload, including a previous intermediate
-  /// during replacement. Caller-owned source, array metadata and GPU storage
-  /// are separate. Both working and final packed limits are checked first.
-  public let workingMaskBytes: Int
+  public var derivedMaskBytes: Int { preparedData.derivedMaskBytes }
+  /// Preparation's peak payload bound, not an allocation repeated by restyling.
+  public var workingMaskBytes: Int { preparedData.workingMaskBytes }
 
   public init(segmentation: MedicalSegmentation, source: MedicalReformatSource,
     appearances: [MedicalSegmentAppearance], visibility: MedicalSegmentationVisibility,
@@ -99,6 +97,45 @@ public struct MedicalSegmentationDisplayPlan: Sendable {
       throw MedicalSegmentationRefusal.invalidLimits
     }
     try segmentation.reference.validate(reference)
+    let selected = try Self.selectedIdentifiers(appearances: appearances, visibility: visibility,
+      maximumSelectedSegments: maximumSelectedSegments)
+    let data = try MedicalSegmentationDisplayData(segmentation: segmentation, reference: reference,
+      selectedSegments: selected, visibilitySegments: visibility.identifiers,
+      maximumSelectedSegments: maximumSelectedSegments, maximumPackedBytes: maximumPackedBytes,
+      maximumWorkingBytes: maximumWorkingBytes)
+    try self.init(data: data, reference: reference, appearances: appearances, visibility: visibility)
+  }
+
+  public init(data: MedicalSegmentationDisplayData, source: MedicalReformatSource,
+    appearances: [MedicalSegmentAppearance], visibility: MedicalSegmentationVisibility) throws {
+    try self.init(data: data, reference: .init(source: source), appearances: appearances, visibility: visibility)
+  }
+
+  init(data: MedicalSegmentationDisplayData, reference: MedicalSegmentationReference,
+    appearances: [MedicalSegmentAppearance], visibility: MedicalSegmentationVisibility) throws {
+    try Task.checkCancellation()
+    try data.reference.validate(reference)
+    let selected = try Self.selectedIdentifiers(appearances: appearances, visibility: visibility,
+      maximumSelectedSegments: data.selectedIdentifiers.count)
+    guard selected == data.selectedIdentifiers, visibility.identifiers == data.visibilityIdentifiers else {
+      throw MedicalSegmentationDisplayRefusal.preparedSelectionMismatch
+    }
+    masking = try .init(data: data.maskData, visibilityMaskIndex: data.visibilityIndex,
+      visibleOutsideMask: visibility.isOutside, invertsVisibility: visibility.isOutside,
+      appearances: try appearances.map {
+        guard let index = data.indices[$0.identifier] else { throw MedicalSegmentationDisplayRefusal.unknownSegment }
+        return RenderMaskAppearance(maskIndex: index, value: $0.color)
+      }, maximumAppearanceCount: data.selectedIdentifiers.count)
+    preparedData = data
+    var encoder = CanonicalDigestEncoder(domain: try .init("voxelia.medical.segmentation-display-plan.v1"))
+    encoder.append(data.segmentationIdentity)
+    encoder.append(masking.contentIdentity)
+    contentIdentity = encoder.finalize()
+    try Task.checkCancellation()
+  }
+
+  private static func selectedIdentifiers(appearances: [MedicalSegmentAppearance],
+    visibility: MedicalSegmentationVisibility, maximumSelectedSegments: Int) throws -> Set<MedicalSemanticIdentifier> {
     guard appearances.count <= maximumSelectedSegments, visibility.identifiers.count <= maximumSelectedSegments else {
       throw MedicalSegmentationRefusal.segmentLimitExceeded
     }
@@ -111,54 +148,6 @@ public struct MedicalSegmentationDisplayPlan: Sendable {
     selected.formUnion(visibility.identifiers)
     guard !selected.isEmpty else { throw MedicalSegmentationDisplayRefusal.emptySelection }
     guard selected.count <= maximumSelectedSegments else { throw MedicalSegmentationRefusal.segmentLimitExceeded }
-    var masks: [BinaryVoxelMask] = []
-    var indices: [MedicalSemanticIdentifier: Int] = [:]
-    var assessments: [MedicalSegmentAssessment] = []
-    var visibilityIndices: [Int] = []
-    for segment in segmentation.segments where selected.contains(segment.identifier) {
-      try Task.checkCancellation()
-      indices[segment.identifier] = masks.count
-      if visibility.identifiers.contains(segment.identifier) { visibilityIndices.append(masks.count) }
-      masks.append(segment.mask)
-      assessments.append(.init(segment))
-    }
-    guard indices.count == selected.count, let first = masks.first else {
-      throw MedicalSegmentationDisplayRefusal.unknownSegment
-    }
-    let needsUnion = visibilityIndices.count > 1
-    let fieldCount = masks.count.addingReportingOverflow(needsUnion ? 1 : 0)
-    let packed = first.storage.count.multipliedReportingOverflow(by: fieldCount.partialValue)
-    guard !fieldCount.overflow, !packed.overflow, packed.partialValue <= maximumPackedBytes else {
-      throw RenderingContractError.volumeMaskBudgetExceeded
-    }
-    let working = first.storage.count.multipliedReportingOverflow(by: visibilityIndices.count > 2 ? 2 : (needsUnion ? 1 : 0))
-    guard !working.overflow, working.partialValue <= maximumWorkingBytes else {
-      throw MedicalSegmentationDisplayRefusal.workingMaskLimitExceeded
-    }
-    var visibilityIndex = visibilityIndices.first
-    if needsUnion, let firstIndex = visibilityIndex {
-      var union = masks[firstIndex]
-      for index in visibilityIndices.dropFirst() {
-        try Task.checkCancellation()
-        union = try union.combining(masks[index], operation: .union, budget: .init(maximumBytes: first.storage.count))
-      }
-      visibilityIndex = masks.count
-      masks.append(union)
-    }
-    let data = try RenderVolumeMaskData(masks: masks, maximumMaskCount: fieldCount.partialValue,
-      maximumPackedBytes: maximumPackedBytes)
-    masking = try .init(data: data, visibilityMaskIndex: visibilityIndex, visibleOutsideMask: visibility.isOutside,
-      invertsVisibility: visibility.isOutside, appearances: try appearances.map {
-        guard let index = indices[$0.identifier] else { throw MedicalSegmentationDisplayRefusal.unknownSegment }
-        return RenderMaskAppearance(maskIndex: index, value: $0.color)
-      }, maximumAppearanceCount: maximumSelectedSegments)
-    self.assessments = assessments
-    derivedMaskBytes = needsUnion ? first.storage.count : 0
-    workingMaskBytes = working.partialValue
-    var encoder = CanonicalDigestEncoder(domain: try .init("voxelia.medical.segmentation-display-plan.v1"))
-    encoder.append(segmentation.contentIdentity)
-    encoder.append(masking.contentIdentity)
-    contentIdentity = encoder.finalize()
-    try Task.checkCancellation()
+    return selected
   }
 }
