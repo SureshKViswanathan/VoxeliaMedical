@@ -456,3 +456,13 @@ position on a new reference plane; outside-source/plane coordinates must refuse.
 No voxel clamp, active selection, rendering, source parsing or dependency change
 is included. Preserve preceding geometry as an exact prefix and replay the
 previous checker. Full owner verification precedes product adoption.
+
+## Consolidation generic camera Core alignment
+
+The full owner milestone authorizes dependency-only alignment from
+1ec0b14a5c86a5aff04d87a74d3649c04ef7fea8 to verified Core 61df07c7c1f6da15253e3742b3e54b9badbafbbe.
+Preserve all owner sources, tests, input profiles, domain/translation behavior
+and other dependencies. Camera mathematics remain Core-owned; no camera policy
+or rendering behavior moves into this owner. Replay the exact predecessor and
+run full owner verification before product adoption. No release or parity claim
+follows from this dependency alignment.
