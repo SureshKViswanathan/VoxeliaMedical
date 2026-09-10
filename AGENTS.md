@@ -552,3 +552,14 @@ sampling, compositing and GPU resource ownership remain in Core. Replay the exac
 segmentation predecessor and run full owner verification before product adoption.
 No new medical/DICOM interpretation, active segmentation, renderer or qualification
 claim follows from this alignment.
+
+
+## Consolidation plane-mask Core alignment
+
+The full owner milestone authorizes dependency-only alignment from 4405402e828de40550fc657c4efc3a4ddbf3a311
+to fully verified Core 7c645e4f230bc606feb83893074db79e17b9154a. Preserve all owner sources,
+tests, input profiles, source/coverage semantics and other pins. Generic plane
+mask sampling, compositing and resource ownership remain Core responsibilities.
+Replay the exact predecessor and run full owner verification before product
+adoption. This alignment introduces no medical or DICOM interpretation, active
+2D segmentation, rendering path or qualification claim.
