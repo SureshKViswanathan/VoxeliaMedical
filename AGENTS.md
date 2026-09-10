@@ -466,3 +466,12 @@ and other dependencies. Camera mathematics remain Core-owned; no camera policy
 or rendering behavior moves into this owner. Replay the exact predecessor and
 run full owner verification before product adoption. No release or parity claim
 follows from this dependency alignment.
+
+## Consolidation voxel camera fitting Core alignment
+
+The full owner milestone authorizes dependency-only alignment from 73bc3b8189a539fbdeabce749350fe01c7f84ef9
+to fully verified Core bcddd171e0f0fc30185aec7e48e07979ba032980. Preserve all owner sources, tests,
+input profiles and other dependencies. Generic voxel-support camera fitting
+remains Core-owned. Replay the exact predecessor and complete owner verification
+before product adoption. This alignment adds no domain interpretation, rendering
+path, source-format behavior or release/qualification claim.
