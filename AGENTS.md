@@ -446,3 +446,13 @@ existing image/frame geometry; preserve presets, prior checks and records. Align
 only the exact Core pin, append conceptual reuse and replay the exact predecessor.
 Full owner verification is required before product adoption. No rendering, DICOM
 interpretation, UI, clinical or release claim is introduced.
+
+## Consolidation source-bound reference navigation
+
+The full milestone authorizes additive navigation from 5b49ad13fb54c99d6d40b8febe12c089fec1144d.
+Use Core sample-centre bounds and affine mapping for the continuous source
+centre. Reuse Medical projection/location validation when preserving lateral
+position on a new reference plane; outside-source/plane coordinates must refuse.
+No voxel clamp, active selection, rendering, source parsing or dependency change
+is included. Preserve preceding geometry as an exact prefix and replay the
+previous checker. Full owner verification precedes product adoption.

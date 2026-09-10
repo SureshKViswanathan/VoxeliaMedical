@@ -98,6 +98,19 @@
       "newFiles": [
         "Sources/VoxeliaMedical/MedicalAngleMeasurement.swift"
       ]
+    },
+    {
+      "source": "Core affine sample-centre bounds and existing Medical location validation",
+      "disposition": "compose_existing_verified_primitives",
+      "copiedCode": false,
+      "productionDependency": true,
+      "lessonsApplied": [
+        "Initialize from the continuous original source centre, not a rounded reference index",
+        "Project source-bound locations onto prescribed centre planes without inventing or clamping out-of-source coordinates"
+      ],
+      "newFiles": [
+        "Tests/VoxeliaMedicalTests/MedicalReferenceNavigationTests.swift"
+      ]
     }
   ]
 }

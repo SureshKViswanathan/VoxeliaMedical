@@ -124,3 +124,24 @@ extension MedicalImageGeometry {
       to: end.position, standardUncertaintyDegrees: standardUncertaintyDegrees)
   }
 }
+
+extension MedicalImageGeometry {
+  /// Continuous centre of the original sample-centre box, including centres
+  /// between reference slices. Core owns affine bounds and coordinate mapping.
+  public func centerLocation() throws -> MedicalImageLocation {
+    let projection = try VoxelGridProjection(geometry: volume.geometry, onto: volume.geometry.frame)
+    let bounds = projection.sampleCenters
+    let center = try bounds.minimum.adding(bounds.extent.scaled(by: 0.5))
+    let location = MedicalImageLocation(position: try projection.projectedToWorld.transform(center), geometry: self)
+    try validate(location)
+    return location
+  }
+
+  /// Preserve in-plane coordinates while relocating to a prescribed centre
+  /// plane. Outside-plane/source positions refuse; no voxel clamp is inferred.
+  public func location(on prescription: MedicalPlanePrescription,
+    preservingInPlanePositionOf location: MedicalImageLocation) throws -> MedicalImageLocation {
+    let projected = try project(location, onto: prescription)
+    return try centerPlaneLocation(at: projected.pixel, in: prescription)
+  }
+}
