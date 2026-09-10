@@ -71,6 +71,19 @@
         "Duplicate and singleton frames refuse; coordinate mismatches are not registered implicitly",
         "Parallel/disjoint results retain exact source witnesses and caller policy identity"
       ]
+    },
+    {
+      "source": "Existing Core reference stack geometry and Medical slab/reformat contracts",
+      "disposition": "compose_existing_verified_primitives",
+      "copiedCode": false,
+      "productionDependency": true,
+      "lessonsApplied": [
+        "Centre full-depth projections independently of a rounded active slice index",
+        "Bind the exact original field and refuse insufficient sampling budgets"
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalFullDepthProjection.swift"
+      ]
     }
   ]
 }

@@ -424,3 +424,14 @@ other source, presets, tests, package structure and predecessor records/checks.
 Record conceptual reuse without copying legacy code and replay the exact prior
 checker. Full owner verification precedes product adoption; local passage does
 not establish product parity, clinical or release qualification.
+
+## Consolidation full-depth reference projection
+
+The full owner milestone authorizes additive full-depth Medical planning from
+d0c4e09fc05287c4436e29174cbd4f63647a4581. Centre the complete original reference
+stack sample-centre range, retain source identity, and compile MIP/MinIP/AIP
+through existing Medical slab plans and Core execution. Sampling limits remain
+explicit; no renderer, sampler, copied legacy source or silent coarsening is
+authorized here. Existing sources/tests, package pins and historical checks
+remain fixed. Append reuse evidence and replay the exact predecessor. Full
+owner verification precedes adoption; product integration and parity remain open.
