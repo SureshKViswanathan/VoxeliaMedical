@@ -1,0 +1,140 @@
+{
+  "baseCommit": "963c47f767b9de9ddb3525d1196c2514277039bb",
+  "coreRevision": "5622551f165f93ef8cf4b8f3046064058ee33790",
+  "frameIntersectionsAdded": true,
+  "sourceCopiedFromLegacy": false,
+  "inputProfileExpanded": false,
+  "rendererAdded": false,
+  "samplingImplemented": false,
+  "intersectionKernelImplemented": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "liveProductAdoptionClaim": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalImageFrameIntersection.swift": "1a9c86c656057b9292639afa79fbf72ede35fc0e95d2654dff726292f6dc7046",
+    "Sources/VoxeliaMedical/MedicalImageFrameGeometry.swift": "b5ea5764e334a3e62f45252793771f29d9e173493f0daa3c80ad617c82b5ea35",
+    "Tests/VoxeliaMedicalTests/MedicalImageFrameIntersectionTests.swift": "ea14a2eedb1323fc82879edc978f7578c738f84a1b80482d1ea5af9516f31093"
+  },
+  "verification": {
+    "status": "fullOwnerVerificationPassed",
+    "command": "DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer make verify",
+    "focusedTestFunctions": 4,
+    "checkerTests": 4,
+    "log": "/tmp/voxelia-medical-frame-intersection-full-verify.log",
+    "logSHA256": "033322e62cc9e421643563db6ef4966df1ce701967b5c98b79cc3c1009ccdd9b",
+    "gates": {
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "medical-boundary": {
+        "check": "medical_boundary",
+        "findings": [],
+        "phase": "PH-10",
+        "scannedRoots": [
+          "Package.swift",
+          "Sources",
+          "Tests"
+        ],
+        "schemaVersion": "1.0.0",
+        "selfTests": [
+          {
+            "case": "reject_dicomkit",
+            "passed": true
+          },
+          {
+            "case": "reject_dicom_adapter",
+            "passed": true
+          },
+          {
+            "case": "reject_legacy_renderer",
+            "passed": true
+          },
+          {
+            "case": "reject_vtk",
+            "passed": true
+          },
+          {
+            "case": "reject_ui_framework",
+            "passed": true
+          },
+          {
+            "case": "reject_pacs",
+            "passed": true
+          },
+          {
+            "case": "reject_workflow_type",
+            "passed": true
+          },
+          {
+            "case": "reject_persistence_type",
+            "passed": true
+          },
+          {
+            "case": "allow_public_medical_semantics",
+            "passed": true
+          }
+        ],
+        "status": "passed"
+      },
+      "repository-lint": {
+        "check": "repository_lint",
+        "findings": [],
+        "phase": "PH-10",
+        "scannedFileCount": 139,
+        "schemaVersion": "1.0.0",
+        "status": "passed"
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      },
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      }
+    },
+    "priorFailure": {
+      "log": "/tmp/voxelia-medical-frame-intersection-gate-tests.log",
+      "reason": "Manual Python test invocation generated untracked bytecode; removed generated files and reran with PYTHONDONTWRITEBYTECODE=1. Inventory policy unchanged."
+    }
+  }
+}

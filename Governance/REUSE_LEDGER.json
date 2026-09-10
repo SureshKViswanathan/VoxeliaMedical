@@ -54,6 +54,23 @@
         "HU domain and unit mismatch",
         "Native and pipeline exclusion preservation"
       ]
+    },
+    {
+      "id": "consolidation-frame-intersection",
+      "copiedCode": false,
+      "source": "Conceptual localizer lessons from OneRender; independently authored Medical source contracts and synthetic tests",
+      "lessonsApplied": [
+        "Require matched coordinate space and convention before spatial linking",
+        "Bound to original corner-pixel centres; display aspect cannot establish metric extent",
+        "Keep source and target frame/geometry witnesses with every result",
+        "Delegate generic bounded intersection to Core"
+      ],
+      "independentOracles": [
+        "Anisotropic source/target pixel positions refer to the same patient points",
+        "Each absent geometry/space input refuses explicitly",
+        "Duplicate and singleton frames refuse; coordinate mismatches are not registered implicitly",
+        "Parallel/disjoint results retain exact source witnesses and caller policy identity"
+      ]
     }
   ]
 }

@@ -86,6 +86,9 @@ public struct MedicalImageFrameGeometry: Sendable {
   public let contentIdentity: VoxeliaDigest
   private let projection: ScalarPlaneProjection
 
+  public var columns: Int { projection.grid.columns }
+  public var rows: Int { projection.grid.rows }
+
   init(frameIdentity: VoxeliaDigest, grid: ScalarSamplingGrid,
     pixelSpacing: MedicalImagePixelSpacing?, patientPlane: MedicalPatientImagePlane?,
     coordinateSpaceIdentity: VoxeliaOpaqueIdentity?) throws {

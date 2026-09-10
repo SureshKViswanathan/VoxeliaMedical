@@ -410,3 +410,17 @@ selection or resource owner is added. Existing source, presets, tests and exact
 Core pins remain unchanged. Preserve and replay the prior alignment checker.
 Full owner verification is required; product integration and final parity remain
 separate pending work under the same goal.
+
+## Consolidation source-bound frame intersections
+
+The full owner milestone authorizes Medical frame intersection from
+963c47f767b9de9ddb3525d1196c2514277039bb on verified Core
+5622551f165f93ef8cf4b8f3046064058ee33790. Medical validates matching interpreted
+coordinate space/convention, metric evidence, original frame bounds and exact
+location identity. Core owns the independently verified generic bounded kernel;
+caller tolerances have explicit millimetre meaning and no default is selected.
+Expose only read-only dimensions on existing Medical frame geometry; retain all
+other source, presets, tests, package structure and predecessor records/checks.
+Record conceptual reuse without copying legacy code and replay the exact prior
+checker. Full owner verification precedes product adoption; local passage does
+not establish product parity, clinical or release qualification.
