@@ -743,3 +743,14 @@ half-voxel support and parameter accounting remain Core-owned. Replay the exact
 predecessor and complete full owner verification and all platform builds before
 product adoption. This does not establish binary64, mask-coordinate or general
 nearest parity, a new input profile, qualification or legacy-exit claim.
+
+
+## Consolidation shared nearest geometry Core alignment
+
+The original M0-M9 milestone authorizes dependency-only alignment from c2ed0bb52ca86da2a330ff072e7dc67a2f8b68c1
+to fully verified Core 457b04e25e48a3ff60e0b126c59e1d517d4ebb01. Retain all domain sources, tests, profiles,
+historical records/checkers and other pins. Shared Imaging nearest selection,
+bounded GPU address parameters and resource accounting remain Core-owned. Replay the exact
+predecessor and complete full owner verification and all platform builds before
+product adoption. This does not establish exact transformed geometry, independent DICOM
+reference agreement, performance, input-profile expansion or either legacy exit.
