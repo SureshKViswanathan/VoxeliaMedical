@@ -822,3 +822,25 @@ predecessor; validate independent oblique/reflected support corners, calibration
 source binding and deterministic repeated plans. Complete full owner and platform
 verification before downstream adoption. Native rotation/cine and all original
 qualification and legacy exit gates remain pending.
+
+
+## Consolidation source-bound centerlines and cross-sections
+
+The original M0-M9 milestone authorizes Medical centerline contracts from
+15ffb00bc59fcb9abc668725bc95e3507125d5bb over fully verified Core
+04515193f34b9545e7bc395b2cdaca09bbfa5969. Admit original-source image locations
+with full coordinate-space, convention and support validation. Core owns path
+lengths, bounded stations, frame transport and all scalar sampling. Medical owns
+centerline identity, millimetre meaning and cross-section/slab applicability.
+Each section captures the explicitly supplied value pipeline through the existing
+MedicalReformatPlan. Preserve missing samples, coverage and unknown units.
+
+Add only two internal validation bridges to MedicalImageGeometry; preserve every
+prior source body and test. Keep geometry distinct from tissue membership and
+projected-depth localization. Retain explicit limits, roll and cancellation; add
+no extractor, smoothing, renderer, sampler, source parser or product defaults.
+Append conceptual reuse and independent source-binding, analytic scalar, oblique/
+reflected geometry, slab, exclusion, budget, cancellation and identity witnesses.
+Replay the exact predecessor, use fresh build state and complete owner, Release
+and platform verification before downstream adoption. Shared per-row CPR execution,
+native workflows, broader qualification and both legacy exits remain required.

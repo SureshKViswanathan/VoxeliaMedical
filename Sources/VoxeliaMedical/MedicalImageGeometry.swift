@@ -157,3 +157,18 @@ extension MedicalImageGeometry {
     return location
   }
 }
+
+extension MedicalImageGeometry {
+  /// Internal path ingress reuses the complete original-location validation.
+  func validateCenterlineLocation(_ location: MedicalImageLocation) throws {
+    try validate(location)
+  }
+
+  /// Internal station admission after Core interpolates an admitted source path.
+  /// No intensity or tissue membership is implied by geometric containment.
+  func centerlineStationLocation(at position: FinitePoint3D) throws -> MedicalImageLocation {
+    let location = MedicalImageLocation(position: position, geometry: self)
+    try validate(location)
+    return location
+  }
+}

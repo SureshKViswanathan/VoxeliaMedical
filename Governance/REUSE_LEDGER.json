@@ -276,6 +276,23 @@
         "Sources/VoxeliaMedical/MedicalOrientedVolumeProjection.swift",
         "Tests/VoxeliaMedicalTests/MedicalOrientedVolumeProjectionTests.swift"
       ]
+    },
+    {
+      "source": "OneVascular centerline and OneCPR cross-section concepts; existing Medical source geometry and Core path/frame operations",
+      "disposition": "source_bound_medical_centerlines_and_sections_over_generic_core",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Admit ordered original-source image locations with full space/convention and geometric support checks.",
+        "Keep lengths, frame transport and sampling in Core; Medical owns centerline and cross-section meaning.",
+        "Capture the explicitly requested value pipeline once per reformat plan; unknown units remain unknown.",
+        "Arc station distance is not an inferred image distance; a projected slab does not acquire unique depth from its geometric centre."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalCenterline.swift",
+        "Sources/VoxeliaMedical/MedicalCenterlineSection.swift",
+        "Tests/VoxeliaMedicalTests/MedicalCenterlineTests.swift"
+      ]
     }
   ]
 }
