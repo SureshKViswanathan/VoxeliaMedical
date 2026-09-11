@@ -732,3 +732,14 @@ Relative scalar interpolation, finite fallback, slab mean and large-window ratio
 execution remain Core-owned. Replay the exact predecessor and complete full
 owner verification and all platform builds before product adoption. This adds
 no domain interpretation, rendering path, qualification or legacy-exit claim.
+
+
+## Consolidation nearest plane precision Core alignment
+
+The original M0-M9 milestone authorizes dependency-only alignment from 4e91e0f5e93ee4f600315c943b0d05c0c9e01ccc
+to fully verified Core de0813bda9803b241c60f2d55ace15c879e12551. Retain all domain sources, tests, profiles,
+historical records/checkers and other pins. Residual-aware nearest selection,
+half-voxel support and parameter accounting remain Core-owned. Replay the exact
+predecessor and complete full owner verification and all platform builds before
+product adoption. This does not establish binary64, mask-coordinate or general
+nearest parity, a new input profile, qualification or legacy-exit claim.
