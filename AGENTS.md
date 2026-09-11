@@ -803,3 +803,22 @@ synthetic domain, location, coverage, identity, budget and cancellation witnesse
 Replay the exact predecessor, use fresh build state and complete full owner
 verification and all platforms before downstream adoption. Product ray controls,
 CSV export, source lifetime/cancellation integration and legacy exits remain open.
+
+
+## Consolidation oriented whole-volume projections
+
+The original M0-M9 milestone authorizes this additive Medical successor from
+c70938a8e89955b6e8edfc31e9a045911aaf68b4 over verified Core 74c800a78e4e480fd2ca12c3cb88df75e1553917.
+Core owns checked rotation, voxel-support bounds and bounded raster counts.
+Medical binds original source, full convention, coordinate space and interpreted
+value pipeline. Explicit oriented projection slabs span physical voxel support;
+preserve the prior full-depth reference contract's sample-centre interval.
+Preserve both frame handednesses, require caller sampling/count limits, and refuse
+over-budget geometry without coarsening. Reuse MedicalReformatPlan for numerical
+execution; do not add renderers, sampling math, playback or source parsing.
+
+Preserve all prior sources/tests and historical records/checkers. Replay the exact
+predecessor; validate independent oblique/reflected support corners, calibration,
+source binding and deterministic repeated plans. Complete full owner and platform
+verification before downstream adoption. Native rotation/cine and all original
+qualification and legacy exit gates remain pending.

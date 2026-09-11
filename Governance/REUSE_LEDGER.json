@@ -260,6 +260,22 @@
         "Sources/VoxeliaMedical/MedicalRayProfile.swift",
         "Tests/VoxeliaMedicalTests/MedicalRayProfileTests.swift"
       ]
+    },
+    {
+      "source": "OneRender/OneRenderV2 conceptual MIP rotation and orbit-cine behavior; existing Voxelia Core framing and rotation",
+      "disposition": "medical_full_source_oriented_projection_over_shared_core",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Refit the entire original voxel support after orientation changes; a displayed crop is not a source crop.",
+        "Keep rotation/bounds in Core, calibrated projection semantics in Medical, and timing/active presentation in the host.",
+        "Retain explicit full-support depth separately from the prior sample-centre reference projection contract.",
+        "Preserve handedness and reject source, space, convention and calibrated-pipeline substitution."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalOrientedVolumeProjection.swift",
+        "Tests/VoxeliaMedicalTests/MedicalOrientedVolumeProjectionTests.swift"
+      ]
     }
   ]
 }
