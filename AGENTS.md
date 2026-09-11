@@ -721,3 +721,14 @@ colour, nonlinear-LUT, inversion, frame/value binding and refusal witnesses.
 Replay the exact predecessor and complete full owner verification and four platform
 builds before adoption. Product colour controls, persistence, visual qualification
 and both legacy-engine exits remain part of the active milestone.
+
+
+## Consolidation plane scalar precision Core alignment
+
+The original M0-M9 milestone authorizes dependency-only alignment from 9e3ef38d61f8b78f5be25977a817140c5e9602e9
+to fully verified Core 03a07f79787be70da9f01c5ba8363dbe60ab44df. Preserve all sources, tests, profiles,
+medical/format meanings, historical records/checkers and other dependency pins.
+Relative scalar interpolation, finite fallback, slab mean and large-window ratio
+execution remain Core-owned. Replay the exact predecessor and complete full
+owner verification and all platform builds before product adoption. This adds
+no domain interpretation, rendering path, qualification or legacy-exit claim.
