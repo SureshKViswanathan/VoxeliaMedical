@@ -685,3 +685,15 @@ applicability, area/count, coverage, identity, budget and cancellation witnesses
 Replay the exact predecessor; full owner verification and four platform builds
 precede downstream adoption. Native ROI tools, broader C34, real-input precision
 investigation, full original acceptance and both legacy exits remain pending.
+
+
+## Consolidation plane-coordinate precision Core alignment
+
+The full original milestone authorizes dependency-only alignment from
+740eaedd59c42498478d33f698eb48ded414b2a7 to fully verified Core 53ddb5576f9e41765b0760d169e04800150d330a.
+Preserve every owner source, test, input profile, translation, medical convention
+and other dependency pin. Compensated affine coordinates and GPU execution remain
+Core-owned; no format or medical correction moves into another layer. Replay the
+exact predecessor and complete full owner verification and all four platform
+builds before product adoption. No input, clinical, performance or broader parity
+claim follows from this alignment; original M0-M9 and both legacy exits remain.
