@@ -34,9 +34,11 @@ public enum MedicalPlaneOutputStyle: Hashable, Sendable {
     case .polarity(let value): (polarity, post) = (value, nil)
     case .lookupTable(let value): (polarity, post) = (.lowValuesDark, value)
     }
-    return try ScalarDisplayPipeline(mapping: .window(WindowMapping(
-      centre: windowLevel.centre, width: windowLevel.width, function: windowLevel.function,
-      polarity: polarity)), postLookup: post)
+    return try ScalarDisplayPipeline(
+      mapping: .window(
+        WindowMapping(
+          centre: windowLevel.centre, width: windowLevel.width, function: windowLevel.function,
+          polarity: polarity)), postLookup: post)
   }
 }
 
@@ -63,19 +65,25 @@ public struct MedicalPlanePresentationAdjustment: Hashable, Sendable {
       case .lookupTable(let value): (range, polarity) = (value.outputRange, value.polarity)
       case .transferFunction(let value): (range, polarity) = (value.outputRange, value.polarity)
       }
-      mapping = .window(try WindowMapping(centre: windowLevel.centre, width: windowLevel.width,
-        function: windowLevel.function, outputRange: range, polarity: polarity))
+      mapping = .window(
+        try WindowMapping(
+          centre: windowLevel.centre, width: windowLevel.width,
+          function: windowLevel.function, outputRange: range, polarity: polarity))
     }
     var post = original.postLookup
+    var final = original.outputMapping
     if isInverted {
-      if let output = post {
-        post = try ScalarLookupDisplayMapping(table: output.table, outputRange: output.outputRange,
+      if let output = final {
+        final = try Self.inverted(output)
+      } else if let output = post {
+        post = try ScalarLookupDisplayMapping(
+          table: output.table, outputRange: output.outputRange,
           polarity: Self.inverted(output.polarity))
       } else {
         mapping = try Self.inverted(mapping)
       }
     }
-    return try ScalarDisplayPipeline(mapping: mapping, postLookup: post)
+    return try ScalarDisplayPipeline(mapping: mapping, postLookup: post, outputMapping: final)
   }
 
   private static func inverted(_ polarity: PresentationPolarity) -> PresentationPolarity {
@@ -85,14 +93,20 @@ public struct MedicalPlanePresentationAdjustment: Hashable, Sendable {
   private static func inverted(_ mapping: ScalarDisplayMapping) throws -> ScalarDisplayMapping {
     switch mapping {
     case .window(let value):
-      return .window(try WindowMapping(centre: value.centre, width: value.width, function: value.function,
-        outputRange: value.outputRange, polarity: inverted(value.polarity)))
+      return .window(
+        try WindowMapping(
+          centre: value.centre, width: value.width, function: value.function,
+          outputRange: value.outputRange, polarity: inverted(value.polarity)))
     case .lookupTable(let value):
-      return .lookupTable(try ScalarLookupDisplayMapping(table: value.table, outputRange: value.outputRange,
-        polarity: inverted(value.polarity)))
+      return .lookupTable(
+        try ScalarLookupDisplayMapping(
+          table: value.table, outputRange: value.outputRange,
+          polarity: inverted(value.polarity)))
     case .transferFunction(let value):
-      return .transferFunction(try ScalarTransferFunction(controlPoints: value.controlPoints,
-        outputRange: value.outputRange, polarity: inverted(value.polarity)))
+      return .transferFunction(
+        try ScalarTransferFunction(
+          controlPoints: value.controlPoints,
+          outputRange: value.outputRange, polarity: inverted(value.polarity)))
     }
   }
 }

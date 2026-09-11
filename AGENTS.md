@@ -697,3 +697,27 @@ Core-owned; no format or medical correction moves into another layer. Replay the
 exact predecessor and complete full owner verification and all four platform
 builds before product adoption. No input, clinical, performance or broader parity
 claim follows from this alignment; original M0-M9 and both legacy exits remain.
+
+
+## Consolidation versioned plane display palettes
+
+The full original milestone authorizes Medical normalized display palettes from
+765616494d234a590b58593dd5678c1a37bb4dc9, on fully verified Core 0c68749cb87a2d38447b9ab4fc39bbd1de024b91.
+Hot Iron, Spectrum, Cool-Warm and Bone are versioned, attributed MIT display
+responses to the complete normalized source presentation. They define colour
+only, not a calibrated tissue band, window, opacity material or physical sampling
+reference step. Their names do not establish diagnostic display calibration.
+
+Medical owns immutable palette data, sRGB encoding meaning and source/frame/value
+applicability. Core owns every mapping operation, pixel loop and renderer. Preserve
+source LUTs, reader inversion and prior grayscale resolution. Preserve an existing
+final scalar stage during window/inversion adjustment; refuse palette composition
+when that slot is already occupied instead of overwriting the stage. No source
+interpretation, UI state, resource owner or input-profile expansion belongs here.
+
+Preserve all previous tests, presets, graph edges and historical records/checks.
+Align only the exact verified Core pin, append conceptual reuse and analytical
+colour, nonlinear-LUT, inversion, frame/value binding and refusal witnesses.
+Replay the exact predecessor and complete full owner verification and four platform
+builds before adoption. Product colour controls, persistence, visual qualification
+and both legacy-engine exits remain part of the active milestone.

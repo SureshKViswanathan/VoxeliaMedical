@@ -23,6 +23,7 @@ public enum MedicalPlanePresentationRefusal: String, CaseIterable, Error, Sendab
 /// It is not GSDF, a measured display calibration, or a diagnostic display claim.
 public enum MedicalPlaneDisplayResponse: Hashable, Sendable {
   case uncalibratedGrayscale(RenderColorEncoding)
+  case uncalibratedPalette(MedicalPlaneColorPalette)
 }
 
 /// Source-bound, immutable alternative; it does not select an active option.
@@ -41,7 +42,8 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     source: MedicalReformatSource, pipeline: ScalarDisplayPipeline,
     inputContract: MedicalPlanePresentationInput
   ) throws {
-    try self.init(sourceFieldIdentity: source.field.fieldIdentity,
+    try self.init(
+      sourceFieldIdentity: source.field.fieldIdentity,
       valuePipelineIdentity: source.valuePipeline.contentIdentity,
       inputValueDomain: source.valuePipeline.outputDomain,
       pipeline: pipeline, inputContract: inputContract)
@@ -49,10 +51,12 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
 
   /// Explicit windowing needs source value authority and output behavior, even
   /// when no source VOI alternative exists. This selects no default window.
-  public init(source: MedicalReformatSource, windowLevel: MedicalWindowLevel,
+  public init(
+    source: MedicalReformatSource, windowLevel: MedicalWindowLevel,
     outputStyle: MedicalPlaneOutputStyle
   ) throws {
-    try self.init(source: source, pipeline: outputStyle.pipeline(windowLevel: windowLevel),
+    try self.init(
+      source: source, pipeline: outputStyle.pipeline(windowLevel: windowLevel),
       inputContract: .continuousScalar)
   }
 
@@ -60,20 +64,24 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     source: MedicalImageFrameSource, pipeline: ScalarDisplayPipeline,
     inputContract: MedicalPlanePresentationInput
   ) throws {
-    try self.init(sourceFieldIdentity: source.frame.plane.field.fieldIdentity,
+    try self.init(
+      sourceFieldIdentity: source.frame.plane.field.fieldIdentity,
       valuePipelineIdentity: source.valuePipeline.contentIdentity,
       inputValueDomain: source.valuePipeline.outputDomain, pipeline: pipeline,
       inputContract: inputContract, sourceFrameIdentity: source.frame.contentIdentity)
   }
 
-  public init(source: MedicalImageFrameSource, windowLevel: MedicalWindowLevel,
+  public init(
+    source: MedicalImageFrameSource, windowLevel: MedicalWindowLevel,
     outputStyle: MedicalPlaneOutputStyle
   ) throws {
-    try self.init(source: source, pipeline: outputStyle.pipeline(windowLevel: windowLevel),
+    try self.init(
+      source: source, pipeline: outputStyle.pipeline(windowLevel: windowLevel),
       inputContract: .continuousScalar)
   }
 
-  private init(sourceFieldIdentity: VoxeliaDigest, valuePipelineIdentity: VoxeliaDigest,
+  private init(
+    sourceFieldIdentity: VoxeliaDigest, valuePipelineIdentity: VoxeliaDigest,
     inputValueDomain: ScalarValueDomainDescriptor, pipeline: ScalarDisplayPipeline,
     inputContract: MedicalPlanePresentationInput, sourceFrameIdentity: VoxeliaDigest? = nil
   ) throws {
@@ -111,7 +119,8 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
   /// remain intact. Inversion applies once at the final output stage.
   public func applying(_ adjustment: MedicalPlanePresentationAdjustment) throws -> Self {
     if adjustment == .identity { return self }
-    return try Self(sourceFieldIdentity: sourceFieldIdentity,
+    return try Self(
+      sourceFieldIdentity: sourceFieldIdentity,
       valuePipelineIdentity: valuePipelineIdentity, inputValueDomain: inputValueDomain,
       pipeline: adjustment.applying(to: pipeline),
       inputContract: adjustment.windowLevel == nil ? inputContract : .continuousScalar,
@@ -125,21 +134,27 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
   public func resolve(for plan: MedicalReformatPlan, response: MedicalPlaneDisplayResponse) throws
     -> MedicalResolvedPlanePresentation
   {
-    try resolve(request: plan.request, outputValueDomain: plan.outputValueDomain,
+    try resolve(
+      request: plan.request, outputValueDomain: plan.outputValueDomain,
       frameIdentity: nil, planIdentity: plan.contentIdentity, response: response)
   }
 
   public func resolve(for plan: MedicalImageFramePlan, response: MedicalPlaneDisplayResponse) throws
     -> MedicalResolvedPlanePresentation
   {
-    try resolve(request: plan.request, outputValueDomain: plan.outputValueDomain,
-      frameIdentity: plan.sourceFrameIdentity, planIdentity: plan.contentIdentity, response: response)
+    try resolve(
+      request: plan.request, outputValueDomain: plan.outputValueDomain,
+      frameIdentity: plan.sourceFrameIdentity, planIdentity: plan.contentIdentity,
+      response: response)
   }
 
-  private func resolve(request: ScalarGridSamplingRequest, outputValueDomain: ScalarValueDomainDescriptor,
-    frameIdentity: VoxeliaDigest?, planIdentity: VoxeliaDigest, response: MedicalPlaneDisplayResponse
+  private func resolve(
+    request: ScalarGridSamplingRequest, outputValueDomain: ScalarValueDomainDescriptor,
+    frameIdentity: VoxeliaDigest?, planIdentity: VoxeliaDigest,
+    response: MedicalPlaneDisplayResponse
   ) throws -> MedicalResolvedPlanePresentation {
-    guard request.field.fieldIdentity == sourceFieldIdentity, frameIdentity == sourceFrameIdentity else {
+    guard request.field.fieldIdentity == sourceFieldIdentity, frameIdentity == sourceFrameIdentity
+    else {
       throw MedicalPlanePresentationRefusal.sourceMismatch
     }
     guard case .pipeline(let values) = request.values,
@@ -157,13 +172,19 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
       }
     }
     let encoding: RenderColorEncoding
+    let mapping: ScalarPlaneMapping
     switch response {
-    case .uncalibratedGrayscale(let value): encoding = value
+    case .uncalibratedGrayscale(let value):
+      encoding = value
+      mapping = .intensity(pipeline)
+    case .uncalibratedPalette(let palette):
+      encoding = palette.colorEncoding
+      mapping = .rgb(try palette.mapping(after: pipeline))
     }
     return MedicalResolvedPlanePresentation(
       definitionIdentity: contentIdentity, planIdentity: planIdentity,
       sourceFieldIdentity: sourceFieldIdentity, inputValueDomain: inputValueDomain,
-      mapping: .intensity(pipeline), mappingColorEncoding: encoding)
+      mapping: mapping, mappingColorEncoding: encoding)
   }
 }
 

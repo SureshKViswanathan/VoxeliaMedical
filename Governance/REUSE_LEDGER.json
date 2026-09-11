@@ -232,6 +232,18 @@
         "Sources/VoxeliaMedical/MedicalPlaneStatisticsPlan.swift",
         "Tests/VoxeliaMedicalTests/MedicalPlaneStatisticsTests.swift"
       ]
+    },
+    {
+      "source": "RasterOneImage MPRDisplayOptions.swift at 359a2a26f6b388b62dd41d0ce8eda3a1d3564d67",
+      "disposition": "knowledge_only_independent_reimplementation",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Apply false colour to normalized presentation output after source LUT and inversion.",
+        "Version named responses and preserve their intended hue progression without copying the legacy byte/pixel loop.",
+        "Represent palette knots as Medical data; delegate continuous arithmetic to Core and preserve quantitative source values.",
+        "Retain source/frame/value applicability and refuse unsupported stage composition rather than erasing an existing response."
+      ]
     }
   ]
 }

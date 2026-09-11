@@ -1,0 +1,21 @@
+{
+  "baseCommit": "765616494d234a590b58593dd5678c1a37bb4dc9",
+  "coreRevision": "0c68749cb87a2d38447b9ab4fc39bbd1de024b91",
+  "medicalBehaviorChanged": true,
+  "normalizedDisplayOnly": true,
+  "preservesSourcePresentation": true,
+  "coreExecutesEveryMapping": true,
+  "copiedLegacyCode": false,
+  "sourceValuesChanged": false,
+  "rendererAdded": false,
+  "inputProfileExpanded": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalPlaneColorPalette.swift": "f847b5449c3c2dbd6c04df3f0a7bd6504a1974f808f00df778990fa82fa20346",
+    "Sources/VoxeliaMedical/MedicalPlanePresentation.swift": "6d3e8706771d0e1d1eebb618853fcb9faa450f69ae4003ab9bcb8b45d55f9e60",
+    "Sources/VoxeliaMedical/MedicalPlanePresentationAdjustment.swift": "aa567291fec25b2b31294d75bff58af69bc125911c64d523ed55dd82bc8f3ee0",
+    "Tests/VoxeliaMedicalTests/MedicalPlaneColorPaletteTests.swift": "481ec824e17906458c2e11eaaf5d85188653d7ab8df61b154aac9b25a39fbbd4"
+  }
+}
