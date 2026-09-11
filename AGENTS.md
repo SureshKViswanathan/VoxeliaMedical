@@ -765,3 +765,16 @@ nearest address parameters and resource accounting remain Core-owned. Replay the
 predecessor and complete full owner verification and all platform builds before
 product adoption. This does not establish exact transformed geometry, independent DICOM
 reference agreement, performance, input-profile expansion or either legacy exit.
+
+
+## Consolidation exact world-nearest Core alignment
+
+The original M0-M9 milestone authorizes dependency-only alignment from 498a38a0307ac98cb6f8b5e6fe1b3534f46eb885
+to fully verified Core cd5b73296d84683c7311e6e5e3f6f3773adecdc6. Preserve domain sources, tests, input profiles,
+historical records/checkers and other pins. Spatial owns exact boundary order over
+represented world/source operands; Imaging owns nearest selection and Metal reuses
+its geometry query. No medical or DICOM interpretation is introduced in Core.
+Replay the exact predecessor and complete full owner verification and platform
+builds from fresh build state before product adoption. This alignment does not
+establish decimal DICOM geometry, private reference agreement, comprehensive
+geometry admission, visual/performance qualification or either legacy exit.
