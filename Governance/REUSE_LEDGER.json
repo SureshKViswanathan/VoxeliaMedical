@@ -216,6 +216,22 @@
         "Sources/VoxeliaMedical/MedicalVolumeStatisticsPlan.swift",
         "Tests/VoxeliaMedicalTests/MedicalVolumeStatisticsTests.swift"
       ]
+    },
+    {
+      "source": "Product 7d4fdb8fafcebd938890f430ad276177df9340ab MPRROIStatistics and SessionController+ROI; verified Core dd839a5277d25c7f3071f46f00076d6f0715266c",
+      "disposition": "bind_generic_roi_geometry_and_statistics_to_medical_source_and_metric_evidence",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Keep original pixels and reconstructed samples distinct; numerical reductions stay in Core.",
+        "Physical area requires metric calibration and explicit uncertainty; source region and sampling coverage remain separate.",
+        "Bind complete source geometry and interpreted values before analysis; no display or modality-string inference."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalPlaneRegion.swift",
+        "Sources/VoxeliaMedical/MedicalPlaneStatisticsPlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalPlaneStatisticsTests.swift"
+      ]
     }
   ]
 }

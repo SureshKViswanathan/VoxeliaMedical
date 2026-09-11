@@ -660,3 +660,28 @@ only the exact Core pin, append conceptual reuse, replay the exact predecessor,
 and run full owner verification plus all four platform builds before adoption.
 Broader ROI features, product integration, quantitative gates and both legacy
 engine exits remain in the original active milestone.
+
+
+## Consolidation source-bound plane-region statistics
+
+The original M0-M9 milestone authorizes Medical ROI planning from
+2c1e583129915a550ceeb59ef66ff44fe02fc392 on fully verified Core
+dd839a5277d25c7f3071f46f00076d6f0715266c. Bind each geometric region to original
+source field/space/full convention or exact frame/geometry. Reformat statistics
+require an explicit slice with zero slab thickness; native frame statistics use
+original pixel centres, independent of viewport/display transformations. Keep
+interpreted value domain, unavailable samples and reconstruction coverage explicit.
+Core owns every sample traversal, boundary test, exclusion and moment calculation.
+
+Medical converts full prescribed geometric area using actual metric spacing only.
+This is not clipped, counted-pixel, assessed-anatomy or coverage-weighted area.
+Missing spacing and unknown singleton extent refuse area without losing numerical
+statistics. Preserve metric-calibration attribution and require explicit supplied
+area uncertainty; never substitute population spread or display aspect.
+
+Preserve all prior sources/tests, presets, graphs and historical records/checkers.
+Align the exact Core pin, append conceptual reuse and independent geometry,
+applicability, area/count, coverage, identity, budget and cancellation witnesses.
+Replay the exact predecessor; full owner verification and four platform builds
+precede downstream adoption. Native ROI tools, broader C34, real-input precision
+investigation, full original acceptance and both legacy exits remain pending.
