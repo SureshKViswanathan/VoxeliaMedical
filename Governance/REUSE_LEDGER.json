@@ -201,6 +201,21 @@
         "Sources/VoxeliaMedical/MedicalSegmentationGenerationPlan.swift",
         "Tests/VoxeliaMedicalTests/MedicalSegmentationGenerationTests.swift"
       ]
+    },
+    {
+      "source": "Medical a035a3a1accad9e1a9aa1f8a6d23f8399928dc50 MedicalVolumeSummary; verified Core 5b1c03e9aeca4c775682db89983c5d44b5e58133",
+      "disposition": "move_generic_moments_to_core_and_bind_medical_statistics_to_original_source",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Use original interpreted values and source exclusion, independently of display windowing and volume reduction.",
+        "Preserve assessment separately from positive selection and numerical inclusion; population spread does not establish measurement uncertainty.",
+        "Retain old scalar-component errors while refusing an empty population explicitly; expose optional statistics with counts in the source-bound plan."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalVolumeStatisticsPlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalVolumeStatisticsTests.swift"
+      ]
     }
   ]
 }

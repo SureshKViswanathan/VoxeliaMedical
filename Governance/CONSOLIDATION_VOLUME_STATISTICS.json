@@ -1,0 +1,105 @@
+{
+  "baseCommit": "a035a3a1accad9e1a9aa1f8a6d23f8399928dc50",
+  "coreRevision": "5b1c03e9aeca4c775682db89983c5d44b5e58133",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalVolumeSummary.swift": "35b6cfdbc4a4285cfe32f706b5193f8be67a9c3b6be69d5126cbd72e6aae808b",
+    "Sources/VoxeliaMedical/MedicalVolumeStatisticsPlan.swift": "7aa7d1003b61592801318bb12a4e3013d1bf3e46565cb8d048d3e3381011499d",
+    "Tests/VoxeliaMedicalTests/MedicalVolumeStatisticsTests.swift": "5d331fb7903c9d612d563f1632b073e7043b940dda8ee5b921a1c2c5aee7826b"
+  },
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedDownstreamAdoptionPending",
+    "swiftTestingTests": 108,
+    "swiftTestingSuites": 19,
+    "xctestTests": 45,
+    "newTests": 8,
+    "checkerTests": 6,
+    "platformBuilds": [
+      {
+        "platform": "macos",
+        "triple": "arm64-apple-macosx15.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "ios",
+        "triple": "arm64-apple-ios18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "tvos",
+        "triple": "arm64-apple-tvos18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "visionos",
+        "triple": "arm64-apple-xros2.0",
+        "exitCode": 0
+      }
+    ],
+    "focusedLog": "/tmp/voxelia-medical-statistics-focused.log",
+    "fullLog": "/tmp/voxelia-medical-statistics-full-verify.log",
+    "fullLogSHA256": "563b8aceb4d738aaa7ba3551b865337e181e787d85223286452e34d7f516528d",
+    "platformLog": "/tmp/voxelia-medical-statistics-platforms.log",
+    "evidenceDirectory": "/tmp/voxelia-medical-statistics-verification",
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    },
+    "failedAttempts": []
+  },
+  "pending": "Exact downstream dependency alignment and coherent API/source-lifetime/native statistics integration; broader C34 ROI capabilities, original M0-M9 quantitative qualification and both legacy engine exits."
+}

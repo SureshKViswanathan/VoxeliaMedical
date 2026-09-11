@@ -11,6 +11,9 @@ public struct MedicalVolumeSummary: Hashable, Sendable {
 }
 
 public enum MedicalVolumeAlgorithms {
+  /// Descriptive calibrated values only; no medical unit or uncertainty is inferred.
+  /// Source-excluded samples are omitted. An entirely excluded source refuses;
+  /// source-bound analysis with explicit counts uses MedicalVolumeStatisticsPlan.
   public static func summarize(
     _ volume: NativeScalarVolume,
     component: Int = 0
@@ -21,38 +24,13 @@ public enum MedicalVolumeAlgorithms {
     guard volume.layout.components[component].interpretation == .scalar else {
       throw MedicalContractError.scalarComponentRequired
     }
-    let dimensions = volume.layout.dimensions
-    var count = 0
-    var minimum = Double.infinity
-    var maximum = -Double.infinity
-    var mean = 0.0
-    var sumOfSquaredDifferences = 0.0
-
-    for z in 0..<dimensions.z {
-      for y in 0..<dimensions.y {
-        for x in 0..<dimensions.x {
-          let value = try volume.calibratedValue(
-            x: x,
-            y: y,
-            z: z,
-            component: component
-          )
-          count += 1
-          minimum = Swift.min(minimum, value)
-          maximum = Swift.max(maximum, value)
-          let delta = value - mean
-          mean += delta / Double(count)
-          sumOfSquaredDifferences += delta * (value - mean)
-        }
-      }
-    }
-
-    return MedicalVolumeSummary(
-      sampleCount: count,
-      minimum: minimum,
-      maximum: maximum,
-      mean: mean,
-      populationStandardDeviation: (sumOfSquaredDifferences / Double(count)).squareRoot()
-    )
+    let request = try ScalarVolumeStatisticsRequest(field: .init(sourceVolume: volume),
+      component: component, values: .calibrated)
+    let result = try ScalarVolumeStatistics.execute(request,
+      budget: .init(maximumVoxelCount: volume.geometry.dimensions.voxelCount))
+    guard let statistics = result.statistics else { throw MedicalVolumeStatisticsRefusal.emptyPopulation }
+    return MedicalVolumeSummary(sampleCount: statistics.sampleCount,
+      minimum: statistics.minimum, maximum: statistics.maximum, mean: statistics.mean,
+      populationStandardDeviation: statistics.populationStandardDeviation)
   }
 }

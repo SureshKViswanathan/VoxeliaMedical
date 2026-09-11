@@ -638,3 +638,25 @@ pin and append this plan, analytical tests and conceptual reuse. Replay the exac
 predecessor and complete full owner verification and platform builds before
 product adoption. This does not complete generated native controls, broader
 segmentation parity, quantitative qualification or either legacy engine exit.
+
+
+## Consolidation source-bound volume statistics
+
+The full original M0-M9 milestone authorizes Medical statistics from a035a3a1accad9e1a9aa1f8a6d23f8399928dc50
+on fully verified Core 5b1c03e9aeca4c775682db89983c5d44b5e58133. Replace only the duplicate numerical traversal
+in MedicalVolumeSummary with Core delegation; retain scalar-component refusals
+and make empty numerical inclusion an explicit refusal in that nonoptional API.
+Add source-bound whole-volume and positive-segment statistics plans using the
+interpreted source pipeline. Validate original source, requested value domain,
+patient space and full convention. Preserve segment assessment independently of
+selected/excluded/included numerical counts. Empty plans return absent statistics
+with counts and declared domain; never infer HU/SUV or whole-organ coverage.
+
+Core owns all sampling and moment arithmetic. Population standard deviation is
+not measurement uncertainty. Hosts own work budgets, async lifetime, cancellation
+and publication. No display mapping, parser, renderer or voxel loop moves here.
+Preserve other sources/tests, presets, historical governance and checkers. Align
+only the exact Core pin, append conceptual reuse, replay the exact predecessor,
+and run full owner verification plus all four platform builds before adoption.
+Broader ROI features, product integration, quantitative gates and both legacy
+engine exits remain in the original active milestone.
