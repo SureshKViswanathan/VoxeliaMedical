@@ -754,3 +754,14 @@ bounded GPU address parameters and resource accounting remain Core-owned. Replay
 predecessor and complete full owner verification and all platform builds before
 product adoption. This does not establish exact transformed geometry, independent DICOM
 reference agreement, performance, input-profile expansion or either legacy exit.
+
+
+## Consolidation world-coordinate precision Core alignment
+
+The original M0-M9 milestone authorizes dependency-only alignment from 8d3fd40fc34e66146cc66465c31c44aca7146b83
+to fully verified Core fa54aea7111d8ef01a4e6da9521175bea2f9d0b5. Retain all domain sources, tests, profiles,
+historical records/checkers and other pins. Local world-coordinate projection,
+nearest address parameters and resource accounting remain Core-owned. Replay the exact
+predecessor and complete full owner verification and all platform builds before
+product adoption. This does not establish exact transformed geometry, independent DICOM
+reference agreement, performance, input-profile expansion or either legacy exit.
