@@ -778,3 +778,28 @@ Replay the exact predecessor and complete full owner verification and platform
 builds from fresh build state before product adoption. This alignment does not
 establish decimal DICOM geometry, private reference agreement, comprehensive
 geometry admission, visual/performance qualification or either legacy exit.
+
+
+## Consolidation source-bound ray profiles
+
+The original full M0-M9 milestone authorizes Medical ray profiles from
+e4f0545f38e7b50fc91d98d5bf75b1e35c93e0f6 over fully verified Core e9170901527a700464769102edfbd5e9b671217b.
+Reuse MedicalReformatPlan for original-source, coordinate-space, convention,
+grid, slab and interpreted value-pipeline applicability. Core owns all numerical
+sampling and descriptive statistics. Preserve unavailable depth slots and partial
+coverage; do not infer a quantitative unit or repeat calibration in Medical.
+
+Provide source-bound discrete sampled extrema for maximum/minimum projections;
+first increasing-depth sample wins ties. Average projection refuses a unique
+extremum, and slice mode refuses the projection tool. Add only an internal
+sampled-location bridge to existing image geometry; preserve prior public
+navigation and source validation. Do not recenter the originating slab or claim
+continuous extrema, uncertainty, visible VR surfaces or new input qualification.
+
+Preflight result/work ceilings and check cancellation before publication. Keep
+all prior sources outside the named additive geometry bridge, tests, dependency
+graph and historical records/checkers. Record conceptual reuse and independent
+synthetic domain, location, coverage, identity, budget and cancellation witnesses.
+Replay the exact predecessor, use fresh build state and complete full owner
+verification and all platforms before downstream adoption. Product ray controls,
+CSV export, source lifetime/cancellation integration and legacy exits remain open.

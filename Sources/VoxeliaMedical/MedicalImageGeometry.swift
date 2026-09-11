@@ -145,3 +145,15 @@ extension MedicalImageGeometry {
     return try centerPlaneLocation(at: projected.pixel, in: prescription)
   }
 }
+
+extension MedicalImageGeometry {
+  /// Internal bridge from a completed source-sampling witness. Public callers
+  /// cannot turn an arbitrary world point into a source-bound image location.
+  func sampledLocation(at position: FinitePoint3D, sourceFieldIdentity: VoxeliaDigest) throws
+    -> MedicalImageLocation {
+    guard sourceFieldIdentity == self.sourceFieldIdentity else { throw MedicalImageGeometryRefusal.sourceMismatch }
+    let location = MedicalImageLocation(position: position, geometry: self)
+    try validate(location)
+    return location
+  }
+}

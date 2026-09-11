@@ -244,6 +244,22 @@
         "Represent palette knots as Medical data; delegate continuous arithmetic to Core and preserve quantitative source values.",
         "Retain source/frame/value applicability and refuse unsupported stage composition rather than erasing an existing response."
       ]
+    },
+    {
+      "source": "RasterOneImage MPRController+Tools.swift at e1bd14a901226b645be9cca57b22892bef88ee47",
+      "disposition": "bind_generic_ray_profile_to_original_medical_source_and_prescribed_projection",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Inspect interpreted original-source values using the exact projection grid and depth; numerical execution stays in Core.",
+        "Keep unknown units unknown; preserve missing positions, partial coverage and discrete first-depth extremum ties.",
+        "Navigation returns a source-bound sampled location without changing its originating slab; mean projection has no unique extremum.",
+        "Descriptive sample spread is not measurement uncertainty, and an interpolated extremum is not a visible VR surface."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalRayProfile.swift",
+        "Tests/VoxeliaMedicalTests/MedicalRayProfileTests.swift"
+      ]
     }
   ]
 }
