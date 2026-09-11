@@ -186,6 +186,21 @@
         "Sources/VoxeliaMedical/MedicalSegmentationDisplayData.swift",
         "Tests/VoxeliaMedicalTests/MedicalSegmentationDisplayDataTests.swift"
       ]
+    },
+    {
+      "source": "RasterOneImage 417b880a OneSegment threshold/seeded workflows; Core 4060e035cd812ab32cc60f9c76db1a026b259c3c",
+      "disposition": "medical_source_and_numerical_domain_binding_over_core_mask_generation",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Do not threshold display pixels or reduced rendering fields; use the original declared calibrated/LUT domain.",
+        "Keep numerical input exclusion as unassessed coverage; refuse unknown seeds rather than presenting an empty negative result.",
+        "Join generic generation before existing Medical subset validation; reserve packed outputs and both temporary phases without another renderer."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentationGenerationPlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationGenerationTests.swift"
+      ]
     }
   ]
 }

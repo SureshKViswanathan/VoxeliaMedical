@@ -615,3 +615,26 @@ owner to Medical. Preserve historical tests/checks and the dependency graph;
 replay the exact predecessor and complete full verification and all four platform
 builds before downstream adoption. Product asynchronous preparation, aggregate
 cache accounting and native multi-selection remain part of the active milestone.
+
+
+## Consolidation source-bound generated segmentation
+
+The full owner milestone authorizes generated threshold and seeded segments from
+311ced8fa6e27450f0abcfe98c30a9871a93f445, using fully verified Core 4060e035cd812ab32cc60f9c76db1a026b259c3c.
+Medical binds original source, complete coordinate reference, declared numerical
+value domain and provenance; Core executes every voxel scan and connectivity
+operation. Thresholds and tolerances use the interpreted source value pipeline,
+never active windowing or a reduced presentation field. Reject domain mismatch
+and seeds without included numerical input; an included seed outside a threshold
+may return an empty segment. Missing input remains explicit unassessed coverage.
+
+Admit both generated packed masks and the larger of Core temporary work and
+Medical subset-validation scratch before generation. Core execution scratch ends
+before validation. Return the existing MedicalBinarySegment, preserving shared
+display semantics and avoiding a parallel catalog or renderer. Hosts own async
+execution, reservations, cancellation and publication. Preserve every existing
+source, test, preset and historical record/checker; change only the exact Core
+pin and append this plan, analytical tests and conceptual reuse. Replay the exact
+predecessor and complete full owner verification and platform builds before
+product adoption. This does not complete generated native controls, broader
+segmentation parity, quantitative qualification or either legacy engine exit.
