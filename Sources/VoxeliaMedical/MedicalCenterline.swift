@@ -54,6 +54,16 @@ public struct MedicalCenterline: Hashable, Sendable {
     contentIdentity = encoder.finalize()
   }
 
+  /// Exactly the requested number of endpoint-inclusive physical arc stations.
+  /// Core owns the count schedule and transport; the count ceiling never changes
+  /// successful geometry or the source-bound Medical identity.
+  public func frames(stationCount: Int, maximumStationCount: Int,
+    initialNormal: UnitVector3D) throws -> MedicalCenterlineFrames {
+    try MedicalCenterlineFrames(centerline: self, geometry: PolylineFrameField3D(path: path,
+      stationCount: stationCount, maximumStationCount: maximumStationCount,
+      initialNormal: initialNormal))
+  }
+
   public func frames(maximumStationSpacingMM: Double, maximumStationCount: Int,
     initialNormal: UnitVector3D) throws -> MedicalCenterlineFrames {
     try MedicalCenterlineFrames(centerline: self, geometry: PolylineFrameField3D(path: path,

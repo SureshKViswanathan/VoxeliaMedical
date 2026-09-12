@@ -884,3 +884,17 @@ outside MedicalPlanePresentation.swift and MedicalSegmentationPlanePlan.swift, r
 the graph and historical records/checkers, append conceptual reuse and replay the exact
 predecessor. Complete fresh owner, Release and platform verification before product
 adoption. Native CPR workflows, original qualification and both legacy exits remain.
+
+
+## Consolidation exact centerline station counts
+
+The original full milestone authorizes Medical exact-count frames from 108b52d88afca31098f2153b7eb31fc8b768d84c
+over verified Core 76330d1f3d77d0b79fe76bc23e0dc90d50dd794a. Delegate explicit endpoint-inclusive count
+and transport to Core while preserving source, coordinate space, full convention
+and existing frame identity encoding. Preserve the maximum-spacing API and every
+other Medical implementation and test. Add independent calibrated CPR, reflected
+geometry, count/identity/source/refusal and cancellation witnesses. No renderer,
+sampler, input parser, viewport policy or active state belongs here. Keep an exact
+Core-only graph, append reuse provenance and replay the exact predecessor. Fresh
+full owner, Release and platform verification precedes downstream adoption; native
+CPR workflows and all original qualification and legacy exits remain required.

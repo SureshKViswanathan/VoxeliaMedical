@@ -309,6 +309,14 @@
       "disposition": "Redesign",
       "rationale": "Generalize the existing applicability and projection implementation for actual CPR rows, retaining planar identity, original source/space/convention and prepared mask storage. Core executes all mapping and sampling.",
       "copiedCode": false
+    },
+    {
+      "id": "C17-medical-station-count",
+      "source": "Verified Core 76330d1f3d77d0b79fe76bc23e0dc90d50dd794a explicit-count station and frame APIs",
+      "destination": "MedicalCenterline explicit station-count frames",
+      "disposition": "Keep Medical source binding; Core owns all schedule and transport arithmetic",
+      "rationale": "Exact output count supports native curved images without converting a pixel count to a rounded maximum-spacing request. Preserve existing source, space, convention and geometry identity encoding.",
+      "copiedCode": false
     }
   ]
 }
