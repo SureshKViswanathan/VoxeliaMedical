@@ -333,6 +333,14 @@
       "copiedCode": false,
       "rationale": "Require authenticated original source and fully assessed segmentation, preserve picked and selected seed provenance, distinguish weighted graph cost from physical length, admit combined payload, and publish a suggestion without implicit smoothing or review.",
       "tests": "Synthetic reflected anisotropic tubes, midpoint-side admission, full/partial coverage, source/space/convention refusal, connected/disconnected paths, payload ceilings, provenance and cancellation."
+    },
+    {
+      "id": "C17-authored-coordinate-admission",
+      "source": "Existing MedicalImageGeometry original-support validation and public source-bound centerline contracts; product reading-session source authentication boundary",
+      "disposition": "Explicit Medical geometry admission for ordered authored coordinates",
+      "copiedCode": false,
+      "rationale": "Reuse the existing source containment primitive without synthetic planes, source sampling, coordinate clamping or medical persistence. Preserve empty drafts and point order; authentication and review stay in product.",
+      "tests": "Independent translated, anisotropic and reflected coordinates, analytic path lengths, geometric half-voxel support, source/space/full-convention refusal, draft/duplicate preservation, point budgets and cancellation."
     }
   ]
 }

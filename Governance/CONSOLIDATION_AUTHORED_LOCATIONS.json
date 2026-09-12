@@ -1,0 +1,166 @@
+{
+  "baseCommit": "5183eb5218e58b06a4f8216f1013159dba944a66",
+  "coreRevision": "9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalAuthoredLocations.swift": "99e13ec3221bc6f581ec8038058e8f577a16d54d43b75118aaf306441e512a32",
+    "Tests/VoxeliaMedicalTests/MedicalAuthoredLocationsTests.swift": "91a545ae299a9a513df75e2fe4fa919a107f31b5ce6a6e01518657bde84c2dda"
+  },
+  "freshSourceGeometry": true,
+  "fullSpatialBinding": true,
+  "explicitPointLimit": true,
+  "emptyDraftsPreserved": true,
+  "orderedCoordinatesPreserved": true,
+  "sharedContainment": true,
+  "cancellationBeforePublication": true,
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "persistenceAdded": false,
+  "reviewAuthorityAdded": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "clinicalQualification": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedDownstreamAdoptionPending",
+    "recordedAt": "2026-09-12T14:32:38.130518+00:00",
+    "toolchain": "Xcode 26.2; Swift 6.2.3",
+    "newSyntheticTests": 5,
+    "xctestFunctions": 45,
+    "swiftTestingFunctions": 187,
+    "swiftTestingSuites": 30,
+    "focusedReleaseTests": 28,
+    "focusedReleaseSuites": 4,
+    "successorCheckerTests": 6,
+    "exactPredecessorReplayPassed": true,
+    "fullOwner": {
+      "path": "/tmp/voxelia-medical-authored-locations-verify-01.log",
+      "sha256": "f1d7952698cefee6c9384468cfa32bd90ce845a8978a7e2990e9be0a9799d3d0"
+    },
+    "gateResult": {
+      "path": "/tmp/voxelia-medical-authored-locations-verification/verify.json",
+      "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+    },
+    "focusedRelease": {
+      "path": "/tmp/voxelia-medical-authored-locations-release-01.log",
+      "sha256": "8d6ce3a950411fefc2fd2bdeef055bb79144d4266fb2dfae86c657bec488eb1e"
+    },
+    "focusedDebugBeforeObliqueCase": {
+      "path": "/tmp/voxelia-medical-authored-locations-focused-03.log",
+      "sha256": "759082fe362828c1999f8a9998e315ca24b183e02eeb1ff9e0f8da899a4d7883"
+    },
+    "focusedDebugBeforeObliqueCaseFunctions": 4,
+    "platformBuilds": [
+      {
+        "name": "macos",
+        "command": [
+          "swift",
+          "build",
+          "--package-path",
+          "/Users/ranjith/Claude/Projects/.codex-worktrees/VoxeliaConsolidation/VoxeliaMedical",
+          "--scratch-path",
+          "/Users/ranjith/Claude/Projects/.codex-worktrees/VoxeliaConsolidation/VoxeliaMedical/.build/derivation-platform-macos",
+          "--disable-build-manifest-caching",
+          "-Xswiftc",
+          "-warnings-as-errors",
+          "--triple",
+          "arm64-apple-macosx15.0",
+          "--sdk",
+          "/Applications/Xcode-26.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk"
+        ],
+        "exitCode": 0,
+        "seconds": 0.9859520839527249,
+        "log": "/tmp/voxelia-medical-authored-locations-macos.log",
+        "coreRevision": "9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2",
+        "sha256": "8cc46a0c38484e2583dd9ae59f97c68856517b4ed05f6ef29c40ad4090816455"
+      },
+      {
+        "name": "ios",
+        "command": [
+          "swift",
+          "build",
+          "--package-path",
+          "/Users/ranjith/Claude/Projects/.codex-worktrees/VoxeliaConsolidation/VoxeliaMedical",
+          "--scratch-path",
+          "/Users/ranjith/Claude/Projects/.codex-worktrees/VoxeliaConsolidation/VoxeliaMedical/.build/derivation-platform-ios",
+          "--disable-build-manifest-caching",
+          "-Xswiftc",
+          "-warnings-as-errors",
+          "--triple",
+          "arm64-apple-ios18.0",
+          "--sdk",
+          "/Applications/Xcode-26.2.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk"
+        ],
+        "exitCode": 0,
+        "seconds": 1.00745820812881,
+        "log": "/tmp/voxelia-medical-authored-locations-ios.log",
+        "coreRevision": "9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2",
+        "sha256": "05c48f0a8904ee6e54bd12770d4009bf14f4e1c2d0b6f1b15553f4448f16c97d"
+      },
+      {
+        "name": "tvos",
+        "command": [
+          "swift",
+          "build",
+          "--package-path",
+          "/Users/ranjith/Claude/Projects/.codex-worktrees/VoxeliaConsolidation/VoxeliaMedical",
+          "--scratch-path",
+          "/Users/ranjith/Claude/Projects/.codex-worktrees/VoxeliaConsolidation/VoxeliaMedical/.build/derivation-platform-tvos",
+          "--disable-build-manifest-caching",
+          "-Xswiftc",
+          "-warnings-as-errors",
+          "--triple",
+          "arm64-apple-tvos18.0",
+          "--sdk",
+          "/Applications/Xcode-26.2.app/Contents/Developer/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS26.2.sdk"
+        ],
+        "exitCode": 0,
+        "seconds": 1.0130325420759618,
+        "log": "/tmp/voxelia-medical-authored-locations-tvos.log",
+        "coreRevision": "9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2",
+        "sha256": "280109b0afa34fc102f1ce968b9654714abeeaaea23d49e5b065ae5d0a8a1b19"
+      },
+      {
+        "name": "visionos",
+        "command": [
+          "swift",
+          "build",
+          "--package-path",
+          "/Users/ranjith/Claude/Projects/.codex-worktrees/VoxeliaConsolidation/VoxeliaMedical",
+          "--scratch-path",
+          "/Users/ranjith/Claude/Projects/.codex-worktrees/VoxeliaConsolidation/VoxeliaMedical/.build/derivation-platform-visionos",
+          "--disable-build-manifest-caching",
+          "-Xswiftc",
+          "-warnings-as-errors",
+          "--triple",
+          "arm64-apple-xros2.0",
+          "--sdk",
+          "/Applications/Xcode-26.2.app/Contents/Developer/Platforms/XROS.platform/Developer/SDKs/XROS26.2.sdk"
+        ],
+        "exitCode": 0,
+        "seconds": 0.984280833043158,
+        "log": "/tmp/voxelia-medical-authored-locations-visionos.log",
+        "coreRevision": "9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2",
+        "sha256": "21e8a5b0e55fe71744a5e0abd92903ea03f60beff892351ee0e985bbca6ab645"
+      }
+    ],
+    "failedAttempts": [
+      {
+        "path": "/tmp/voxelia-medical-authored-locations-focused-01.log",
+        "sha256": "2e37a86f42721327523d2bb43f0e2ec475e26ee445f9e9a374a0ab4dc262bdf4",
+        "reason": "Default Swift 6.3.2 toolchain could not import Swift Testing."
+      },
+      {
+        "path": "/tmp/voxelia-medical-authored-locations-focused-02.log",
+        "sha256": "86d9d8b24a8dc8f7673acb74de10c8515dba436ce210e57fd6a5c5b334ccdcb4",
+        "reason": "Xcode 26.2 run encountered compiled Core modules from the prior default compiler. Only terminated mixed-toolchain Debug compiler output was removed; a fresh Xcode 26.2 rebuild passed."
+      }
+    ],
+    "limitations": [
+      "Geometry admission does not authenticate original archive/source membership or restore review authority.",
+      "Product checkpoint/source witnesses, exact downstream dependency adoption and full path/history save/restore remain required.",
+      "No diagnostic, device-memory, performance, full product CI or legacy-exit qualification is claimed."
+    ]
+  }
+}

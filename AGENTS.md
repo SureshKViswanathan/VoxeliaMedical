@@ -941,3 +941,23 @@ Append provenance and independent applicability, geometry, bounds, identity and
 cancellation witnesses; replay the exact predecessor and complete full owner,
 Release and platform validation before adoption. Product extraction integration,
 all original qualification and both legacy-engine exits remain required.
+
+
+## Consolidation explicit authored-coordinate admission
+
+The original full M0-M9 milestone authorizes an additive Medical geometry API
+from 5183eb5218e58b06a4f8216f1013159dba944a66 over unchanged verified Core
+9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2. Admit ordered finite millimetre positions through
+the existing original-source containment operation after checking the explicit
+coordinate space and complete convention. Preserve empty drafts, repeated points
+and sub-voxel locations; a complete path still uses existing Core path validation.
+Point capacity precedes output allocation, and cancellation precedes publication.
+
+This API supplies geometry only. Product owns original-object and patient/user
+authentication, archive encoding, author/review history and restoration transactions.
+Do not fabricate a plane to admit saved world coordinates, read scalar samples,
+clamp positions, grant review authority or introduce persistence into Medical.
+Preserve all prior sources/tests, historical checkers and the exact package graph.
+Append reuse provenance and replay the exact predecessor; full owner, optimized
+and platform verification must pass before downstream adoption. Full CPR save/
+restore and all original qualification and legacy-engine exits remain required.
