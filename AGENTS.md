@@ -898,3 +898,23 @@ sampler, input parser, viewport policy or active state belongs here. Keep an exa
 Core-only graph, append reuse provenance and replay the exact predecessor. Fresh
 full owner, Release and platform verification precedes downstream adoption; native
 CPR workflows and all original qualification and legacy exits remain required.
+
+
+## Consolidation authored and derived centerlines
+
+The original full M0-M9 milestone authorizes Medical derivation contracts from
+e3db543d64f1ce6bea8092e55ba6cffb6fba7e39 over fully verified Core 5138661cef56e07c3a7fc85dc3796c3178a2719a.
+Keep authored and smoothed centerlines distinct. Validate field, coordinate space
+and full convention before asking Core to cut corners, then admit derived points
+through existing Medical source geometry. Reuse the existing centerline identity
+and frame APIs; zero passes retains the exact original centerline. A separate
+derivation identity binds authored geometry, operation parameters and derived
+geometry, excluding mere work ceilings. Derived arc distances never stand for
+authored-path arc distances or tissue membership.
+
+Core owns every numerical smoothing and length operation. Medical adds no renderer,
+sampler, parsing, editing history, persistence or reviewer state. Preserve all
+previous implementations, tests and historical records/checkers. Record conceptual
+reuse, replay the exact predecessor, and complete fresh full owner, Release and
+platform verification before downstream adoption. Native controls/suggestions,
+all original qualification and both legacy exits remain required.

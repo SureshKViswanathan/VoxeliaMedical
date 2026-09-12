@@ -317,6 +317,14 @@
       "disposition": "Keep Medical source binding; Core owns all schedule and transport arithmetic",
       "rationale": "Exact output count supports native curved images without converting a pixel count to a rounded maximum-spacing request. Preserve existing source, space, convention and geometry identity encoding.",
       "copiedCode": false
+    },
+    {
+      "id": "C17-centerline-derivation",
+      "source": "RasterOneImage CenterlineEditSession authored/reformat separation; Core PolylineSmoothing3D at 5138661cef56e07c3a7fc85dc3796c3178a2719a",
+      "disposition": "Medical source/provenance binding over shared Core mechanism",
+      "copiedCode": false,
+      "rationale": "Retain immutable authored and derived identities, complete source convention applicability and derived millimetre arc meaning without duplicating curve math or app editing state.",
+      "tests": "Independent analytic source-bound curves, calibrated CPR, zero-pass equivalence, derivation identity, reflected geometry, budgets, cancellation and source/space/spoofed-convention refusal."
     }
   ]
 }
