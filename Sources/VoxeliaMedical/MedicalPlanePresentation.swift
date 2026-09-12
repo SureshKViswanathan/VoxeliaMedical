@@ -135,7 +135,7 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     -> MedicalResolvedPlanePresentation
   {
     try resolve(
-      request: plan.request, outputValueDomain: plan.outputValueDomain,
+      request: plan.request.samplingRequest, outputValueDomain: plan.outputValueDomain,
       frameIdentity: nil, planIdentity: plan.contentIdentity, response: response)
   }
 
@@ -143,13 +143,23 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     -> MedicalResolvedPlanePresentation
   {
     try resolve(
-      request: plan.request, outputValueDomain: plan.outputValueDomain,
+      request: plan.request.samplingRequest, outputValueDomain: plan.outputValueDomain,
       frameIdentity: plan.sourceFrameIdentity, planIdentity: plan.contentIdentity,
       response: response)
   }
 
+  /// Resolves against the actual curved request and immutable Medical plan.
+  /// A source integrality promise still cannot authorize fractional reconstruction.
+  public func resolve(for plan: MedicalCPRPlan, response: MedicalPlaneDisplayResponse) throws
+    -> MedicalResolvedPlanePresentation
+  {
+    try resolve(
+      request: plan.request, outputValueDomain: plan.outputValueDomain,
+      frameIdentity: nil, planIdentity: plan.contentIdentity, response: response)
+  }
+
   private func resolve(
-    request: ScalarGridSamplingRequest, outputValueDomain: ScalarValueDomainDescriptor,
+    request: ScalarSamplingRequest, outputValueDomain: ScalarValueDomainDescriptor,
     frameIdentity: VoxeliaDigest?, planIdentity: VoxeliaDigest,
     response: MedicalPlaneDisplayResponse
   ) throws -> MedicalResolvedPlanePresentation {

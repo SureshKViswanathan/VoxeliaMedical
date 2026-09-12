@@ -864,3 +864,23 @@ append conceptual reuse and independent source/geometry/calibration/coverage/lim
 and repeat witnesses, replay the exact predecessor and complete fresh owner, Release
 and platform verification before product adoption. All native CPR workflows and
 original qualification/legacy-exit gates remain required.
+
+
+## Consolidation CPR presentation and categorical raster planning
+
+The original full M0–M9 milestone authorizes Medical presentation and segmentation
+extensions from 0d8c46d55866335172d1018417082e21e3bfff4f on unchanged verified Core
+d25f09113a15c911ce4a3c1790d6f54dee0e281a. Share existing presentation applicability over
+Core's general sampling request, binding the actual CPR plan, source and interpreted
+value pipeline. Retain integral-only reconstruction refusals, source lookup, final
+inversion and palette order. Do not resolve a fabricated planar proxy.
+
+One categorical raster planner validates original source, coordinate space and the
+complete convention, reuses prepared masks, and keeps reference surface / any / all
+slab projection independent of intensity reduction. Preserve planar content identities
+and source compatibility through aliases. No sampler, renderer, parser, selection
+state or storage owner moves into Medical. Preserve all existing tests and sources
+outside MedicalPlanePresentation.swift and MedicalSegmentationPlanePlan.swift, retain
+the graph and historical records/checkers, append conceptual reuse and replay the exact
+predecessor. Complete fresh owner, Release and platform verification before product
+adoption. Native CPR workflows, original qualification and both legacy exits remain.

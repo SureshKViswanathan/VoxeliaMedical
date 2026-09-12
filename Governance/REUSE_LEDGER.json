@@ -301,6 +301,14 @@
       "disposition": "Redesign",
       "rationale": "Medical binds path stations, original source, units, explicit reference/roll and transverse slab policy; Core owns projection, geometry, scalar execution and rendering. Preserve missing coverage and unique-depth refusal.",
       "copiedCode": false
+    },
+    {
+      "id": "C17-medical-cpr-presentation",
+      "source": "Existing Voxelia Medical source presentation and segmentation semantics; OneCPR workflow requirements",
+      "destination": "Medical CPR presentation resolution and shared categorical raster planning",
+      "disposition": "Redesign",
+      "rationale": "Generalize the existing applicability and projection implementation for actual CPR rows, retaining planar identity, original source/space/convention and prepared mask storage. Core executes all mapping and sampling.",
+      "copiedCode": false
     }
   ]
 }
