@@ -325,6 +325,14 @@
       "copiedCode": false,
       "rationale": "Retain immutable authored and derived identities, complete source convention applicability and derived millimetre arc meaning without duplicating curve math or app editing state.",
       "tests": "Independent analytic source-bound curves, calibrated CPR, zero-pass equivalence, derivation identity, reflected geometry, budgets, cancellation and source/space/spoofed-convention refusal."
+    },
+    {
+      "id": "C17-medical-centerline-extraction",
+      "source": "Core distance, weighted-path and exact world-index selection at 9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2; preserved OneVascular straight/disconnected tube knowledge at product ae029a5400319d5975f8f3d5e5dd784fcf21b8f5",
+      "disposition": "Medical source/segment/assessment/seed applicability over shared Core numerical operations",
+      "copiedCode": false,
+      "rationale": "Require authenticated original source and fully assessed segmentation, preserve picked and selected seed provenance, distinguish weighted graph cost from physical length, admit combined payload, and publish a suggestion without implicit smoothing or review.",
+      "tests": "Synthetic reflected anisotropic tubes, midpoint-side admission, full/partial coverage, source/space/convention refusal, connected/disconnected paths, payload ceilings, provenance and cancellation."
     }
   ]
 }

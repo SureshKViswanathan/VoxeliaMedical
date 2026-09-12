@@ -6,7 +6,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Raster-Lab/VoxeliaCore.git",
       "state" : {
-        "revision" : "5138661cef56e07c3a7fc85dc3796c3178a2719a"
+        "revision" : "9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2"
       }
     }
   ],

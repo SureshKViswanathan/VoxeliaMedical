@@ -918,3 +918,26 @@ previous implementations, tests and historical records/checkers. Record conceptu
 reuse, replay the exact predecessor, and complete fresh full owner, Release and
 platform verification before downstream adoption. Native controls/suggestions,
 all original qualification and both legacy exits remain required.
+
+
+## Consolidation source-bound centerline extraction
+
+The original full M0-M9 milestone authorizes Medical extraction from 0592f75c802ffb513c606cffd8f947c811d34487
+over fully verified Core 9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2. Medical authenticates the original source,
+segment reference, full coordinate convention and assessed coverage, preserving
+picked locations separately from exact Core-selected voxel centres. Require two
+distinct selected seeds and complete assessment before distance execution; missing
+background remains an explicit Core refusal. Do not infer a vessel wall, radius,
+clinical accuracy, medical default, or source inclusion from geometry alone.
+
+Delegate all nearest selection, distance, weighted graph search and physical path
+length to Core. Admit the combined distance/path/conversion array payload before
+execution, retain cancellation and source/segment/seed identities, and publish
+source-bound centre locations and a MedicalCenterline without smoothing,
+decimation or review acceptance. Product owns asynchronous reservation, joining,
+stale suppression and the pending-review workflow. Preserve all prior Medical
+sources/tests and the exact Core-only package graph except its verified revision.
+Append provenance and independent applicability, geometry, bounds, identity and
+cancellation witnesses; replay the exact predecessor and complete full owner,
+Release and platform validation before adoption. Product extraction integration,
+all original qualification and both legacy-engine exits remain required.
