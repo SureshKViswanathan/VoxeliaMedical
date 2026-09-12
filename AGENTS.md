@@ -961,3 +961,16 @@ Preserve all prior sources/tests, historical checkers and the exact package grap
 Append reuse provenance and replay the exact predecessor; full owner, optimized
 and platform verification must pass before downstream adoption. Full CPR save/
 restore and all original qualification and legacy-engine exits remain required.
+
+
+## Consolidation resident-presentation Core alignment
+
+The original full M0-M9 milestone authorizes dependency-only alignment from
+09764fbfe76b4c5f3ab9cda54e3c7d509df62c42 to fully verified Core a13a8acdc181f19e6759518dd0e97cf949cf2728.
+Core owns generic non-reserving resident-frame preflight; product owns complete
+history preparation, mask retention, authentication and atomic publication.
+Preserve all Medical sources, tests, other dependencies and historical records
+and checkers. Add no renderer or domain interpretation. Replay the exact
+predecessor and complete fresh owner and platform validation before downstream
+adoption. This establishes no complete checkpoint, new input coverage, clinical
+qualification, release readiness or legacy-exit claim.

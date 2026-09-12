@@ -1,0 +1,13 @@
+{
+  "baseCommit": "09764fbfe76b4c5f3ab9cda54e3c7d509df62c42",
+  "coreRevision": "a13a8acdc181f19e6759518dd0e97cf949cf2728",
+  "medicalBehaviorChanged": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "status": "pending",
+    "verifiedCoreSource": "a13a8acdc181f19e6759518dd0e97cf949cf2728"
+  },
+  "scope": "Dependency alignment only; existing domain implementation and package edges preserved."
+}
