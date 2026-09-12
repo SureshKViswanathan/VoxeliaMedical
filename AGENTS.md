@@ -844,3 +844,23 @@ reflected geometry, slab, exclusion, budget, cancellation and identity witnesses
 Replay the exact predecessor, use fresh build state and complete owner, Release
 and platform verification before downstream adoption. Shared per-row CPR execution,
 native workflows, broader qualification and both legacy exits remain required.
+
+
+## Consolidation source-bound CPR plans
+
+The original full M0-M9 milestone authorizes Medical straightened and fixed-reference
+stretched CPR from a6d37bb6a690fcab697a268ad2258121d4f160c2 over verified Core d25f09113a15c911ce4a3c1790d6f54dee0e281a.
+Reuse source-bound centerline frames, Core transverse reference geometry, bounded
+row sampling and the existing interpreted value pipeline. Medical chooses CPR
+meaning, explicit roll and transverse slab depth. Keep actual per-row world maps
+and original arc stations; never fabricate a planar original source or a constant
+along-row distance. Preflight row/pixel limits and observe cancellation.
+
+Preserve exclusions and partial coverage. Unique source localization requires zero
+thickness; projected slabs need a separate depth witness. Product must bind the plan
+to its actual displayed frame. No local sampler, renderer, storage, DICOM parsing
+or workflow belongs here. Retain prior sources/tests and historical governance,
+append conceptual reuse and independent source/geometry/calibration/coverage/limit
+and repeat witnesses, replay the exact predecessor and complete fresh owner, Release
+and platform verification before product adoption. All native CPR workflows and
+original qualification/legacy-exit gates remain required.

@@ -293,6 +293,14 @@
         "Sources/VoxeliaMedical/MedicalCenterlineSection.swift",
         "Tests/VoxeliaMedicalTests/MedicalCenterlineTests.swift"
       ]
+    },
+    {
+      "id": "C17-medical-cpr",
+      "source": "OneCPR straightened/fixed-reference stretched interpretation; verified Voxelia Core geometry and scalar sampling",
+      "destination": "MedicalCPRPlan and generic Core raster request",
+      "disposition": "Redesign",
+      "rationale": "Medical binds path stations, original source, units, explicit reference/roll and transverse slab policy; Core owns projection, geometry, scalar execution and rendering. Preserve missing coverage and unique-depth refusal.",
+      "copiedCode": false
     }
   ]
 }

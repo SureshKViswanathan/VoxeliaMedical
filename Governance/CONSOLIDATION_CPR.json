@@ -1,0 +1,87 @@
+{
+  "baseCommit": "a6d37bb6a690fcab697a268ad2258121d4f160c2",
+  "coreRevision": "d25f09113a15c911ce4a3c1790d6f54dee0e281a",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalCPRPlan.swift": "2ddba78b1b1b73db24abf4fccfade2ba2ff05915cc42e080d1a6d685e81cb529",
+    "Tests/VoxeliaMedicalTests/MedicalCPRTests.swift": "eaa5f5946633ec3eecc13c3f93eb8778d44173235e97a07e05fd97e39e2d1d8d"
+  },
+  "originalSourceLocationsRequired": true,
+  "corePathGeometry": true,
+  "explicitRowAndPixelLimits": true,
+  "fullSpatialBinding": true,
+  "capturesRequestedValuePipeline": true,
+  "sharedScalarRequest": true,
+  "actualRowGeometry": true,
+  "transverseSlabDepth": true,
+  "ambiguousDepthRefused": true,
+  "missingValuesPreserved": true,
+  "unknownUnitsPreserved": true,
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "silentCoarsening": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "clinicalQualification": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductAdoptionPending",
+    "date": "2026-09-12T01:22:00.222517+00:00",
+    "freshSwiftPMBuild": true,
+    "compiledCoreRevision": "d25f09113a15c911ce4a3c1790d6f54dee0e281a",
+    "swiftTestFunctions": 156,
+    "swiftSuites": 25,
+    "xctestFunctions": 45,
+    "newSyntheticTests": 10,
+    "identicalPlanRepeatCount": 100,
+    "focusedReleaseTests": 25,
+    "focusedReleaseSuites": 3,
+    "platformBuildsPassed": [
+      "macos",
+      "ios",
+      "tvos",
+      "visionos"
+    ],
+    "successorCheckerTests": 5,
+    "fullOwner": {
+      "path": "/tmp/voxelia-medical-cpr-verify.log",
+      "sha256": "5be7931c4c02306ebbf577a94e43bc53d3e584bdbd48e9e825939cb973d7fbc0"
+    },
+    "fullOwnerResult": {
+      "path": "/tmp/voxelia-medical-cpr-verify-result.json",
+      "sha256": "00a8057b5dc84171a02d69d5e95783a4882cd0bdc042e8ba6421369b09c31bd3"
+    },
+    "gateResult": {
+      "path": "/tmp/voxelia-medical-cpr-final-verification/verify.json",
+      "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+    },
+    "releaseTests": {
+      "path": "/tmp/voxelia-medical-cpr-release.log",
+      "sha256": "c13974bad807c76c1cc769657ebbe61c9250e86965e77912843a7237c95e6f02"
+    },
+    "platformBuilds": {
+      "path": "/tmp/voxelia-medical-cpr-platforms.json",
+      "sha256": "76c7ee23d03c8258512b4878bbb44e72453f2c964909458fa318d25b03f70cd0"
+    },
+    "isolatedDraftTests": {
+      "path": "/tmp/voxelia-medical-cpr-draft-focused-2.log",
+      "sha256": "5b6a4dbbbed153a53bc2e2bc156796b9da67b68e206aebf57e1e3c6794bbbc99"
+    },
+    "isolatedDraftBinding": {
+      "path": "/tmp/voxelia-medical-cpr-draft-result-2.json",
+      "sha256": "0db276bb3f7ff1549f4f70ace0ea5b9aa86303cecdd4d30906d3894f0a8d5509"
+    },
+    "initialDraftCompilationFailure": {
+      "path": "/tmp/voxelia-medical-cpr-draft-focused.log",
+      "sha256": "40a42ac2471daf26efdb0174385aa9403cca372d69bd2191495176566f68faae"
+    },
+    "fixtureCorrection": "A local plan variable shadowed the test helper inside refusal closures. Renamed the helper to makePlan; production source and assertions were unchanged. The corrected isolated draft passed 20 CPR/centerline tests before exact-pin fresh owner and Release verification.",
+    "limitations": [
+      "This validates Medical planning and numeric execution through Core, not the native application CPR workflow.",
+      "Zero-thickness sample-centre geometry does not establish tissue membership or a displayed-frame binding.",
+      "Projected-depth witnesses, CPR editing/smoothing/suggestions, measurements/export, perspective and all original qualification/legacy-exit gates remain required."
+    ]
+  },
+  "pending": "Application adoption through the existing source/context/session path, native CPR workflows and projected-depth witnesses, broader qualification and both original legacy exits."
+}
