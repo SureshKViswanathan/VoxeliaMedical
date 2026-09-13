@@ -341,6 +341,17 @@
       "copiedCode": false,
       "rationale": "Reuse the existing source containment primitive without synthetic planes, source sampling, coordinate clamping or medical persistence. Preserve empty drafts and point order; authentication and review stay in product.",
       "tests": "Independent translated, anisotropic and reflected coordinates, analytic path lengths, geometric half-voxel support, source/space/full-convention refusal, draft/duplicate preservation, point budgets and cancellation."
+    },
+    {
+      "id": "C36-medical-frame-timing",
+      "source": "Frame completeness and explicit degraded playback concepts at RasterOneImage 4a369fc4f65a61c04e9278072fa9f60ce13e7762; verified Core timeline 42e3f2316f07a7f21def5f024cf25deb6da14f03",
+      "sourceSHA256": {
+        "Packages/OnePixel/Sources/OnePixel/FrameIntegrity.swift": "a9d359f43536716711f7e76fed16976e439e59f766305196a8c252c2f42e7131"
+      },
+      "disposition": "Medical source/eligibility binding over generic Core timeline; source-format timing interpretation remains Adapter-owned",
+      "copiedCode": false,
+      "rationale": "Retain frame-specific geometry/value evidence and structural review restrictions without implicit rates, saved eligibility, local prefix-sum algorithms or rendering. Explicit ingress membership and interpretation remain necessary.",
+      "tests": "Synthetic nonuniform reverse visits, per-frame evidence, partial/duplicate/reordered input, exact identities, explicit review, bounds and cancellation."
     }
   ]
 }

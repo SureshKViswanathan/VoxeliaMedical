@@ -974,3 +974,19 @@ and checkers. Add no renderer or domain interpretation. Replay the exact
 predecessor and complete fresh owner and platform validation before downstream
 adoption. This establishes no complete checkpoint, new input coverage, clinical
 qualification, release readiness or legacy-exit claim.
+
+
+## Consolidation source-bound acquisition timing
+
+The original full M0-M9 milestone authorizes additive Medical frame sequence and
+playback timing contracts from 2ff33507a47393642fc1cc7cb865394f4adeba4a on fully
+verified Core 42e3f2316f07a7f21def5f024cf25deb6da14f03. Medical binds fresh
+original/frame identities, independently interpreted geometry/value evidence,
+structural completeness and explicit source versus review timing. Core owns all
+timeline mathematics. Ingress owns raw timing interpretation and original
+membership; product owns playback tasks, source lifetime and protected saved
+intent. Add no implicit review rate or persisted diagnostic eligibility.
+Preserve all prior sources/tests/checkers and the package graph apart from the
+exact Core pin. Append conceptual reuse without copying legacy code, replay the
+exact predecessor and complete full owner verification before downstream adoption.
+No full input, restart, performance, clinical, release or legacy-exit claim follows.

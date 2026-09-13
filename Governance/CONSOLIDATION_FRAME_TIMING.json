@@ -1,0 +1,26 @@
+{
+  "baseCommit": "2ff33507a47393642fc1cc7cb865394f4adeba4a",
+  "coreRevision": "42e3f2316f07a7f21def5f024cf25deb6da14f03",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalFrameSequence.swift": "9326b304a0b2922693d0ba6bb0e73f5c1205a4a6c8d655519f4e4dbe35b15223",
+    "Tests/VoxeliaMedicalTests/MedicalFrameSequenceTests.swift": "d7391cc5d5c42dd212e9c3b1f131a0d5de5bdd1d4b1eb0fab37fbdea860b4e43"
+  },
+  "freshSourceBinding": true,
+  "frameGeometryAndValuesPreserved": true,
+  "explicitFrameLimit": true,
+  "explicitReviewTiming": true,
+  "sharedCoreTimeline": true,
+  "cancellationBeforePublication": true,
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "sourceParsingAdded": false,
+  "persistenceAdded": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "clinicalQualification": false,
+  "verification": {
+    "status": "pending",
+    "scope": "Fresh owner verification required; downstream adoption remains separate."
+  }
+}
