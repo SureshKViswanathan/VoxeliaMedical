@@ -990,3 +990,16 @@ Preserve all prior sources/tests/checkers and the package graph apart from the
 exact Core pin. Append conceptual reuse without copying legacy code, replay the
 exact predecessor and complete full owner verification before downstream adoption.
 No full input, restart, performance, clinical, release or legacy-exit claim follows.
+
+
+## Consolidation generic frame transport Core alignment
+
+The original full M0-M9 milestone authorizes dependency-only alignment from
+602c0ca3b983e27a4fb6a6d24eb724424595d11b to fully verified Core 01a795dfbf02be4a06d37931da6fe0789b36b1d2.
+Core owns clock-free play, pause, seek and stepping over bounded frame timelines.
+Medical retains source/review timing semantics; Adapter retains DICOM translation;
+product owns clocks, tasks, presentation and protected stopped playback intent.
+Preserve all existing sources, tests, package edges and historical records/checkers.
+Replay the exact predecessor and complete fresh owner and four-platform validation
+before downstream adoption. This grants no new input qualification, completed
+viewer playback, restart, release or legacy-engine exit claim.
