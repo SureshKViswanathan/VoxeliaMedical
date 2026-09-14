@@ -1003,3 +1003,14 @@ Preserve all existing sources, tests, package edges and historical records/check
 Replay the exact predecessor and complete fresh owner and four-platform validation
 before downstream adoption. This grants no new input qualification, completed
 viewer playback, restart, release or legacy-engine exit claim.
+
+
+## Completed-path support-processing Core alignment
+
+The owner's 2026-09-14 performance-first delivery authorizes dependency-only
+alignment from 1559c2822693e7f32d5d696a6f177ed55bb2f53c to verified Core
+be5f017fa788633012215eef0946969622b0f350. Preserve domain sources, tests, package edges,
+historical records and checks. Replay the exact predecessor and verify owner
+and platform builds before product adoption. This internal exact-connectivity
+optimization adds no domain behavior or input coverage. Product owns real-input
+performance measurement; no full milestone or release qualification is claimed.
