@@ -1014,3 +1014,15 @@ historical records and checks. Replay the exact predecessor and verify owner
 and platform builds before product adoption. This internal exact-connectivity
 optimization adds no domain behavior or input coverage. Product owns real-input
 performance measurement; no full milestone or release qualification is claimed.
+
+
+## Completed-path parametric palette retirement
+
+The owner's performance-first retirement scope authorizes an additive Medical
+parametric display catalog from 40809182fe1d85669c7552383b8c6ded5d847965. Preserve
+normalized anchor specification data and ordinal refusal behavior with independent
+implementation and synthetic tests. Core owns interpolation and compositing;
+product owns selection and scalar-range binding. Add no clinical qualification,
+physical volume material, rendering implementation, or application default. Keep
+the dependency graph and prior sources/tests unchanged, replay the predecessor,
+and verify owner/platform builds before adoption and legacy deletion.

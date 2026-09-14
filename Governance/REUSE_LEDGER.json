@@ -352,6 +352,23 @@
       "copiedCode": false,
       "rationale": "Retain frame-specific geometry/value evidence and structural review restrictions without implicit rates, saved eligibility, local prefix-sum algorithms or rendering. Explicit ingress membership and interpretation remain necessary.",
       "tests": "Synthetic nonuniform reverse visits, per-frame evidence, partial/duplicate/reordered input, exact identities, explicit review, bounds and cancellation."
+    },
+    {
+      "id": "parametric-display-palette-retirement",
+      "source": "RasterOneImage b4e0401b; ParametricColorMap.swift normalized anchors and ParametricMapSafety.swift response matrices/policy",
+      "disposition": "specification_data_with_independent_implementation",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Transparent onset and monotone alpha",
+        "Ordinal encoded-channel response checks preserve existing refusal behavior without claiming calibrated luminance or clinical suitability",
+        "No renderer, pixel classification, physical reference step or application default in Medical"
+      ],
+      "independentOracles": [
+        "Ascending and descending synthetic gray responses",
+        "Isolated alpha failures",
+        "Malformed finite, range, order and coverage probes"
+      ]
     }
   ]
 }
