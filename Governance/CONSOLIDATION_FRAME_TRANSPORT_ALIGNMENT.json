@@ -1,0 +1,120 @@
+{
+  "baseCommit": "602c0ca3b983e27a4fb6a6d24eb724424595d11b",
+  "coreRevision": "01a795dfbf02be4a06d37931da6fe0789b36b1d2",
+  "medicalBehaviorChanged": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "status": "fullOwnerAndFourPlatformVerificationPassedProductAdoptionPending",
+    "gateResults": {
+      "verify": {
+        "result": {
+          "schemaVersion": "1.0.0",
+          "command": "verify",
+          "phase": "PH-10",
+          "status": "passed",
+          "components": {
+            "lintExitCode": 0,
+            "conformanceExitCode": 0,
+            "buildExitCode": 0,
+            "testExitCode": 0
+          }
+        },
+        "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+      },
+      "lint": {
+        "result": {
+          "schemaVersion": "1.0.0",
+          "command": "lint",
+          "phase": "PH-10",
+          "status": "passed",
+          "components": {
+            "manifestParseExitCode": 0,
+            "medicalBoundaryExitCode": 0,
+            "repositoryLintExitCode": 0
+          }
+        },
+        "sha256": "a81b22d94d57fc76250685efda6ab94caf6bbe6cd9f118bb09d8abd512518014"
+      },
+      "conformance": {
+        "result": {
+          "schemaVersion": "1.0.0",
+          "command": "conformance",
+          "phase": "VOX-CONSOLIDATION-001",
+          "status": "passed",
+          "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+          "components": {
+            "medicalBrainPresetConformanceExitCode": 0,
+            "medicalBrainPresetCheckerSelfTestExitCode": 0
+          }
+        },
+        "sha256": "f32cd8cdf7a1ec606cfad26a64cbe54f25c4548506ab04bce3a871e25675b307"
+      },
+      "build": {
+        "result": {
+          "schemaVersion": "1.0.0",
+          "command": "build",
+          "phase": "PH-10",
+          "status": "passed",
+          "reason": "swift_build_and_test_targets_compiled",
+          "exitCode": 0
+        },
+        "sha256": "e1dbf36a2f239c45a4ce2875f3bf1f7525e687a837e054687009456a7bd5b45e"
+      },
+      "test": {
+        "result": {
+          "schemaVersion": "1.0.0",
+          "command": "test",
+          "phase": "PH-10",
+          "status": "passed",
+          "reason": "swift_tests_passed",
+          "exitCode": 0
+        },
+        "sha256": "52bd7f08cad4aeef3f508cb5df45604d85221a5c8fa875a2b46fc5bd2b190fb1"
+      }
+    },
+    "tests": {
+      "functions": 193,
+      "suites": 31
+    },
+    "platforms": {
+      "status": "passed",
+      "platforms": [
+        {
+          "platform": "macos",
+          "triple": "arm64-apple-macosx15.0",
+          "exitCode": 0,
+          "scratchPath": "/tmp/voxelia-medical-frame-transport-platforms/macos"
+        },
+        {
+          "platform": "ios",
+          "triple": "arm64-apple-ios18.0",
+          "exitCode": 0,
+          "scratchPath": "/tmp/voxelia-medical-frame-transport-platforms/ios"
+        },
+        {
+          "platform": "tvos",
+          "triple": "arm64-apple-tvos18.0",
+          "exitCode": 0,
+          "scratchPath": "/tmp/voxelia-medical-frame-transport-platforms/tvos"
+        },
+        {
+          "platform": "visionos",
+          "triple": "arm64-apple-xros2.0",
+          "exitCode": 0,
+          "scratchPath": "/tmp/voxelia-medical-frame-transport-platforms/visionos"
+        }
+      ]
+    },
+    "boundaryCheckerMethods": 4,
+    "manifestSHA256": "bd2d366f0dd2b27a50d99dd069236ce742cce87c65f1b197b1d6f554ad82c719",
+    "resolvedSHA256": "c486d12bc379dd7ab341b1ed023d674539043acdbb13e36cd0c2b344914ef6c2",
+    "logs": {
+      "/tmp/voxelia-medical-frame-transport-verify.log": "fa286455020c50d4eb1db33d2b3f8e53b4d0fb8dafd9cc7af64b0863110f465e",
+      "/tmp/voxelia-medical-frame-transport-platforms.log": "699cf043d0b439f8ae02ac2431a26b5d32ddb676553c908ff29c19e829e11741"
+    },
+    "scope": "Full owner verification and fresh four-platform builds ran before sealing verification metadata. Domain source and tests are unchanged from the recorded predecessor."
+  },
+  "scope": "Dependency alignment only. Generic clock-free transport stays Core-owned; domain implementations, source profiles and package edges are preserved."
+}

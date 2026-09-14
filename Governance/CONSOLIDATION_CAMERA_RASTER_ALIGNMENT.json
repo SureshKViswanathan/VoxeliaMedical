@@ -1,0 +1,70 @@
+{
+  "baseCommit": "65d5f8d929217ee1f71e07653bb30640be9db355",
+  "coreRevision": "440df3538e6a369411a04087c5823507d3d780e2",
+  "medicalBehaviorChanged": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassed",
+    "command": "make verify",
+    "xctestCount": 45,
+    "swiftTestingCount": 65,
+    "swiftTestingSuites": 13,
+    "checkerTests": 4,
+    "fullLog": "/tmp/voxelia-medical-camera-raster-verify.log",
+    "fullLogSHA256": "7e43f2f2544ae48a50ef76c3519a083de9f94b6863b4673311f576c0453a1984",
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    }
+  }
+}

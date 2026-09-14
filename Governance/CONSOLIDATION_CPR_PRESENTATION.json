@@ -1,0 +1,79 @@
+{
+  "baseCommit": "0d8c46d55866335172d1018417082e21e3bfff4f",
+  "coreRevision": "d25f09113a15c911ce4a3c1790d6f54dee0e281a",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalPlanePresentation.swift": "12b760b9829bb482b42c231be567e0f3a9aa250a739766cbd6b16b9d71803010",
+    "Sources/VoxeliaMedical/MedicalSegmentationPlanePlan.swift": "c075d67d830dd4133bce5b30f5dd01ea0d3fd660543e24e5a3954098930fb669",
+    "Tests/VoxeliaMedicalTests/MedicalCPRPresentationTests.swift": "2f026ef89d2f1f18d43a21df26c7127bd2eaf03011fc23216f230a816550c2fa"
+  },
+  "sourceAndValueBinding": true,
+  "fullSpatialBinding": true,
+  "unchangedPlanarIdentity": true,
+  "singleCategoricalPlanner": true,
+  "preparedMaskReuse": true,
+  "actualCPRPlanIdentity": true,
+  "explicitCategoricalDepth": true,
+  "integralReconstructionProof": true,
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "clinicalQualification": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductAdoptionPending",
+    "date": "2026-09-12T02:18:36.083205+00:00",
+    "freshSwiftPMBuild": true,
+    "compiledCoreRevision": "d25f09113a15c911ce4a3c1790d6f54dee0e281a",
+    "xctestFunctions": 45,
+    "swiftTestFunctions": 164,
+    "swiftSuites": 26,
+    "newSyntheticTests": 8,
+    "focusedReleaseTests": 40,
+    "focusedReleaseSuites": 6,
+    "successorCheckerTests": 5,
+    "exactPredecessorReplayPassed": true,
+    "fullOwner": {
+      "path": "/tmp/voxelia-medical-cpr-presentation-verify.log",
+      "sha256": "b88cca95ff0405b2eec584edcaf6addb7dba8cbaad173401fb2fb5abce45f171"
+    },
+    "fullOwnerResult": {
+      "path": "/tmp/voxelia-medical-cpr-presentation-verify-result.json",
+      "sha256": "fcd54be6f5bca15ef6242612d35a25e7f7fbce2dcef83c3743288fb1018f9f52"
+    },
+    "gateResult": {
+      "path": "/tmp/voxelia-medical-cpr-presentation-final-verification/verify.json",
+      "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+    },
+    "focusedInitialTests": {
+      "path": "/tmp/voxelia-medical-cpr-presentation-focused.log",
+      "sha256": "2a697b37646c9e134c46f1f910be4d8d283de00168366ff91c379032688e7ec6"
+    },
+    "focusedCurvedAndConventionTests": {
+      "path": "/tmp/voxelia-medical-cpr-presentation-focused-2.log",
+      "sha256": "aa51126c3021adcb99f7c58f12f8c9ccaa0a2fb05136b48d8a21f8d4aebf7486"
+    },
+    "releaseTests": {
+      "path": "/tmp/voxelia-medical-cpr-presentation-release.log",
+      "sha256": "6204e541be52a714173bac3391a3f2bd6366b8ee46f026f5ebfe71cba82ac7b8"
+    },
+    "platformBuilds": {
+      "path": "/tmp/voxelia-medical-cpr-presentation-platforms.json",
+      "sha256": "76c7ee23d03c8258512b4878bbb44e72453f2c964909458fa318d25b03f70cd0"
+    },
+    "platformBuildsPassed": [
+      "macos",
+      "ios",
+      "tvos",
+      "visionos"
+    ],
+    "limitations": [
+      "Owner tests establish Medical applicability and categorical row semantics, not native CPR tool parity.",
+      "The application must bind any retained plan to its live source and actual displayed frame and release that plan on revocation.",
+      "No new real-input, visual, performance, clinical, release or legacy-exit qualification is claimed."
+    ]
+  },
+  "pending": "Adopt this verified Medical revision in the unified facade/native CPR workflow; complete original qualification and both legacy exits."
+}

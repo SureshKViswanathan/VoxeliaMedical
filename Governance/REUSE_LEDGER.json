@@ -19,6 +19,356 @@
         "high-density transparency for soft-tissue visibility",
         "typed refusals and synthetic tissue-intent probes"
       ]
+    },
+    {
+      "source": "Unified imaging milestone; legacy image display and metric/orientation separation",
+      "disposition": "knowledge_only_independent_reimplementation",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Image display does not establish patient coordinates or metric calibration",
+        "Presentations and saved locations need exact frame and interpretation binding",
+        "Display aspect, source coordinates, source spacing and patient registration are separate evidence",
+        "Use existing Core sampling/viewport and existing Medical window, orientation and measurement algorithms"
+      ],
+      "independentOracles": [
+        "Analytical non-square frame sampling/window output",
+        "Frame/pipeline substitution refusals",
+        "Five-millimetre anisotropic distance and explicit uncertainty",
+        "Anatomical labels after quarter rotations and reflection",
+        "Missing geometry and singleton zero-spacing semantics"
+      ]
+    },
+    {
+      "id": "consolidation-frame-probe",
+      "copiedCode": false,
+      "source": "Conceptual lessons from legacy pixel inspection; independently authored implementation and synthetic tests",
+      "lessonsApplied": [
+        "Stored and calibrated values must identify the same source location",
+        "Padding remains absent and HU needs calibrated domain/unit evidence",
+        "Core owns sampling and calibration; Medical binds query meaning"
+      ],
+      "independentOracles": [
+        "Nearest-pixel ties in pixel-centre coordinates on an oriented anisotropic source",
+        "Foreign location/output rejection",
+        "HU domain and unit mismatch",
+        "Native and pipeline exclusion preservation"
+      ]
+    },
+    {
+      "id": "consolidation-frame-intersection",
+      "copiedCode": false,
+      "source": "Conceptual localizer lessons from OneRender; independently authored Medical source contracts and synthetic tests",
+      "lessonsApplied": [
+        "Require matched coordinate space and convention before spatial linking",
+        "Bound to original corner-pixel centres; display aspect cannot establish metric extent",
+        "Keep source and target frame/geometry witnesses with every result",
+        "Delegate generic bounded intersection to Core"
+      ],
+      "independentOracles": [
+        "Anisotropic source/target pixel positions refer to the same patient points",
+        "Each absent geometry/space input refuses explicitly",
+        "Duplicate and singleton frames refuse; coordinate mismatches are not registered implicitly",
+        "Parallel/disjoint results retain exact source witnesses and caller policy identity"
+      ]
+    },
+    {
+      "source": "Existing Core reference stack geometry and Medical slab/reformat contracts",
+      "disposition": "compose_existing_verified_primitives",
+      "copiedCode": false,
+      "productionDependency": true,
+      "lessonsApplied": [
+        "Centre full-depth projections independently of a rounded active slice index",
+        "Bind the exact original field and refuse insufficient sampling budgets"
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalFullDepthProjection.swift"
+      ]
+    },
+    {
+      "source": "Generic Core vector angle and existing Medical source/metric geometry validation",
+      "disposition": "compose_existing_verified_primitives",
+      "copiedCode": false,
+      "productionDependency": true,
+      "lessonsApplied": [
+        "Validate all three source-bound points before calculating an angle",
+        "Use actual row/column metric spacing, not display aspect, and retain its calibration witness",
+        "Require angular uncertainty explicitly; do not invent a coordinate-uncertainty propagation model"
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalAngleMeasurement.swift"
+      ]
+    },
+    {
+      "source": "Core affine sample-centre bounds and existing Medical location validation",
+      "disposition": "compose_existing_verified_primitives",
+      "copiedCode": false,
+      "productionDependency": true,
+      "lessonsApplied": [
+        "Initialize from the continuous original source centre, not a rounded reference index",
+        "Project source-bound locations onto prescribed centre planes without inventing or clamping out-of-source coordinates"
+      ],
+      "newFiles": [
+        "Tests/VoxeliaMedicalTests/MedicalReferenceNavigationTests.swift"
+      ]
+    },
+    {
+      "source": "RasterOneImage df4107bd OneVoxeliaCameraFraming source-axis initial-CT policy and legacy anatomical camera conventions",
+      "disposition": "replace_acquisition_axis_heuristic_with_explicit_medical_orientation",
+      "copiedCode": false,
+      "productionDependency": true,
+      "lessonsApplied": [
+        "An anatomical view is a patient-world convention, not a volume array axis",
+        "Reuse Medical radiological frames and Core vector primitives; keep fitting and padding outside this domain policy",
+        "Bind preset and complete convention semantics to identity and explicitly refuse unsupported reflected world conventions"
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalVolumeCamera.swift"
+      ]
+    },
+    {
+      "source": "RasterOneImage 919ca85e OneSegment SegmentationMask and OneRender/OneRenderV2 segmentation and mask contracts",
+      "disposition": "independent_medical_semantics_over_verified_core_masks",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Replace dimension-only compatibility with exact original source, coordinate space, convention and complete geometry admission",
+        "Keep overlapping masks and unknown assessment coverage separate from negative membership",
+        "Move millimetre-cubed volume meaning to Medical while delegating storage, algebra and nearest-neighbour sampling to Core",
+        "Preserve scalar values and gradients; do not implement suppression by overwriting intensities"
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentation.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationTests.swift"
+      ]
+    },
+    {
+      "source": "VoxeliaCore 7c645e4 RenderPlaneMasking; VoxeliaMedical a448306 MedicalSegmentation and MedicalReformatPlan",
+      "disposition": "medical_source_bound_plane_selection_over_shared_core_masking",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Validate complete Medical source/space/convention before planning selected segments.",
+        "Preserve unknown assessment and choose categorical projection independently from scalar intensity reduction.",
+        "Keep canonical upload identity independent of ordered display style; use existing Core plane sampling and compositing."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentationPlanePlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationPlanePlanTests.swift"
+      ]
+    },
+    {
+      "source": "RasterOneImage 3b1f47bf OneRender VolumeSegmentationSelection; VoxeliaMedical 47d53c9 MedicalSegmentationPlanePlan",
+      "disposition": "shared_medical_display_plan_over_core_union_and_projected_complement",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Multi-segment hide/isolate is Medical policy; generic Boolean algebra and projection belong in Core.",
+        "Share source/space/convention and assessment handling across plane and volume presentation.",
+        "Admit final packed data and peak union working payload before allocation; retain canonical data independently of tint order."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentationDisplayPlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationDisplayPlanTests.swift"
+      ]
+    },
+    {
+      "source": "VoxeliaMedical fe0d9a5 shared segmentation display planning",
+      "disposition": "separate_immutable_prepared_data_from_style_and_projection",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Source-bound union data must be reusable without repeating allocation for palette and inside/outside edits.",
+        "Separate data preparation payload from lightweight display planning; hosts own cache admission, shared preparation and lifecycle.",
+        "Validate exact Medical selected and visibility identifier sets on reuse, preserving prior display identities and assessment facts."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentationDisplayData.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationDisplayDataTests.swift"
+      ]
+    },
+    {
+      "source": "RasterOneImage 417b880a OneSegment threshold/seeded workflows; Core 4060e035cd812ab32cc60f9c76db1a026b259c3c",
+      "disposition": "medical_source_and_numerical_domain_binding_over_core_mask_generation",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Do not threshold display pixels or reduced rendering fields; use the original declared calibrated/LUT domain.",
+        "Keep numerical input exclusion as unassessed coverage; refuse unknown seeds rather than presenting an empty negative result.",
+        "Join generic generation before existing Medical subset validation; reserve packed outputs and both temporary phases without another renderer."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalSegmentationGenerationPlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalSegmentationGenerationTests.swift"
+      ]
+    },
+    {
+      "source": "Medical a035a3a1accad9e1a9aa1f8a6d23f8399928dc50 MedicalVolumeSummary; verified Core 5b1c03e9aeca4c775682db89983c5d44b5e58133",
+      "disposition": "move_generic_moments_to_core_and_bind_medical_statistics_to_original_source",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Use original interpreted values and source exclusion, independently of display windowing and volume reduction.",
+        "Preserve assessment separately from positive selection and numerical inclusion; population spread does not establish measurement uncertainty.",
+        "Retain old scalar-component errors while refusing an empty population explicitly; expose optional statistics with counts in the source-bound plan."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalVolumeStatisticsPlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalVolumeStatisticsTests.swift"
+      ]
+    },
+    {
+      "source": "Product 7d4fdb8fafcebd938890f430ad276177df9340ab MPRROIStatistics and SessionController+ROI; verified Core dd839a5277d25c7f3071f46f00076d6f0715266c",
+      "disposition": "bind_generic_roi_geometry_and_statistics_to_medical_source_and_metric_evidence",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Keep original pixels and reconstructed samples distinct; numerical reductions stay in Core.",
+        "Physical area requires metric calibration and explicit uncertainty; source region and sampling coverage remain separate.",
+        "Bind complete source geometry and interpreted values before analysis; no display or modality-string inference."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalPlaneRegion.swift",
+        "Sources/VoxeliaMedical/MedicalPlaneStatisticsPlan.swift",
+        "Tests/VoxeliaMedicalTests/MedicalPlaneStatisticsTests.swift"
+      ]
+    },
+    {
+      "source": "RasterOneImage MPRDisplayOptions.swift at 359a2a26f6b388b62dd41d0ce8eda3a1d3564d67",
+      "disposition": "knowledge_only_independent_reimplementation",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Apply false colour to normalized presentation output after source LUT and inversion.",
+        "Version named responses and preserve their intended hue progression without copying the legacy byte/pixel loop.",
+        "Represent palette knots as Medical data; delegate continuous arithmetic to Core and preserve quantitative source values.",
+        "Retain source/frame/value applicability and refuse unsupported stage composition rather than erasing an existing response."
+      ]
+    },
+    {
+      "source": "RasterOneImage MPRController+Tools.swift at e1bd14a901226b645be9cca57b22892bef88ee47",
+      "disposition": "bind_generic_ray_profile_to_original_medical_source_and_prescribed_projection",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Inspect interpreted original-source values using the exact projection grid and depth; numerical execution stays in Core.",
+        "Keep unknown units unknown; preserve missing positions, partial coverage and discrete first-depth extremum ties.",
+        "Navigation returns a source-bound sampled location without changing its originating slab; mean projection has no unique extremum.",
+        "Descriptive sample spread is not measurement uncertainty, and an interpolated extremum is not a visible VR surface."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalRayProfile.swift",
+        "Tests/VoxeliaMedicalTests/MedicalRayProfileTests.swift"
+      ]
+    },
+    {
+      "source": "OneRender/OneRenderV2 conceptual MIP rotation and orbit-cine behavior; existing Voxelia Core framing and rotation",
+      "disposition": "medical_full_source_oriented_projection_over_shared_core",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Refit the entire original voxel support after orientation changes; a displayed crop is not a source crop.",
+        "Keep rotation/bounds in Core, calibrated projection semantics in Medical, and timing/active presentation in the host.",
+        "Retain explicit full-support depth separately from the prior sample-centre reference projection contract.",
+        "Preserve handedness and reject source, space, convention and calibrated-pipeline substitution."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalOrientedVolumeProjection.swift",
+        "Tests/VoxeliaMedicalTests/MedicalOrientedVolumeProjectionTests.swift"
+      ]
+    },
+    {
+      "source": "OneVascular centerline and OneCPR cross-section concepts; existing Medical source geometry and Core path/frame operations",
+      "disposition": "source_bound_medical_centerlines_and_sections_over_generic_core",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Admit ordered original-source image locations with full space/convention and geometric support checks.",
+        "Keep lengths, frame transport and sampling in Core; Medical owns centerline and cross-section meaning.",
+        "Capture the explicitly requested value pipeline once per reformat plan; unknown units remain unknown.",
+        "Arc station distance is not an inferred image distance; a projected slab does not acquire unique depth from its geometric centre."
+      ],
+      "newFiles": [
+        "Sources/VoxeliaMedical/MedicalCenterline.swift",
+        "Sources/VoxeliaMedical/MedicalCenterlineSection.swift",
+        "Tests/VoxeliaMedicalTests/MedicalCenterlineTests.swift"
+      ]
+    },
+    {
+      "id": "C17-medical-cpr",
+      "source": "OneCPR straightened/fixed-reference stretched interpretation; verified Voxelia Core geometry and scalar sampling",
+      "destination": "MedicalCPRPlan and generic Core raster request",
+      "disposition": "Redesign",
+      "rationale": "Medical binds path stations, original source, units, explicit reference/roll and transverse slab policy; Core owns projection, geometry, scalar execution and rendering. Preserve missing coverage and unique-depth refusal.",
+      "copiedCode": false
+    },
+    {
+      "id": "C17-medical-cpr-presentation",
+      "source": "Existing Voxelia Medical source presentation and segmentation semantics; OneCPR workflow requirements",
+      "destination": "Medical CPR presentation resolution and shared categorical raster planning",
+      "disposition": "Redesign",
+      "rationale": "Generalize the existing applicability and projection implementation for actual CPR rows, retaining planar identity, original source/space/convention and prepared mask storage. Core executes all mapping and sampling.",
+      "copiedCode": false
+    },
+    {
+      "id": "C17-medical-station-count",
+      "source": "Verified Core 76330d1f3d77d0b79fe76bc23e0dc90d50dd794a explicit-count station and frame APIs",
+      "destination": "MedicalCenterline explicit station-count frames",
+      "disposition": "Keep Medical source binding; Core owns all schedule and transport arithmetic",
+      "rationale": "Exact output count supports native curved images without converting a pixel count to a rounded maximum-spacing request. Preserve existing source, space, convention and geometry identity encoding.",
+      "copiedCode": false
+    },
+    {
+      "id": "C17-centerline-derivation",
+      "source": "RasterOneImage CenterlineEditSession authored/reformat separation; Core PolylineSmoothing3D at 5138661cef56e07c3a7fc85dc3796c3178a2719a",
+      "disposition": "Medical source/provenance binding over shared Core mechanism",
+      "copiedCode": false,
+      "rationale": "Retain immutable authored and derived identities, complete source convention applicability and derived millimetre arc meaning without duplicating curve math or app editing state.",
+      "tests": "Independent analytic source-bound curves, calibrated CPR, zero-pass equivalence, derivation identity, reflected geometry, budgets, cancellation and source/space/spoofed-convention refusal."
+    },
+    {
+      "id": "C17-medical-centerline-extraction",
+      "source": "Core distance, weighted-path and exact world-index selection at 9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2; preserved OneVascular straight/disconnected tube knowledge at product ae029a5400319d5975f8f3d5e5dd784fcf21b8f5",
+      "disposition": "Medical source/segment/assessment/seed applicability over shared Core numerical operations",
+      "copiedCode": false,
+      "rationale": "Require authenticated original source and fully assessed segmentation, preserve picked and selected seed provenance, distinguish weighted graph cost from physical length, admit combined payload, and publish a suggestion without implicit smoothing or review.",
+      "tests": "Synthetic reflected anisotropic tubes, midpoint-side admission, full/partial coverage, source/space/convention refusal, connected/disconnected paths, payload ceilings, provenance and cancellation."
+    },
+    {
+      "id": "C17-authored-coordinate-admission",
+      "source": "Existing MedicalImageGeometry original-support validation and public source-bound centerline contracts; product reading-session source authentication boundary",
+      "disposition": "Explicit Medical geometry admission for ordered authored coordinates",
+      "copiedCode": false,
+      "rationale": "Reuse the existing source containment primitive without synthetic planes, source sampling, coordinate clamping or medical persistence. Preserve empty drafts and point order; authentication and review stay in product.",
+      "tests": "Independent translated, anisotropic and reflected coordinates, analytic path lengths, geometric half-voxel support, source/space/full-convention refusal, draft/duplicate preservation, point budgets and cancellation."
+    },
+    {
+      "id": "C36-medical-frame-timing",
+      "source": "Frame completeness and explicit degraded playback concepts at RasterOneImage 4a369fc4f65a61c04e9278072fa9f60ce13e7762; verified Core timeline 42e3f2316f07a7f21def5f024cf25deb6da14f03",
+      "sourceSHA256": {
+        "Packages/OnePixel/Sources/OnePixel/FrameIntegrity.swift": "a9d359f43536716711f7e76fed16976e439e59f766305196a8c252c2f42e7131"
+      },
+      "disposition": "Medical source/eligibility binding over generic Core timeline; source-format timing interpretation remains Adapter-owned",
+      "copiedCode": false,
+      "rationale": "Retain frame-specific geometry/value evidence and structural review restrictions without implicit rates, saved eligibility, local prefix-sum algorithms or rendering. Explicit ingress membership and interpretation remain necessary.",
+      "tests": "Synthetic nonuniform reverse visits, per-frame evidence, partial/duplicate/reordered input, exact identities, explicit review, bounds and cancellation."
+    },
+    {
+      "id": "parametric-display-palette-retirement",
+      "source": "RasterOneImage b4e0401b; ParametricColorMap.swift normalized anchors and ParametricMapSafety.swift response matrices/policy",
+      "disposition": "specification_data_with_independent_implementation",
+      "copiedCode": false,
+      "productionDependency": false,
+      "lessonsApplied": [
+        "Transparent onset and monotone alpha",
+        "Ordinal encoded-channel response checks preserve existing refusal behavior without claiming calibrated luminance or clinical suitability",
+        "No renderer, pixel classification, physical reference step or application default in Medical"
+      ],
+      "independentOracles": [
+        "Ascending and descending synthetic gray responses",
+        "Isolated alpha failures",
+        "Malformed finite, range, order and coverage probes"
+      ]
     }
   ]
 }

@@ -1,0 +1,78 @@
+{
+  "baseCommit": "e3db543d64f1ce6bea8092e55ba6cffb6fba7e39",
+  "coreRevision": "5138661cef56e07c3a7fc85dc3796c3178a2719a",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalCenterlineDerivation.swift": "f2db037cd37734a3acbdb41dfa4c64341b9c3addb92db5d48a2b27fb448da020",
+    "Tests/VoxeliaMedicalTests/MedicalCenterlineDerivationTests.swift": "5584d0a6571a7856e7995b7d286b550e317efddbdbcf3c7b39cdc4c50d02ab41"
+  },
+  "sourceBinding": true,
+  "fullSpatialBinding": true,
+  "sharedCoreSmoothing": true,
+  "authoredAndDerivedPreserved": true,
+  "derivedGeometryValidated": true,
+  "identityBindsDerivation": true,
+  "explicitCountAdmission": true,
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "clinicalQualification": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductAdoptionPending",
+    "date": "2026-09-12T05:42:50.836364+00:00",
+    "freshSwiftPMBuild": true,
+    "compiledCoreRevision": "5138661cef56e07c3a7fc85dc3796c3178a2719a",
+    "xctestFunctions": 45,
+    "swiftTestFunctions": 175,
+    "swiftSuites": 28,
+    "newSyntheticTests": 6,
+    "focusedDebugTests": 6,
+    "focusedReleaseTests": 39,
+    "focusedReleaseSuites": 5,
+    "successorCheckerTests": 6,
+    "exactPredecessorReplayPassed": true,
+    "fullOwner": {
+      "path": "/tmp/voxelia-medical-smoothing-verify.log",
+      "sha256": "80358003bae358dc56272929981bacab1d6ffdfa6e158065cd018a0842dc1251"
+    },
+    "gateResult": {
+      "path": "/tmp/voxelia-medical-smoothing-verification/verify.json",
+      "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+    },
+    "focusedDebug": {
+      "path": "/tmp/voxelia-medical-smoothing-focused.log",
+      "sha256": "7e62b35bd3c350f6dafcbc95c47d9dc23af1f76bac692b6c70c38225daf1862d"
+    },
+    "focusedRelease": {
+      "path": "/tmp/voxelia-medical-smoothing-release.log",
+      "sha256": "052c029423ede6b1b0c83890ceac608446375867d14733a4b695e50533826634"
+    },
+    "platformBuilds": {
+      "path": "/tmp/voxelia-medical-smoothing-release-platforms.json",
+      "sha256": "7f41dfad2fa8789005f7d31bb6fc48ca7576a68ce19a4e7176a5ea98d63b009d"
+    },
+    "platformBuildsPassed": [
+      "macos",
+      "ios",
+      "tvos",
+      "visionos"
+    ],
+    "checkerTests": {
+      "path": "/tmp/voxelia-medical-smoothing-checker-final.log",
+      "sha256": "844ab8106fb700745ba67fd9b602d4b764b294a5ed653eef4aae68c5db751a46"
+    },
+    "initialCheckerFailure": {
+      "path": "/tmp/voxelia-medical-smoothing-checker-initial.log",
+      "sha256": "7411e0e21244bb653c29f788052bd13bc6ed356b454d6a6b1822b5bbf4fb3668"
+    },
+    "preservedAttempt": "A direct unittest invocation without bytecode suppression generated two untracked Python cache files, correctly rejected by the inventory gate. Removed only those generated files; PYTHONDONTWRITEBYTECODE=1 passed with no source or rule changes. Full conformance already exports that setting.",
+    "limitations": [
+      "Medical source binding and derived-path semantics verified; facade/native smoothing and authored-point editing provenance remain pending.",
+      "No new real-input, performance, clinical, broad visual or legacy-exit qualification."
+    ]
+  },
+  "pending": "Adapter exact Core alignment, facade/native smoothing/suggestions and provenance integration; all original qualification and both legacy exits."
+}

@@ -1,0 +1,119 @@
+{
+  "baseCommit": "2c1e583129915a550ceeb59ef66ff44fe02fc392",
+  "coreRevision": "dd839a5277d25c7f3071f46f00076d6f0715266c",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalPlaneRegion.swift": "2eff827dcfead1953ab4fcec9aa581095be973fcc787e39790d3e6825767cb63",
+    "Sources/VoxeliaMedical/MedicalPlaneStatisticsPlan.swift": "f316c3068a1b20175f0addb2039f950b41d802026a8a8a6ed6c37c3a14aa94e5",
+    "Tests/VoxeliaMedicalTests/MedicalPlaneStatisticsTests.swift": "4929685e693ec6a8a09110b406c725fa8d50c6127e86197420c1d7f8b8e148f8"
+  },
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedDownstreamAdoptionPending",
+    "swiftTestingTests": 117,
+    "swiftTestingSuites": 20,
+    "xctestTests": 45,
+    "newTests": 9,
+    "deterministicRepetitions": 100,
+    "checkerTests": 6,
+    "platformBuilds": [
+      {
+        "platform": "macos",
+        "triple": "arm64-apple-macosx15.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "ios",
+        "triple": "arm64-apple-ios18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "tvos",
+        "triple": "arm64-apple-tvos18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "visionos",
+        "triple": "arm64-apple-xros2.0",
+        "exitCode": 0
+      }
+    ],
+    "focusedLog": "/tmp/voxelia-medical-plane-statistics-focused-4.log",
+    "fullLog": "/tmp/voxelia-medical-plane-statistics-full-verify.log",
+    "fullLogSHA256": "f72065e52e62965cd4009cffff7969a96236696cf7dd9ec4cb087a0640ca28ce",
+    "platformLog": "/tmp/voxelia-medical-plane-statistics-platforms.log",
+    "evidenceDirectory": "/tmp/voxelia-medical-plane-statistics-verification",
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    },
+    "failedAttempts": [
+      {
+        "log": "/tmp/voxelia-medical-plane-statistics-focused.log",
+        "reason": "A test name collided with a fixture helper; renamed the test."
+      },
+      {
+        "log": "/tmp/voxelia-medical-plane-statistics-focused-2.log",
+        "reason": "New polygon fixture omitted explicit vertex-budget and tolerance arguments; supplied them."
+      },
+      {
+        "log": "/tmp/voxelia-medical-plane-statistics-focused-3.log",
+        "reason": "Two computed means used exact-zero assertions despite floating centred accumulation. Count/extrema remain exact; mean uses a 1e-12 absolute analytic bound, tighter than the original scalar target. Production algorithms were unchanged."
+      }
+    ]
+  },
+  "pending": "Exact downstream verification and adoption; native ROI workflows, broader C34, original acceptance gates and both legacy exits."
+}

@@ -1,0 +1,133 @@
+{
+  "baseCommit": "5b49ad13fb54c99d6d40b8febe12c089fec1144d",
+  "coreRevision": "57791bd7d05c06d83c324c017a807d2332b3239e",
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalImageGeometry.swift": "12bc3313d7bb1a8970d6a0908ddf860bfeffec0fdeead4c005a052012045a0f7",
+    "Tests/VoxeliaMedicalTests/MedicalReferenceNavigationTests.swift": "3bd2f1d392f69dc29a525d7b6af1fc7a7afed1f6b40a18b18c3780413a77dbd5"
+  },
+  "verification": {
+    "status": "fullOwnerVerificationPassed",
+    "xctestFunctions": 45,
+    "swiftTestingFunctions": 61,
+    "newFocusedFunctions": 3,
+    "checkerTests": 4,
+    "log": "/tmp/voxelia-medical-navigation-full-verify.log",
+    "logSHA256": "fcb8cee93148a877db5d5901cd0535dc9bd8b76b15451ab18a0008eec83bd477",
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "repository-lint": {
+        "check": "repository_lint",
+        "findings": [],
+        "phase": "PH-10",
+        "scannedFileCount": 153,
+        "schemaVersion": "1.0.0",
+        "status": "passed"
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "medical-boundary": {
+        "check": "medical_boundary",
+        "findings": [],
+        "phase": "PH-10",
+        "scannedRoots": [
+          "Package.swift",
+          "Sources",
+          "Tests"
+        ],
+        "schemaVersion": "1.0.0",
+        "selfTests": [
+          {
+            "case": "reject_dicomkit",
+            "passed": true
+          },
+          {
+            "case": "reject_dicom_adapter",
+            "passed": true
+          },
+          {
+            "case": "reject_legacy_renderer",
+            "passed": true
+          },
+          {
+            "case": "reject_vtk",
+            "passed": true
+          },
+          {
+            "case": "reject_ui_framework",
+            "passed": true
+          },
+          {
+            "case": "reject_pacs",
+            "passed": true
+          },
+          {
+            "case": "reject_workflow_type",
+            "passed": true
+          },
+          {
+            "case": "reject_persistence_type",
+            "passed": true
+          },
+          {
+            "case": "allow_public_medical_semantics",
+            "passed": true
+          }
+        ],
+        "status": "passed"
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      }
+    }
+  }
+}

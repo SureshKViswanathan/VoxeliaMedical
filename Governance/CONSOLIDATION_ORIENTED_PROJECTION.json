@@ -1,0 +1,85 @@
+{
+  "baseCommit": "c70938a8e89955b6e8edfc31e9a045911aaf68b4",
+  "coreRevision": "74c800a78e4e480fd2ca12c3cb88df75e1553917",
+  "originalSourceRequired": true,
+  "coreRotationAndFraming": true,
+  "completeVoxelSupportDepth": true,
+  "priorCentreRangeUnchanged": true,
+  "explicitSamplingLimits": true,
+  "fullSpatialBinding": true,
+  "valuePipelineBinding": true,
+  "handednessPreserved": true,
+  "reusesReformatPlan": true,
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "silentCoarsening": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "clinicalQualification": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalOrientedVolumeProjection.swift": "8fcebcd55b43d3200a6966176e78d98a55f67860a0e941a9056e61191f34edeb",
+    "Tests/VoxeliaMedicalTests/MedicalOrientedVolumeProjectionTests.swift": "b932376e8062e5848cbce37ec67c6c8767cfe2cda20550880cd03b6c7f792c27"
+  },
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductAdoptionPending",
+    "date": "2026-09-11T22:17:30.226368+00:00",
+    "freshSwiftPMBuild": true,
+    "compiledCoreRevision": "74c800a78e4e480fd2ca12c3cb88df75e1553917",
+    "swiftTestFunctions": 136,
+    "swiftSuites": 23,
+    "xctestFunctions": 45,
+    "newSyntheticTests": 6,
+    "identicalPlanRepeatCount": 100,
+    "independentCornerFramingCases": 72,
+    "focusedReleaseTests": 19,
+    "focusedReleaseSuites": 4,
+    "platformBuildsPassed": [
+      "macos",
+      "ios",
+      "tvos",
+      "visionos"
+    ],
+    "successorCheckerTests": 5,
+    "fullOwner": {
+      "path": "/tmp/voxelia-medical-oriented-projection-verify.log",
+      "sha256": "6e3e003b5e1440854e253c8ff9d7ecadb4d45cbef9e05348846c6da224ef0ab6"
+    },
+    "gateResult": {
+      "path": "/tmp/voxelia-medical-oriented-projection-final-verification/verify.json",
+      "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+    },
+    "releaseTests": {
+      "path": "/tmp/voxelia-medical-oriented-projection-release-final.log",
+      "sha256": "664bf2fe7883ba0b9d7a659c58deded657751231a9d853efdb9bb67c41bfe144"
+    },
+    "platformBuilds": {
+      "path": "/tmp/voxelia-medical-oriented-projection-platforms.json",
+      "sha256": "2470f2bd9c3aa6d449ea59af3ab5dd76479d5966e09332ab2ad4996b49119e17"
+    },
+    "focusedTests": {
+      "path": "/tmp/voxelia-medical-oriented-projection-focused-2.log",
+      "sha256": "0d8c1b81668bc47c1eab64fe61f2c5e85df3e34febbadd21da1bc4191c235f20"
+    },
+    "checkerTests": {
+      "path": "/tmp/voxelia-medical-oriented-projection-checker-2.log",
+      "sha256": "8debc548dcfcc8e4f7e3fbe2fad32dfc6b16ecdac0649d2b4cc13ec5f99d34db"
+    },
+    "preservedInitialFocusedFailure": {
+      "path": "/tmp/voxelia-medical-oriented-projection-focused.log",
+      "sha256": "d6cffce3b51b240d50b804d9fde8ccd48f4b32088cc906f41a372812d65e57bd"
+    },
+    "firstFailureReason": "A one-axis rotation has a rectangular projected footprint, so the new empty-corner-ray assertion was not exercised by that fixture. The fixture now uses a fully oblique axis; the assertion and production code were retained.",
+    "preservedInitialCheckerFailure": {
+      "path": "/tmp/voxelia-medical-oriented-projection-checker.log",
+      "sha256": "67c7a7a4c59d7abc32e835595858add35990d3a7df0317b4d34a08c99926f16c"
+    },
+    "checkerFailureReason": "Python generated untracked bytecode. Removed only generated __pycache__ directories and reran with PYTHONDONTWRITEBYTECODE=1; scope protection was unchanged.",
+    "productAdopted": false,
+    "clinicalQualification": false,
+    "pending": "Adapter alignment and product facade/native MIP rotation and frame-paced orbit cine; broader original milestone and both legacy exits."
+  },
+  "pending": "Product facade and native MIP rotation/cine, Adapter alignment and all original capability, qualification and legacy exit gates."
+}

@@ -1,0 +1,41 @@
+{
+  "baseCommit": "c2ed0bb52ca86da2a330ff072e7dc67a2f8b68c1",
+  "coreRevision": "457b04e25e48a3ff60e0b126c59e1d517d4ebb01",
+  "medicalBehaviorChanged": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductAdoptionPending",
+    "date": "2026-09-11T17:49:45.394197+00:00",
+    "fullOwner": {
+      "path": "/tmp/voxelia-medical-nearest-geometry-verify.log",
+      "sha256": "4b203fb4fa52220934b6f365f22c057f20606d9bfdce48e4708f2990f1e7a68b"
+    },
+    "gateResult": {
+      "path": "/tmp/voxelia-medical-nearest-geometry-final-verification/verify.json",
+      "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+    },
+    "alignmentChecker": {
+      "path": "/tmp/voxelia-medical-nearest-geometry-checker.log",
+      "sha256": "e6ec182765cd965f2837d8eeaef5a64af48a104f245cd1a0b7281559194c57c1"
+    },
+    "alignmentCheckerTestsPassed": 4,
+    "swiftTestFunctions": 122,
+    "swiftSuites": 21,
+    "xctestFunctions": 45,
+    "platformBuildsPassed": [
+      "macos",
+      "ios",
+      "tvos",
+      "visionos"
+    ],
+    "domainSourcesAndTestsChanged": false,
+    "productAdopted": false,
+    "independentGeometryQualification": false,
+    "platformBuildEvidence": {
+      "path": "/tmp/voxelia-medical-nearest-geometry-platforms.json",
+      "sha256": "2470f2bd9c3aa6d449ea59af3ab5dd76479d5966e09332ab2ad4996b49119e17"
+    }
+  }
+}

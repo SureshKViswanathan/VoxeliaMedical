@@ -1,0 +1,85 @@
+{
+  "baseCommit": "73bc3b8189a539fbdeabce749350fe01c7f84ef9",
+  "coreRevision": "bcddd171e0f0fc30185aec7e48e07979ba032980",
+  "medicalBehaviorChanged": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassed",
+    "command": "make verify",
+    "xctestCount": 45,
+    "swiftTestingCount": 61,
+    "swiftTestingSuites": 12,
+    "checkerTests": 4,
+    "fullLog": "/tmp/voxelia-medical-volume-framing-clean-verify.log",
+    "fullLogSHA256": "70937f24719bed35914eb5ac6a41bb21b34a06b023f6160e9a544bc35887e883",
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    },
+    "failedAttempts": [
+      {
+        "path": "/tmp/voxelia-medical-volume-framing-verify.log",
+        "sha256": "72d40138514b7f81a74dbef234be160a8503ecb54c2268fdc35e5bf3a2c660e4"
+      },
+      {
+        "path": "/tmp/voxelia-medical-volume-framing-verified.log",
+        "sha256": "87b756f550eccdeb5b89d65a3107d4a4deb177ab68fa695b5952fda254d4fa84"
+      },
+      {
+        "path": "/tmp/voxelia-medical-volume-framing-final-verify.log",
+        "sha256": "14e1db244a28af4d079f0ed7da982706315ba841374cfdbe70fac5874aa92681"
+      }
+    ],
+    "corrections": "Created missing Medical record, corrected the exact prior Core constant, and removed generated Python caches; sources and tests unchanged."
+  }
+}

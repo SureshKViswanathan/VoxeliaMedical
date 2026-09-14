@@ -1,0 +1,92 @@
+{
+  "baseCommit": "1559c2822693e7f32d5d696a6f177ed55bb2f53c",
+  "coreRevision": "be5f017fa788633012215eef0946969622b0f350",
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "scope": "Dependency-only alignment to verified exact support-span labeling. Domain source, tests, and every other package edge unchanged.",
+  "medicalBehaviorChanged": false,
+  "verification": {
+    "status": "fullOwnerAndFourPlatformVerificationPassed",
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    },
+    "platforms": [
+      {
+        "platform": "macos",
+        "exitCode": 0,
+        "coreRevision": "be5f017fa788633012215eef0946969622b0f350",
+        "log": "/tmp/voxelia-VoxeliaMedical-support-span-platform-macos.log"
+      },
+      {
+        "platform": "ios",
+        "exitCode": 0,
+        "coreRevision": "be5f017fa788633012215eef0946969622b0f350",
+        "log": "/tmp/voxelia-VoxeliaMedical-support-span-platform-ios.log"
+      },
+      {
+        "platform": "tvos",
+        "exitCode": 0,
+        "coreRevision": "be5f017fa788633012215eef0946969622b0f350",
+        "log": "/tmp/voxelia-VoxeliaMedical-support-span-platform-tvos.log"
+      },
+      {
+        "platform": "visionos",
+        "exitCode": 0,
+        "coreRevision": "be5f017fa788633012215eef0946969622b0f350",
+        "log": "/tmp/voxelia-VoxeliaMedical-support-span-platform-visionos.log"
+      }
+    ],
+    "testFunctions": 193,
+    "testSuites": 31
+  }
+}

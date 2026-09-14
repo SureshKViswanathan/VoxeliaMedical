@@ -1,0 +1,73 @@
+{
+  "baseCommit": "e4f0545f38e7b50fc91d98d5bf75b1e35c93e0f6",
+  "coreRevision": "e9170901527a700464769102edfbd5e9b671217b",
+  "originalSourceRequired": true,
+  "reusesReformatPlan": true,
+  "explicitValueDomain": true,
+  "coreSamplingOnly": true,
+  "sourceBoundExtremum": true,
+  "meanNavigationRefused": true,
+  "descriptiveStatisticsSeparate": true,
+  "budgetPreflight": true,
+  "cancellationBeforePublication": true,
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "clinicalQualification": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalRayProfile.swift": "23e4e6c663a23aaafb164506b6aa35039e6e68cfad9da2ed0d51de807f94876b",
+    "Sources/VoxeliaMedical/MedicalImageGeometry.swift": "529bd94e39ea669fa1a54518361f6011762ed97d8460a563d32e53ae6c24e2eb",
+    "Tests/VoxeliaMedicalTests/MedicalRayProfileTests.swift": "fc64ac508b3de14c04491146c41062bd9f3c959680f27c91d60e483c8e0238eb"
+  },
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductAdoptionPending",
+    "date": "2026-09-11T21:02:52.115396+00:00",
+    "freshSwiftPMBuild": true,
+    "compiledCoreRevision": "e9170901527a700464769102edfbd5e9b671217b",
+    "swiftTestFunctions": 130,
+    "swiftSuites": 22,
+    "xctestFunctions": 45,
+    "newSyntheticTests": 8,
+    "profileRepeatCount": 100,
+    "focusedReleaseTests": 22,
+    "focusedReleaseSuites": 4,
+    "platformBuildsPassed": [
+      "macos",
+      "ios",
+      "tvos",
+      "visionos"
+    ],
+    "successorCheckerTests": 5,
+    "fullOwner": {
+      "path": "/tmp/voxelia-medical-ray-profile-verify-final.log",
+      "sha256": "23751af8bed8d784be8b92e091eafa77159d84aa0da42272841792a189363e9d"
+    },
+    "gateResult": {
+      "path": "/tmp/voxelia-medical-ray-profile-final-verification/verify.json",
+      "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+    },
+    "releaseTests": {
+      "path": "/tmp/voxelia-medical-ray-profile-release-final.log",
+      "sha256": "ac94372a8cc20588e9fffc9e465365a795fbc2c30c9862b01f66f4a384c8fb3c"
+    },
+    "platformBuilds": {
+      "path": "/tmp/voxelia-medical-ray-profile-platforms.json",
+      "sha256": "2470f2bd9c3aa6d449ea59af3ab5dd76479d5966e09332ab2ad4996b49119e17"
+    },
+    "preservedFirstTestCompilationFailure": {
+      "path": "/tmp/voxelia-medical-ray-profile-focused.log",
+      "sha256": "1c71e77815a64d19ebab2b80fec775cf06696bab48f92837e56f4ac5b30b1a81"
+    },
+    "firstFailureReason": "Three new test expressions omitted try for throwing fixture constructors/properties. Production compiled unchanged; explicit try corrected the tests.",
+    "initialPassingVerificationBeforeFinalAPIReview": "/tmp/voxelia-medical-ray-profile-before-extremum-domain",
+    "finalReviewChange": "Standalone sampled-extremum readings now retain the explicit value-domain descriptor; full owner, Release and platform checks were rerun.",
+    "productAdopted": false,
+    "clinicalQualification": false,
+    "pending": "Adapter alignment and facade source lifetime gates; native ray readout, CSV copy and extremum navigation; broader original milestone and both legacy exits."
+  },
+  "pending": "Adapter Core alignment, product facade and native ray inspection/CSV/extremum navigation; original M0-M9 qualification and both legacy exits."
+}

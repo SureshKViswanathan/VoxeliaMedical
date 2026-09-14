@@ -1,0 +1,88 @@
+{
+  "baseCommit": "15ffb00bc59fcb9abc668725bc95e3507125d5bb",
+  "coreRevision": "04515193f34b9545e7bc395b2cdaca09bbfa5969",
+  "originalSourceLocationsRequired": true,
+  "corePathGeometry": true,
+  "explicitStationAndSectionLimits": true,
+  "fullSpatialBinding": true,
+  "capturesRequestedValuePipeline": true,
+  "reusesReformatPlan": true,
+  "sourceGeometryOnlyBridge": true,
+  "missingValuesPreserved": true,
+  "unknownUnitsPreserved": true,
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "silentCoarsening": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "clinicalQualification": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalCenterline.swift": "0832b3c676f67ddcf729e381f4f778b0aa39e2be95e44e362c11c9cdb9848927",
+    "Sources/VoxeliaMedical/MedicalCenterlineSection.swift": "62a356f9b6af01de1ef9e7e6d234a602f372751ad60b13c7a99c6f8533ca5592",
+    "Sources/VoxeliaMedical/MedicalImageGeometry.swift": "983a0d8ac79619754ac73d791d49057c4e5a91959629dd58938e9a99dae029fb",
+    "Tests/VoxeliaMedicalTests/MedicalCenterlineTests.swift": "ad8c3f7925f307e71e779113a60d681a9ec8864406a539677123f2e3a8476602"
+  },
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductAdoptionPending",
+    "date": "2026-09-11T23:56:41.656144+00:00",
+    "freshSwiftPMBuild": true,
+    "compiledCoreRevision": "04515193f34b9545e7bc395b2cdaca09bbfa5969",
+    "swiftTestFunctions": 146,
+    "swiftSuites": 24,
+    "xctestFunctions": 45,
+    "newSyntheticTests": 10,
+    "identicalPlanRepeatCount": 100,
+    "independentStraightSectionScalarProbes": 400,
+    "independentCurvedSectionScalarProbes": 36,
+    "focusedReleaseTests": 24,
+    "focusedReleaseSuites": 3,
+    "platformBuildsPassed": [
+      "macos",
+      "ios",
+      "tvos",
+      "visionos"
+    ],
+    "successorCheckerTests": 6,
+    "fullOwner": {
+      "path": "/tmp/voxelia-medical-centerline-verify.log",
+      "sha256": "1da47dc934b49503624ba350e3e22784bd8857cd6fc98e20c2e833522ad5e171"
+    },
+    "gateResult": {
+      "path": "/tmp/voxelia-medical-centerline-final-verification/verify.json",
+      "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+    },
+    "releaseTests": {
+      "path": "/tmp/voxelia-medical-centerline-release.log",
+      "sha256": "81f78f67c82d66519618a88f6241a9aa75332777ab143430b58f9a6c8486514c"
+    },
+    "platformBuilds": {
+      "path": "/tmp/voxelia-medical-centerline-platforms.json",
+      "sha256": "5cec5304147825c0faf1cb6e709c9c4d5cd657e63b84e1e5c44fb8aeafc30deb"
+    },
+    "focusedTests": {
+      "path": "/tmp/voxelia-medical-centerline-focused-final.log",
+      "sha256": "d1c4251a894d735968037a3d8eeacff2ed416d4f8979bbbef69bebfcce38b43e"
+    },
+    "checkerTests": {
+      "path": "/tmp/voxelia-medical-centerline-checker-final.log",
+      "sha256": "e2af21e6eb570e06f228c3d938439212237fd2f3d8ee79b05e28788733c063c3"
+    },
+    "preservedInitialFocusedFailure": {
+      "path": "/tmp/voxelia-medical-centerline-focused.log",
+      "sha256": "bee2385dfaab529f213991c4b087bf6aa3664d41b00c4afdba0b386e8eed1c1d"
+    },
+    "firstFailureReason": "The initial constant-field fixture used source-edge replication, which correctly retains full interpolation coverage. An explicitly excluded voxel now exercises partial coverage; sampler and assertions were retained.",
+    "preservedInitialCheckerFailure": {
+      "path": "/tmp/voxelia-medical-centerline-checker.log",
+      "sha256": "e36ab33e2da66d8df8f3067f2aacd98c777eb33f9a66c8ce6e37eb6891bb59ad"
+    },
+    "checkerFailureReason": "Corrected the successor checker predecessor Core revision to the actual base pin and removed generated Python bytecode; exact dependency and scope protection remain enforced.",
+    "productAdopted": false,
+    "clinicalQualification": false,
+    "pending": "Core per-row sampling and shared CPU/Metal CPR execution, native centerline workflows and every original qualification and legacy-exit gate."
+  },
+  "pending": "Core per-row sampling and shared CPU/Metal CPR execution, native centerline workflows and every original qualification and legacy-exit gate."
+}

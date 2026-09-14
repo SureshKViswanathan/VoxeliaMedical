@@ -1,0 +1,105 @@
+{
+  "baseCommit": "47d53c9c0dda2ad56005c025771f731597fe53d5",
+  "coreRevision": "566e76a9495e1f1d25bf91b7373c30f225d900f3",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalSegmentationDisplayPlan.swift": "7e3e6b33514bf94419ce368b6f1ae5203635f5c075c1c169ff0bb313bd06d70e",
+    "Sources/VoxeliaMedical/MedicalSegmentationPlanePlan.swift": "eb63ec564144f43841978c3844b5a04aa8fef5b4b6a62988f7915955cfd120a7",
+    "Tests/VoxeliaMedicalTests/MedicalSegmentationDisplayPlanTests.swift": "6e125272d45b6f309fa59bd5daa6ad782afb3dbc960afb6eb0c0962906c329c2"
+  },
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductAdoptionPending",
+    "tests": 86,
+    "suites": 16,
+    "focusedTests": 7,
+    "checkerTests": 5,
+    "platformBuilds": [
+      {
+        "platform": "macos",
+        "triple": "arm64-apple-macosx15.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "ios",
+        "triple": "arm64-apple-ios18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "tvos",
+        "triple": "arm64-apple-tvos18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "visionos",
+        "triple": "arm64-apple-xros2.0",
+        "exitCode": 0
+      }
+    ],
+    "fullLog": "/tmp/voxelia-medical-display-full-verify.log",
+    "fullLogSHA256": "7aa884dcf884edea1b36490b004e30de4a703da463df7b8435f18f1db1be98f4",
+    "evidenceDirectory": "/tmp/voxelia-medical-display-verification",
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    },
+    "focusedLog": "/tmp/voxelia-medical-display-focused-2.log",
+    "failedAttempts": [
+      "/tmp/voxelia-medical-display-focused.log"
+    ]
+  },
+  "pending": "Product adoption, aggregate derived-mask lifetime accounting and native multi-segment hide/isolate; remaining M0-M9 parity and legacy exits remain open."
+}

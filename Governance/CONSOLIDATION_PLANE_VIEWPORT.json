@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "milestone": "VOX-CONSOLIDATION-2026-09-08",
+  "baseCommit": "34ee1bd29bfd06972436492abe8454d67a597403",
+  "coreRevision": "8bd2c9b7dcaac5d8f73902d5219b15a4b66e650e",
+  "status": "owner-verified-product-adoption-pending",
+  "sourceCopiedFromLegacy": false,
+  "activeSelectionMade": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "liveProductAdoptionClaim": false,
+  "scope": "Bind Medical spatial applicability and anatomical labels to Core physical plane/viewport geometry; preserve every existing Medical source and test.",
+  "decisions": [
+    "Core owns fit, pixel-centre mapping, magnification, translation, exact quarter turns and reflection. Medical constructs one output prescription from the resulting grid while retaining reference space and convention.",
+    "MedicalPlanePrescription computes anatomical labels from actual output axes. The depth direction and all source-only, calibrated slab and spatial-applicability checks remain unchanged.",
+    "Identity binds the Core mapping, coordinate-space identity and every convention component. The value selects no source, active display, slab, gesture or device policy."
+  ],
+  "conceptualReuse": [
+    {
+      "id": "C07-C14-medical-viewport",
+      "sourceRepository": "VoxeliaMedical",
+      "sourceCommit": "34ee1bd29bfd06972436492abe8454d67a597403",
+      "sourcePath": "Sources/VoxeliaMedical/MedicalReformatPlan.swift",
+      "concept": "Retain radiological prescriptions and source-space/convention applicability; derive labels from transformed axes.",
+      "implementation": "Independent immutable composition over the verified Core viewport; no legacy implementation copied.",
+      "tests": "96 anatomical orientation cases across three planes, LPS/RAS, rotations and reflections; calibrated source sampling, foreign-space refusal and identity separation."
+    }
+  ],
+  "remaining": [
+    "Application facade, display and interaction adoption bound to the actual presented generation.",
+    "Broader geometry and visual cohorts, performance and memory gates, and both legacy exits."
+  ],
+  "checks": [
+    {
+      "command": "TMPDIR=/tmp DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer make verify",
+      "exitCode": 0,
+      "logSHA256": "27a8ac5fb9280de7de7f3898bbda1b666aa306f2701ddfff5230e6ef63b21ecb",
+      "summaries": [
+        "Ran 5 tests in 0.001s",
+        "\u2714 Test run with 14 tests in 3 suites passed after 0.012 seconds."
+      ],
+      "xctestSummaries": [
+        "Executed 8 tests, with 0 failures (0 unexpected) in 0.011 (0.012) seconds",
+        "Executed 22 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds",
+        "Executed 15 tests, with 0 failures (0 unexpected) in 0.021 (0.021) seconds",
+        "Executed 45 tests, with 0 failures (0 unexpected) in 0.039 (0.040) seconds",
+        "Executed 45 tests, with 0 failures (0 unexpected) in 0.039 (0.041) seconds"
+      ]
+    },
+    {
+      "command": "Strict optimized Release MedicalPlaneViewportTests",
+      "exitCode": 0,
+      "logSHA256": "c6eb4fc17840a4001987ad32517b11461884bec564e8505efa62a2d8a59f154f",
+      "summaries": [
+        "\u2714 Test run with 4 tests in 1 suite passed after 0.002 seconds."
+      ]
+    },
+    {
+      "command": "Strict Debug MedicalPlaneViewportTests",
+      "exitCode": 0,
+      "logSHA256": "3fc650763802e222bc424717bfffe7809b15340220b0b503c4f7ea1db1087d9b",
+      "summaries": [
+        "\u2714 Test run with 4 tests in 1 suite passed after 0.011 seconds."
+      ]
+    },
+    {
+      "command": "Medical viewport boundary mutation tests",
+      "exitCode": 0,
+      "logSHA256": "6273232de4d3ef7acd4ecafa5c86beeeb974f56586b21089a2990b3f72facbe6",
+      "summaries": [
+        "Ran 5 tests in 0.001s"
+      ]
+    }
+  ],
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalPlaneViewport.swift": "8d45aef2063f97b9b3648331e894f792f800912a411a72d8f8bfcfcf37b96240",
+    "Tests/VoxeliaMedicalTests/MedicalPlaneViewportTests.swift": "a2d9d55527427f63dd173ad6f8821da2a87577084066632680425a7f28a4febd",
+    "Package.swift": "2f4fd1a1e4af973e6367bc3e2cabecd03ada5080520b836e7d50451e72318517",
+    "Package.resolved": "51a76f7b6ac40d3066e258d2691cf1a27d569870f708cf0a5d04538bc82250f4"
+  }
+}

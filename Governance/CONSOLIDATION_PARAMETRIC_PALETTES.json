@@ -1,0 +1,52 @@
+{
+  "baseCommit": "40809182fe1d85669c7552383b8c6ded5d847965",
+  "coreRevision": "be5f017fa788633012215eef0946969622b0f350",
+  "scope": "Versioned normalized parametric display anchors and ordinal policy; Core retains all rendering.",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalParametricPalette.swift": "649acc83be23fd0a0ad879ad04057bf86169169911335f4272804d2f9d85973c",
+    "Tests/VoxeliaMedicalTests/MedicalParametricPaletteTests.swift": "8b8c1925a5b2648afb51d79268e630db9d966194b8d7c7a8af5b02b6e4c363f7"
+  },
+  "medicalBehaviorChanged": true,
+  "copiedLegacyCode": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "owner": {
+      "schemaVersion": "1.0.0",
+      "command": "verify",
+      "phase": "PH-10",
+      "status": "passed",
+      "components": {
+        "lintExitCode": 0,
+        "conformanceExitCode": 0,
+        "buildExitCode": 0,
+        "testExitCode": 0
+      }
+    },
+    "platforms": [
+      {
+        "platform": "macos",
+        "triple": "arm64-apple-macosx15.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "ios",
+        "triple": "arm64-apple-ios18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "tvos",
+        "triple": "arm64-apple-tvos18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "visionos",
+        "triple": "arm64-apple-xros2.0",
+        "exitCode": 0
+      }
+    ],
+    "testFunctions": 196,
+    "testSuites": 32
+  }
+}

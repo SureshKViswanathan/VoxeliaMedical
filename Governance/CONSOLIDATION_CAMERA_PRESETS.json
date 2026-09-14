@@ -1,0 +1,78 @@
+{
+  "baseCommit": "c450d005ad88794b6052d01a0735f86ac6e74674",
+  "coreRevision": "bcddd171e0f0fc30185aec7e48e07979ba032980",
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalVolumeCamera.swift": "8ab6bc1cc8f3f2b3b02408175dc571b7e859ad2437f4f02a6e088ffdfcb9ed93",
+    "Tests/VoxeliaMedicalTests/MedicalVolumeCameraTests.swift": "ff1dd9e2de95949af6b5b487eff5d648f581c5009c5d5eeb9602c249d46aed61"
+  },
+  "verification": {
+    "status": "fullOwnerVerificationPassed",
+    "command": "make verify",
+    "xctestCount": 45,
+    "swiftTestingCount": 65,
+    "swiftTestingSuites": 13,
+    "newFocusedTests": 4,
+    "checkerTests": 4,
+    "fullLog": "/tmp/voxelia-medical-camera-presets-verify.log",
+    "fullLogSHA256": "51edfc90ef417f030b2e2908fd39fc86d2e5485e0c888879fe9c97082e1687c1",
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    }
+  },
+  "scope": "Six anatomical views in explicit right-handed patient-world conventions; no fitting or source applicability claim. Reflected voxel grids remain supported; reflected world conventions explicitly refuse pending a fully general camera conversion."
+}

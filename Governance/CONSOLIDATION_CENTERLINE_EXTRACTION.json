@@ -1,0 +1,72 @@
+{
+  "baseCommit": "0592f75c802ffb513c606cffd8f947c811d34487",
+  "coreRevision": "9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalCenterlineExtraction.swift": "216a736e06623a6991d13f374a74df0297b9356e5ccffbccb2e17033b47fa104",
+    "Tests/VoxeliaMedicalTests/MedicalCenterlineExtractionTests.swift": "46a6b912c97031e3e6df38481084174b12607ac23e260c96d7d083152fb4d6e0"
+  },
+  "sourceBinding": true,
+  "fullSpatialBinding": true,
+  "sharedCoreExtraction": true,
+  "completeAssessmentRequired": true,
+  "distinctExactSeeds": true,
+  "pickedAndSelectedProvenance": true,
+  "combinedPayloadAdmission": true,
+  "identityBindsExtraction": true,
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "clinicalQualification": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductProviderAdoptionPending",
+    "date": "2026-09-12T12:00:59.437554+00:00",
+    "compiledCoreRevision": "9e4c2cf37ecb4dd88e1323a1eedf0d4ac0f4acf2",
+    "xctestFunctions": 45,
+    "swiftTestFunctions": 182,
+    "swiftSuites": 29,
+    "newSyntheticTests": 7,
+    "focusedDebugTests": 7,
+    "focusedReleaseTests": 23,
+    "focusedReleaseSuites": 3,
+    "successorCheckerTests": 6,
+    "exactPredecessorReplayPassed": true,
+    "deterministicRepetitions": 100,
+    "fullOwner": {
+      "path": "/tmp/voxelia-medical-extraction-verify.log",
+      "sha256": "e2f9dc2a07c35d9a483a23129b765c1f627e1cae0edc0e1c746e970edf657199"
+    },
+    "gateResult": {
+      "path": "/tmp/voxelia-medical-extraction-verification/verify.json",
+      "sha256": "e236a04732892b735a98ebae29233d0cb308c87ea06510b50058d1c9a94791a0"
+    },
+    "focusedDebug": {
+      "path": "/tmp/voxelia-medical-extraction-focused.log",
+      "sha256": "3a15581c0ca929fa8fe5745237b229e0fc3ea76c6a9245afffe7f1142b45dbe0"
+    },
+    "focusedRelease": {
+      "path": "/tmp/voxelia-medical-extraction-release.log",
+      "sha256": "e3ddff2271ba036791a6eaa8c14386116453146519b6f14dabfd1eddaf8f8fd7"
+    },
+    "platformBuilds": {
+      "path": "/tmp/voxelia-medical-extraction-platforms.json",
+      "sha256": "a7a481ea5e937d1d18e4e2e401eff0b2436a579c28b374104fcd22894820cb79"
+    },
+    "platformBuildsPassed": [
+      "macos",
+      "ios",
+      "tvos",
+      "visionos"
+    ],
+    "limitations": [
+      "Complete assessment is an explicit extraction precondition; unassessed voxels cannot serve as walls. Other partial-coverage segmentation workflows remain supported and unchanged.",
+      "Returned voxel-centre path is a source-bound suggestion, not a clinical accuracy, lumen radius or review-acceptance claim. Weighted cost is separate from millimetre path length.",
+      "Combined dynamic array payload admission excludes immutable inputs, fixed scalar/digest state and allocator metadata. No measured device-memory or performance qualification is claimed.",
+      "Product source-work admission, cancellation/joining, review integration, all original qualification and both legacy exits remain required."
+    ]
+  },
+  "pending": "Product provider and review integration, complete qualification and both legacy exits."
+}

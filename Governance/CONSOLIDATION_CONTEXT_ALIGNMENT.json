@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "milestone": "VOX-CONSOLIDATION-2026-09-08",
+  "authority": "Owner-adopted full consolidation milestone",
+  "baseCommit": "b7dd870ff4178a46549ac9f18bb93e03b017cf12",
+  "coreRevision": "1733b938f62b6bd8e676900f8677483b1d47ca44",
+  "scope": "Dependency-only alignment with the verified shared Core context and plane presentation; Medical source, presets and tests remain unchanged.",
+  "medicalBehaviorChanged": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "command": "DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer make verify",
+    "exitCode": 0,
+    "xctestCases": 45,
+    "swiftTestingFunctions": 5,
+    "gates": {
+      "lintExitCode": 0,
+      "conformanceExitCode": 0,
+      "buildExitCode": 0,
+      "testExitCode": 0
+    },
+    "logSHA256": "3f8ca0614b88be285f8888cfa369b3cef52f4b67ff13701db1fd9ccaf30a4744"
+  }
+}

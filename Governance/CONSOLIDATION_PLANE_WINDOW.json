@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "milestone": "VOX-CONSOLIDATION-2026-09-08",
+  "baseCommit": "46db9191ab82b120660585615fe7bd823fa3d7a7",
+  "coreRevision": "0556ca1f1b4f0f66407c36aea8d7136016b72e3f",
+  "status": "owner-verified-product-adoption-pending",
+  "sourceCopiedFromLegacy": false,
+  "activeSelectionMade": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "liveProductAdoptionClaim": false,
+  "scope": "Medical adds explicit immutable window/level and final inversion over Core mappings. Preserve calibrated-source binding, normalized output and the existing integral-input applicability proof. An explicit window replaces only classification; output LUT and polarity survive. No source VOI or default window is required. Canonical construction is shared; presets and existing tests remain unchanged.",
+  "conceptualReuse": [
+    {
+      "source": "Consolidation capability C06/C13; existing immutable Core scalar pipeline and existing source-bound plane API.",
+      "implementation": "Independently authored composition; no legacy source copied.",
+      "preserved": "Exact prior output translation and source applicability, original samples and synthetic reference tests."
+    }
+  ],
+  "checks": [
+    {
+      "command": "make verify (Xcode 26.2)",
+      "status": "passed",
+      "xctestFunctions": 45,
+      "swiftTestingFunctions": 27,
+      "boundaryMutationFunctions": 5,
+      "log": "/tmp/voxelia-medical-window-adjustment-verify.log",
+      "reports": {
+        "verify": {
+          "schemaVersion": "1.0.0",
+          "command": "verify",
+          "phase": "PH-10",
+          "status": "passed",
+          "components": {
+            "lintExitCode": 0,
+            "conformanceExitCode": 0,
+            "buildExitCode": 0,
+            "testExitCode": 0
+          }
+        },
+        "lint": {
+          "schemaVersion": "1.0.0",
+          "command": "lint",
+          "phase": "PH-10",
+          "status": "passed",
+          "components": {
+            "manifestParseExitCode": 0,
+            "medicalBoundaryExitCode": 0,
+            "repositoryLintExitCode": 0
+          }
+        },
+        "conformance": {
+          "schemaVersion": "1.0.0",
+          "command": "conformance",
+          "phase": "VOX-CONSOLIDATION-001",
+          "status": "passed",
+          "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+          "components": {
+            "medicalBrainPresetConformanceExitCode": 0,
+            "medicalBrainPresetCheckerSelfTestExitCode": 0
+          }
+        },
+        "build": {
+          "schemaVersion": "1.0.0",
+          "command": "build",
+          "phase": "PH-10",
+          "status": "passed",
+          "reason": "swift_build_and_test_targets_compiled",
+          "exitCode": 0
+        },
+        "test": {
+          "schemaVersion": "1.0.0",
+          "command": "test",
+          "phase": "PH-10",
+          "status": "passed",
+          "reason": "swift_tests_passed",
+          "exitCode": 0
+        }
+      }
+    },
+    {
+      "command": "MedicalPlanePresentationAdjustmentTests Debug/Release warnings-as-errors",
+      "status": "passed",
+      "testFunctionsPerConfiguration": 7,
+      "logs": [
+        "/tmp/voxelia-medical-window-adjustment-debug-second.log",
+        "/tmp/voxelia-medical-window-adjustment-release.log"
+      ]
+    }
+  ],
+  "remaining": [
+    "Facade adoption, shipping MPR consumer cutover, broad parity and both legacy exits."
+  ],
+  "priorAttempts": [
+    {
+      "status": "failed",
+      "log": "/tmp/voxelia-medical-window-adjustment-debug.log",
+      "reason": "Inverse-of-inverse Double comparison required a 1e-14 tolerance; structural/identity restoration remains exact."
+    }
+  ],
+  "verifiedFiles": [
+    {
+      "path": "Sources/VoxeliaMedical/MedicalPlanePresentation.swift",
+      "sha256": "df7134a63e8601dae40a2f340a4d1ee27dfaa600a1fcf4f38da680f61f333ae2"
+    },
+    {
+      "path": "Sources/VoxeliaMedical/MedicalPlanePresentationAdjustment.swift",
+      "sha256": "28fbc60f3df2b8a8d6cb356a096c512ce5a120bb20d84221468b479b3812b8d7"
+    },
+    {
+      "path": "Tests/VoxeliaMedicalTests/MedicalPlanePresentationAdjustmentTests.swift",
+      "sha256": "c6d825f39b60de67cd596b362a58c7a2de945d8461ca8970d1eed91a7863f7dc"
+    }
+  ]
+}

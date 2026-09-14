@@ -1,0 +1,56 @@
+{
+  "baseCommit": "4e91e0f5e93ee4f600315c943b0d05c0c9e01ccc",
+  "coreRevision": "de0813bda9803b241c60f2d55ace15c879e12551",
+  "medicalBehaviorChanged": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedDownstreamAdoptionPending",
+    "fullOwnerResult": {
+      "schemaVersion": "1.0.0",
+      "command": "verify",
+      "phase": "PH-10",
+      "status": "passed",
+      "components": {
+        "lintExitCode": 0,
+        "conformanceExitCode": 0,
+        "buildExitCode": 0,
+        "testExitCode": 0
+      }
+    },
+    "swiftTests": 122,
+    "swiftSuites": 21,
+    "xcTests": 45,
+    "platformBuilds": 4,
+    "sourceAndTestFilesUnchanged": true,
+    "evidenceSHA256": {
+      "/tmp/voxelia-medical-nearest-precision-verify.log": "b37adfd75fc6c0b27aaa2fcd8aa9a9fe6b460fda74c43d4c39a2e6e28c3a0c05",
+      "/tmp/voxelia-medical-nearest-precision-platforms.log": "80a32407c5a34508dcabaab7e8aa5cf4b82a1621b3073b4db5b25552e17df3b2"
+    },
+    "acceptanceClaim": false,
+    "releaseClaim": false,
+    "platformResults": [
+      {
+        "platform": "macos",
+        "triple": "arm64-apple-macosx15.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "ios",
+        "triple": "arm64-apple-ios18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "tvos",
+        "triple": "arm64-apple-tvos18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "visionos",
+        "triple": "arm64-apple-xros2.0",
+        "exitCode": 0
+      }
+    ]
+  }
+}

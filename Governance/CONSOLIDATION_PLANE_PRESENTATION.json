@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "milestone": "VOX-CONSOLIDATION-2026-09-08",
+  "baseCommit": "dbd9027d99d3ca383cef449f56c39915df7fe58e",
+  "coreRevision": "1733b938f62b6bd8e676900f8677483b1d47ca44",
+  "capabilities": [
+    "C06",
+    "C13",
+    "C15",
+    "C16"
+  ],
+  "status": "implemented_owner_verified_product_adoption_pending",
+  "scope": "Source- and plan-bound Medical presentation applicability with explicit uncalibrated grayscale response; generic arithmetic and execution remain Core-owned.",
+  "sourceCopiedFromLegacy": false,
+  "activeSelectionMade": false,
+  "displayCalibrationClaim": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "decisions": [
+    "Bind alternatives to exact source field, value pipeline and output value domain; never select or infer an active source option.",
+    "Continuous mappings may resolve for all existing reformat plans. An established integral-source promise qualifies only nearest sampling with one depth sample or extrema reduction; linear reconstruction and multi-sample means refuse without changing the plan.",
+    "Require normalized presentation output and an explicit uncalibrated grayscale color encoding. This is not a measured device response or GSDF.",
+    "Return the exact Core pipeline with source/definition/plan identities. Preserve current Medical presets, source plans and all dependency bytes."
+  ],
+  "remaining": [
+    "Product facade selection and independent cross-layer enforcement tests.",
+    "Measured device response, richer presentation-state semantics, broader cohorts and complete parity/decommissioning."
+  ],
+  "verification": {
+    "command": "DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer make verify",
+    "exitCode": 0,
+    "xctestCases": 45,
+    "swiftTestingFunctions": 10,
+    "newApplicabilityTests": 5,
+    "checkerTests": 4,
+    "logSHA256": "584bff49d1a94266cdccade017bab04c539c29fbcf5aef627eedb154b90a9efe",
+    "gates": {
+      "lintExitCode": 0,
+      "conformanceExitCode": 0,
+      "buildExitCode": 0,
+      "testExitCode": 0
+    }
+  },
+  "correctedTestFailure": {
+    "reason": "New fixture used incorrect Core argument labels (center vs centre, slope/intercept vs scale/offset). Corrected only fixture calls; production source had already built.",
+    "logSHA256": "ca46411cace98e278e79dfa29ada45d5d3863cea428539c9420d5ef6df28da80"
+  },
+  "releaseTests": {
+    "command": "DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer swift test --configuration release --disable-build-manifest-caching -Xswiftc -warnings-as-errors --filter MedicalPlanePresentationTests",
+    "exitCode": 0,
+    "tests": 5,
+    "logSHA256": "927d15982564b19e4ddf7ae89954450a5a7519a76dc365e4458000713ccbebd2"
+  },
+  "candidateSourceSHA256": {
+    "AGENTS.md": "af343c686525a765a7e9b13eac0d862a6a84c4233d72b13f0a4992e1b4b81689",
+    "Scripts/Tests/test_check_consolidation_plane_presentation.py": "74cbc07ec537cdb374b4b02c15a21a4be5df4c4df44effafbc176bef1f3bd182",
+    "Scripts/check_consolidation_plane_presentation.py": "fffaa8f14c665c5f1215ab6fe51fdbf7ca1f4f0f258469bc73995513cf28b618",
+    "Scripts/conformance.sh": "209aade5629132038def66e488b4f943557c75803d93af5c24fb75a74419bc36",
+    "Sources/VoxeliaMedical/MedicalPlanePresentation.swift": "7f45ba55951747bcfad42fc319ba150a27d12abc2df82be61b68b02ca77c1be6",
+    "Tests/VoxeliaMedicalTests/MedicalPlanePresentationTests.swift": "f49acc3eba5bfda447facb6e4c079bb6e34825d7a5a77cb88a2413096464c43c"
+  },
+  "verificationHarnessFailure": {
+    "reason": "Direct checker invocation did not propagate PYTHONDONTWRITEBYTECODE to nested predecessor processes. Python created untracked bytecode in disposable historical clones, so the unchanged clean-tree oracle correctly refused. make verify had passed because its shell exported the setting. The current entry checker now exports it for all descendants.",
+    "failedLogSHA256": "ac638bad4423348fe9e906f0bef2f835fac78d664f055df41f32f9d420bc7c0c",
+    "initialLocalImplementationCommit": "b802ee342ba91dd120683261f5f5e1e2a3d86edb",
+    "productAdopted": false,
+    "correctedDirectReplay": {
+      "exitCode": 0,
+      "logSHA256": "e890fff099ce8b7e74a5068c90395dcc2fa6d1c650f79675f8d55ac1c27fd600"
+    }
+  }
+}

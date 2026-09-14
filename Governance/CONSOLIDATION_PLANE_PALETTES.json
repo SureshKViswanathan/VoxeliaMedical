@@ -1,0 +1,114 @@
+{
+  "baseCommit": "765616494d234a590b58593dd5678c1a37bb4dc9",
+  "coreRevision": "0c68749cb87a2d38447b9ab4fc39bbd1de024b91",
+  "medicalBehaviorChanged": true,
+  "normalizedDisplayOnly": true,
+  "preservesSourcePresentation": true,
+  "coreExecutesEveryMapping": true,
+  "copiedLegacyCode": false,
+  "sourceValuesChanged": false,
+  "rendererAdded": false,
+  "inputProfileExpanded": false,
+  "productAdopted": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalPlaneColorPalette.swift": "f847b5449c3c2dbd6c04df3f0a7bd6504a1974f808f00df778990fa82fa20346",
+    "Sources/VoxeliaMedical/MedicalPlanePresentation.swift": "6d3e8706771d0e1d1eebb618853fcb9faa450f69ae4003ab9bcb8b45d55f9e60",
+    "Sources/VoxeliaMedical/MedicalPlanePresentationAdjustment.swift": "aa567291fec25b2b31294d75bff58af69bc125911c64d523ed55dd82bc8f3ee0",
+    "Tests/VoxeliaMedicalTests/MedicalPlaneColorPaletteTests.swift": "481ec824e17906458c2e11eaaf5d85188653d7ab8df61b154aac9b25a39fbbd4"
+  },
+  "verification": {
+    "status": "fullOwnerVerificationPassed",
+    "sourceCommit": "e28d1d1564b6b7e7cb60ac9d12f82ab433685185",
+    "xctests": 45,
+    "swiftTestingTests": 122,
+    "swiftTestingSuites": 21,
+    "checkerTests": 5,
+    "platformBuilds": 4,
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    },
+    "platforms": [
+      {
+        "platform": "macos",
+        "triple": "arm64-apple-macosx15.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "ios",
+        "triple": "arm64-apple-ios18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "tvos",
+        "triple": "arm64-apple-tvos18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "visionos",
+        "triple": "arm64-apple-xros2.0",
+        "exitCode": 0
+      }
+    ],
+    "fullLog": "/tmp/voxelia-medical-palettes-full-verify-2.log",
+    "fullLogSHA256": "70ef49f3ed1f38b6ff81391fa2737386f0d17c003c0299c72e3ea356f67ab019",
+    "evidenceDirectory": "/tmp/voxelia-medical-palettes-final-verification",
+    "failedAttempts": [
+      {
+        "stage": "firstFullVerification",
+        "reason": "Existing presentation-refusal registry count changed from four to five. Preserved the original test and registry; moved palette refusal to its own registry. Full verification and all four platforms passed on the corrected source.",
+        "log": "/tmp/voxelia-medical-palettes-full-verify.log"
+      }
+    ]
+  }
+}

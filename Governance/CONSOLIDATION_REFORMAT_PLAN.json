@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "milestone": "VOX-CONSOLIDATION-2026-09-08",
+  "baseCommit": "bbcbe31f45993e23206e09d85173e5a53bb2b4ca",
+  "coreRevision": "376d703bc2eae3c8ddd1a6d92cc1121c8589b7a9",
+  "sourceCopiedFromLegacy": false,
+  "qualificationClaim": false,
+  "status": "implementation-in-progress",
+  "capabilities": [
+    "C15",
+    "C16",
+    "C31"
+  ],
+  "profile": "voxelia.medical.reformat-calibrated-coverage.v1",
+  "scope": "Original source fields, explicit spatial applicability, radiological plane prescriptions and calibrated coverage-aware MPR/projection plans. No Medical sampling or rendering execution.",
+  "reuse": [
+    {
+      "sourceRepository": "RasterOneImage",
+      "sourceCommit": "2fb678726ec30633e0a8c840fc48f34ec4067e01",
+      "sourcePath": "Packages/OneRender/Sources/OneRender/ReferenceOrientation.swift",
+      "concept": "Radiological right/down/into-screen directions: axial L/P/S, coronal L/I/P, sagittal P/I/R.",
+      "disposition": "Independently authored Medical semantic mapping into arbitrary explicit coordinate conventions; no camera, framing or engine implementation copied."
+    },
+    {
+      "sourceRepository": "RasterOneImage",
+      "sourceCommit": "2fb678726ec30633e0a8c840fc48f34ec4067e01",
+      "sourcePath": "Packages/OneRender/Sources/OneRender/ThickSlab.swift",
+      "concept": "Endpoint-inclusive physical slab sampling and maximum/minimum/average intensity modes.",
+      "disposition": "Independent prescription compiled into Core operations. Values transform before projection; coverage-weighted AIP is a versioned corrected algorithm, not a claim of legacy numerical equivalence."
+    }
+  ],
+  "tests": [
+    "LPS/RAS radiological directions and explicit first-pixel centres",
+    "Negative calibration extrema/mean through Core with stable output unit/domain",
+    "Original-source refusal for identity-preserving derivatives",
+    "Coordinate-space and convention mismatch refusal without inferred alignment",
+    "Endpoint, spacing, sample cap, zero thickness and invalid/numerically unrepresentable slab admission"
+  ],
+  "open": [
+    "Adapter/source-resolution facade adoption and truthful host binding",
+    "Oblique and linked navigation application integration",
+    "Independent cross-engine/physical/GPU/performance qualification"
+  ]
+}

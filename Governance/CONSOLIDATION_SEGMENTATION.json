@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseCommit": "3b46af5e15e99af68940d21fffb0f4a54fb754a8",
+  "coreRevision": "c4bc0933e0a14395009d4afcad57129610a43463",
+  "scope": "Source-bound binary segmentation, assessment coverage, bounded overlapping segment sets and discrete cubic-millimetre volume measurements",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalSegmentation.swift": "b46c038fded607e1eaba981e052737a3660b3c18b108b6764ded877b1b75076b",
+    "Tests/VoxeliaMedicalTests/MedicalSegmentationTests.swift": "43d6f93937e2cb83affbbef37a6df5d5a16339a203f9c888c9afa927eae75bbd"
+  },
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "verification": {
+    "status": "passed",
+    "focusedTests": 9,
+    "focusedLog": "/tmp/voxelia-medical-segmentation-focused-corrected.log",
+    "initialCompileFailure": "/tmp/voxelia-medical-segmentation-focused.log",
+    "command": "DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer PYTHONDONTWRITEBYTECODE=1 make verify",
+    "tests": 74,
+    "suites": 14,
+    "checkerTests": 6,
+    "fullLog": "/tmp/voxelia-medical-segmentation-full-verify.log",
+    "fullLogSHA256": "80908184b5cfb86cc8b4c1be3590fb018df14ea2f9358b6b4b71f0c54ea74afe",
+    "artifactArchive": "/tmp/voxelia-medical-segmentation-verification",
+    "verify": {
+      "schemaVersion": "1.0.0",
+      "command": "verify",
+      "phase": "PH-10",
+      "status": "passed",
+      "components": {
+        "lintExitCode": 0,
+        "conformanceExitCode": 0,
+        "buildExitCode": 0,
+        "testExitCode": 0
+      }
+    },
+    "verificationScope": "Owner macOS build/tests, lint and conformance including immutable predecessor replay; not product or release qualification"
+  },
+  "limitations": [
+    "Host authenticates source-reference binding and interprets metric geometry; Medical cannot recover it from bytes",
+    "Binary masks on the exact original source grid only; no inferred registration or resampling",
+    "Inputs are budgeted by their producer; validation and retained logical payload are separately bounded",
+    "DICOM segmentation translation and CPU/Metal product integration remain pending"
+  ]
+}

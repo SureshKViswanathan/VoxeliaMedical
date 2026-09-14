@@ -1,0 +1,101 @@
+{
+  "baseCommit": "a4483066061d5716382d6d93fa4d6283846475d0",
+  "coreRevision": "7c645e4f230bc606feb83893074db79e17b9154a",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalSegmentationPlanePlan.swift": "3ed3bedbef6f7921c364aa128ee27081c514f835e684567a3d6e28700de8e325",
+    "Tests/VoxeliaMedicalTests/MedicalSegmentationPlanePlanTests.swift": "5a903ce2cdcb74441753fd15451d8990d0f7780d9d05b45ed909a22c675d4961"
+  },
+  "copiedLegacyCode": false,
+  "rendererAdded": false,
+  "samplerAdded": false,
+  "sourceParsingAdded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "verification": {
+    "status": "fullOwnerVerificationPassedProductAdoptionPending",
+    "tests": 79,
+    "suites": 15,
+    "checkerTests": 4,
+    "platformBuilds": [
+      {
+        "platform": "macos",
+        "triple": "arm64-apple-macosx15.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "ios",
+        "triple": "arm64-apple-ios18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "tvos",
+        "triple": "arm64-apple-tvos18.0",
+        "exitCode": 0
+      },
+      {
+        "platform": "visionos",
+        "triple": "arm64-apple-xros2.0",
+        "exitCode": 0
+      }
+    ],
+    "gates": {
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      },
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      }
+    },
+    "logSHA256": {
+      "/tmp/voxelia-medical-plane-segmentation-verify.log": "0fbbab2823f1469be8f43f9cef3e01bbfad3575a480374dc0bebdc511a46b6b0",
+      "/tmp/voxelia-medical-plane-segmentation-platforms.log": "3dfbce64a02f06717b8c7ce98c6ac1be0451a266b8adee8e0d8446ffbebebc71"
+    },
+    "evidenceDirectory": "/tmp/voxelia-medical-plane-segmentation-verification"
+  },
+  "pending": "Product adoption, per-view source-bound selection/history/capture and native 2D/MPR controls; all remaining M0-M9 capabilities, qualification and legacy removal."
+}

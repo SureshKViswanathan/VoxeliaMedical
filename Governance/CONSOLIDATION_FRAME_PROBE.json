@@ -1,0 +1,83 @@
+{
+  "baseCommit": "f7541da6b653125e5f5f2f522f7bac9a286de27b",
+  "coreRevision": "7fe568f4af7204418189854ffb33c0622768ddaf",
+  "frameProbePlansAdded": true,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalImageFrameProbe.swift": "349b73ad3526d3e11cbf54165460791f6af2092e036bf0c7c3322758cd68dd3d",
+    "Tests/VoxeliaMedicalTests/MedicalImageFrameProbeTests.swift": "f43055d54d2b479a6cfd545dd16296d194bbe14bfe1e1f66387f5489c2b8e758"
+  },
+  "verification": {
+    "status": "ownerVerifyPassed",
+    "failedRuns": [
+      {
+        "log": "/tmp/voxelia-medical-frame-probe-tests.log",
+        "reason": "Throwing unit identity getter needed an explicit try in the second if condition; corrected before four passing targeted tests."
+      }
+    ],
+    "command": "make verify",
+    "log": "/tmp/voxelia-medical-frame-probe-full-verify.log",
+    "logSHA256": "4cca6efa203177ed0b035da2a6712cc2f8604f9aa20ca3115f05ed997127a914",
+    "xctestTests": 45,
+    "swiftTestingTests": 49,
+    "checkerRegressionTests": 4,
+    "gateResults": {
+      "lint": {
+        "schemaVersion": "1.0.0",
+        "command": "lint",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "manifestParseExitCode": 0,
+          "medicalBoundaryExitCode": 0,
+          "repositoryLintExitCode": 0
+        }
+      },
+      "conformance": {
+        "schemaVersion": "1.0.0",
+        "command": "conformance",
+        "phase": "VOX-CONSOLIDATION-001",
+        "status": "passed",
+        "description": "Medical viewport applicability and exact Core geometry alignment with immutable predecessor replay",
+        "components": {
+          "medicalBrainPresetConformanceExitCode": 0,
+          "medicalBrainPresetCheckerSelfTestExitCode": 0
+        }
+      },
+      "build": {
+        "schemaVersion": "1.0.0",
+        "command": "build",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_build_and_test_targets_compiled",
+        "exitCode": 0
+      },
+      "test": {
+        "schemaVersion": "1.0.0",
+        "command": "test",
+        "phase": "PH-10",
+        "status": "passed",
+        "reason": "swift_tests_passed",
+        "exitCode": 0
+      },
+      "verify": {
+        "schemaVersion": "1.0.0",
+        "command": "verify",
+        "phase": "PH-10",
+        "status": "passed",
+        "components": {
+          "lintExitCode": 0,
+          "conformanceExitCode": 0,
+          "buildExitCode": 0,
+          "testExitCode": 0
+        }
+      }
+    }
+  },
+  "sourceCopiedFromLegacy": false,
+  "inputProfileExpanded": false,
+  "rendererAdded": false,
+  "samplingImplemented": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "liveProductAdoptionClaim": false
+}
