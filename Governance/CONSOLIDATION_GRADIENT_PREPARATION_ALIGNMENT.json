@@ -1,0 +1,40 @@
+{
+  "baseCommit": "c6a94914918bfda6b222f5df81d24e0cd6759f56",
+  "coreRevision": "9d13561bebb456fd1ac8a60dbc8aa3170b48d460",
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "scope": "Dependency-only exact gradient preparation alignment; domain behavior and all other dependency edges preserved.",
+  "medicalBehaviorChanged": false,
+  "verification": {
+    "status": "fullOwnerAndFourPlatformVerificationPassed",
+    "testCount": 196,
+    "platforms": [
+      {
+        "platform": "macos",
+        "exitCode": 0,
+        "coreRevision": "9d13561bebb456fd1ac8a60dbc8aa3170b48d460",
+        "log": "/tmp/voxelia-VoxeliaMedical-gradient-preparation-platform-macos.log"
+      },
+      {
+        "platform": "ios",
+        "exitCode": 0,
+        "coreRevision": "9d13561bebb456fd1ac8a60dbc8aa3170b48d460",
+        "log": "/tmp/voxelia-VoxeliaMedical-gradient-preparation-platform-ios.log"
+      },
+      {
+        "platform": "tvos",
+        "exitCode": 0,
+        "coreRevision": "9d13561bebb456fd1ac8a60dbc8aa3170b48d460",
+        "log": "/tmp/voxelia-VoxeliaMedical-gradient-preparation-platform-tvos.log"
+      },
+      {
+        "platform": "visionos",
+        "exitCode": 0,
+        "coreRevision": "9d13561bebb456fd1ac8a60dbc8aa3170b48d460",
+        "log": "/tmp/voxelia-VoxeliaMedical-gradient-preparation-platform-visionos.log"
+      }
+    ],
+    "verifyLogSHA256": "05665ad12b752a25fbc233232c4544b3a02051faf001edd13e87824715f56da0"
+  }
+}

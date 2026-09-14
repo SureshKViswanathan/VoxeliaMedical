@@ -1026,3 +1026,14 @@ product owns selection and scalar-range binding. Add no clinical qualification,
 physical volume material, rendering implementation, or application default. Keep
 the dependency graph and prior sources/tests unchanged, replay the predecessor,
 and verify owner/platform builds before adoption and legacy deletion.
+
+
+## Completed-path loading performance Core alignment
+
+The owner's 2026-09-14 instruction to complete loading and interaction performance
+authorizes dependency-only alignment from c6a94914918bfda6b222f5df81d24e0cd6759f56 to Core
+9d13561bebb456fd1ac8a60dbc8aa3170b48d460. Preserve all domain sources, tests, other package
+edges, historical checkers and records. Verify the exact predecessor, full owner
+and platform builds before final product adoption. Core retains exact gradient
+field bits while changing internal execution; no new domain behavior, input
+coverage, clinical qualification or release claim follows.
