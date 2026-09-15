@@ -1,0 +1,36 @@
+{
+  "baseCommit": "1af6b78a6eb164f6b412358efc6b7a432f7503da",
+  "coreRevision": "d180b72d588fa8344c9631a781da14e492d2041a",
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "scope": "Dependency-only contiguous scalar upload preparation alignment; domain behavior and all other dependency edges preserved.",
+  "medicalBehaviorChanged": false,
+  "verification": {
+    "status": "ownerAndPlatformChecksPassed",
+    "testCount": 196,
+    "verifyLogSHA256": "4df4aa4ac842f637681228fe86437675197b9ff0f35e38ed9aad6d870d3ba73c",
+    "platforms": [
+      {
+        "platform": "macos",
+        "exitCode": 0
+      },
+      {
+        "platform": "ios",
+        "exitCode": 0
+      },
+      {
+        "platform": "ios-simulator",
+        "exitCode": 0
+      },
+      {
+        "platform": "tvos",
+        "exitCode": 0
+      },
+      {
+        "platform": "visionos",
+        "exitCode": 0
+      }
+    ]
+  }
+}

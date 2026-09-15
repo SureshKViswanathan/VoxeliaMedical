@@ -1037,3 +1037,13 @@ edges, historical checkers and records. Verify the exact predecessor, full owner
 and platform builds before final product adoption. Core retains exact gradient
 field bits while changing internal execution; no new domain behavior, input
 coverage, clinical qualification or release claim follows.
+
+
+## Contiguous scalar-loading Core alignment
+
+The owner's 2026-09-15 loading-performance request supports dependency-only
+alignment from 1af6b78a6eb164f6b412358efc6b7a432f7503da to Core
+d180b72d588fa8344c9631a781da14e492d2041a. Preserve domain sources, tests, all other dependencies and historical
+governance. Core changes only exact immutable scalar upload traversal. Verify
+the predecessor, owner and platform builds before product adoption. No new
+domain behavior, input coverage, clinical qualification or release is claimed.
