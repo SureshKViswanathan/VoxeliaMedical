@@ -1,0 +1,22 @@
+{
+  "baseCommit": "1295cd6a57bd0c25b8119bc854568afcfd08e49c",
+  "coreRevision": "ec36da489b5b580cb7797fe521942cc2ca907612",
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "scope": "Dependency-only simultaneous camera rotation alignment; domain behavior and other dependency edges preserved.",
+  "medicalBehaviorChanged": false,
+  "verification": {
+    "status": "ownerAndPlatformChecksPassed",
+    "testCount": 196,
+    "verifyLogSHA256": "c7e2be4385999a43b5fda55863ad1b6794c800814a2d25b9f4aa5f84070087e9",
+    "platformBuildSummarySHA256": "3fce1b6dc5d7e3038471d02908488f9707a09523f5adb54a3f2db500da64ad47",
+    "platforms": [
+      {"platform": "macos", "exitCode": 0},
+      {"platform": "ios", "exitCode": 0},
+      {"platform": "ios-simulator", "exitCode": 0},
+      {"platform": "tvos", "exitCode": 0},
+      {"platform": "visionos", "exitCode": 0}
+    ]
+  }
+}

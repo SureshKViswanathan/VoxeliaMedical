@@ -1047,3 +1047,14 @@ d180b72d588fa8344c9631a781da14e492d2041a. Preserve domain sources, tests, all ot
 governance. Core changes only exact immutable scalar upload traversal. Verify
 the predecessor, owner and platform builds before product adoption. No new
 domain behavior, input coverage, clinical qualification or release is claimed.
+
+
+## Segmentation completion camera dependency alignment
+
+The owner's 2026-09-20 coordinated-owner authorization supports dependency-only
+alignment from 1295cd6a57bd0c25b8119bc854568afcfd08e49c to fully verified Core
+ec36da489b5b580cb7797fe521942cc2ca907612. Core owns simultaneous camera-basis rotation;
+no camera math, input policy or rendering implementation moves into this owner.
+Preserve all runtime sources, tests, other dependencies and historical governance.
+Replay the exact predecessor and complete owner and platform verification before
+app adoption. This is not new input coverage, clinical qualification or release.
