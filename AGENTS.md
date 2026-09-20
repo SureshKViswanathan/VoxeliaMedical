@@ -1058,3 +1058,18 @@ no camera math, input policy or rendering implementation moves into this owner.
 Preserve all runtime sources, tests, other dependencies and historical governance.
 Replay the exact predecessor and complete owner and platform verification before
 app adoption. This is not new input coverage, clinical qualification or release.
+
+## Segmentation completion source-bound membership editing
+
+The owner's coordinated-repository authorization supports additive editing from
+b26cbb4d37fa3b7c85817efcd56cbcbea39ccc13 on fully verified Core
+0ec2fa544543463ee4ebc618226090dfb3b9a631. Medical binds immutable revisions to the
+original source, coordinate convention, explicit assessment and predecessor
+provenance. Core alone changes packed membership. Preserve assessment unless a
+producer supplies an explicit replacement; never infer assessment from a positive
+mask. Admit retained and peak additional packed payload before execution. The host
+owns input storage, async admission/publication, brush gestures, author/reviewer
+policy, history and persistence. Preserve previous runtime, tests, package edges
+and evidence; append item-level reuse, successor checks and exact predecessor
+replay. Full owner/platform verification precedes downstream adoption. No clinical,
+performance, input-profile expansion or release qualification follows.

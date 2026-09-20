@@ -369,6 +369,14 @@
         "Isolated alpha failures",
         "Malformed finite, range, order and coverage probes"
       ]
+    },
+    {
+      "id": "source-bound-membership-editing",
+      "source": "MedicalSegmentation.swift at b26cbb4d37fa3b7c85817efcd56cbcbea39ccc13; verified Core BinaryVoxelMask.applying at 0ec2fa544543463ee4ebc618226090dfb3b9a631",
+      "disposition": "Medical source and assessment binding around the sole Core voxel editor",
+      "copiedCode": false,
+      "rationale": "Reuse exact source/space/convention validation, coverage subset admission and canonical provenance. Preserve assessment unless explicitly replaced. Admit retained and peak new packed payload; history, review, input storage and publication remain host-owned.",
+      "tests": "Independent synthetic membership/assessment expectations, unchanged original/source data, explicit expansion/contraction, source/space/convention and budget refusals, cancellation, predecessor and caller provenance, budget-independent identities."
     }
   ]
 }

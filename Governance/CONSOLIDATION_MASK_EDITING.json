@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseCommit": "b26cbb4d37fa3b7c85817efcd56cbcbea39ccc13",
+  "coreRevision": "0ec2fa544543463ee4ebc618226090dfb3b9a631",
+  "sourceBoundEditing": true,
+  "explicitAssessment": true,
+  "coreOwnedMutation": true,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalSegmentationEditingPlan.swift": "ac8800ed3c8c134ad8ae6aa0ad8fa542fc996d7d836700ed599d8c42373a9a02",
+    "Tests/VoxeliaMedicalTests/MedicalSegmentationEditingTests.swift": "e869c6e0d36907f4b8eb8f293d2d8b5eeca2280903a14ed7d5a12ae697c63c94"
+  }
+}
