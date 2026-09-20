@@ -1073,3 +1073,16 @@ policy, history and persistence. Preserve previous runtime, tests, package edges
 and evidence; append item-level reuse, successor checks and exact predecessor
 replay. Full owner/platform verification precedes downstream adoption. No clinical,
 performance, input-profile expansion or release qualification follows.
+
+## Segmentation completion source-bound brush planning
+
+The same coordinated-owner authorization extends the additive candidate from
+1eb3da5978efd38e7f2c30917d888dbf21a74dd9 using fully verified Core
+946899c9106545183c7494f56ff1a6af66574ffe. Medical validates single-slice source/plane
+applicability, explicit millimetre radius/depth, bounded edit payload and unchanged
+assessment. Core alone rasterizes the continuous stroke. The host owns gesture
+lifetime, work admission, grouped drafts, publication, history and review.
+Preserve all historical source/tests/checkers and other dependency edges. Append
+conceptual reuse, synthetic numerical/refusal tests and successor verification
+with exact-predecessor replay. Complete owner/platform verification before app
+adoption. No new input profile, clinical, performance or release claim is made.

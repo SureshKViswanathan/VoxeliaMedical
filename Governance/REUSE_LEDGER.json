@@ -377,6 +377,14 @@
       "copiedCode": false,
       "rationale": "Reuse exact source/space/convention validation, coverage subset admission and canonical provenance. Preserve assessment unless explicitly replaced. Admit retained and peak new packed payload; history, review, input storage and publication remain host-owned.",
       "tests": "Independent synthetic membership/assessment expectations, unchanged original/source data, explicit expansion/contraction, source/space/convention and budget refusals, cancellation, predecessor and caller provenance, budget-independent identities."
+    },
+    {
+      "id": "source-bound-brush-planning",
+      "source": "MedicalImageGeometry and MedicalSegmentationEditingPlan at 1eb3da5978efd38e7f2c30917d888dbf21a74dd9; verified Core PlanarVoxelBrushStroke at 946899c9106545183c7494f56ff1a6af66574ffe",
+      "disposition": "Medical source, single-slice applicability and assessment binding over Core rasterization",
+      "copiedCode": false,
+      "rationale": "Reuse existing coordinate and source contracts. Explicit millimetre radius/depth, bounded edit and retained-path payload, no implicit assessment expansion. Host owns admission, gesture lifetime and publication. Successor checker follows the prior Medical verification pattern without modifying it.",
+      "tests": "Synthetic pixel-spacing mapping, immutable original data, unchanged assessment, positive-outside-assessment refusal, source/space/projection/point/depth/payload refusals, cancellation and representable path ceilings."
     }
   ]
 }
