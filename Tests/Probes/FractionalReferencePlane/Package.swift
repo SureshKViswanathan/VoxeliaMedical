@@ -6,7 +6,7 @@ let package = Package(
   dependencies: [
     .package(name: "VoxeliaMedical", path: "../../../"),
     .package(url: "https://github.com/Raster-Lab/VoxeliaCore.git",
-      revision: "684875bd08ee6b43293428e710f3016eeb551a73")
+      revision: "bc1a546ba261b94313748e3416c2d443524aa4b2")
   ],
   targets: [.executableTarget(name: "FractionalReferencePlaneProbe", dependencies: [
     .product(name: "VoxeliaMedical", package: "VoxeliaMedical"),

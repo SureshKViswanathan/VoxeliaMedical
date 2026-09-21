@@ -1,0 +1,12 @@
+{
+  "baseCommit": "2b6f4fde57601d6335632f92182f1cf7b130615f",
+  "coreOwnsRendering": true,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "validationState": "owner-and-five-platform-checks-passed",
+  "verifiedCoreCommit": "bc1a546ba261b94313748e3416c2d443524aa4b2",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalFractionalSegmentationDisplayPlan.swift": "e60591bfcda72fdd5e3057c909eacf6e9f088fab455c3fc3b7308548c912c04d",
+    "Tests/VoxeliaMedicalTests/MedicalFractionalOverlayTests.swift": "089863297281b685da9eb3cdcc80c995948a967fc3b1193b85df2c86b38933bd"
+  }
+}

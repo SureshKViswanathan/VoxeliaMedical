@@ -1127,3 +1127,16 @@ state. Preserve existing sources/tests/pins and historical evidence. Append reus
 and successor governance with exact-predecessor replay, and complete owner/platform
 verification before publication or adoption. Value-aware display, analysis, edits,
 export and product qualification remain required by the full goal.
+
+## Segmentation completion continuous fractional overlay
+
+The coordinated-owner goal permits an additive display-plan successor from
+2b6f4fde57601d6335632f92182f1cf7b130615f. Medical binds selected identifiers,
+source/space/full convention, probability versus occupancy, numerator maximum and
+assessment legend. Delegate normalized numerator tint, exact sampling, composition
+and resource ownership to Core's scalar overlay contract. Complete-source coverage
+uses an explicit all-assessed assertion, never a generated threshold mask. Preserve
+historical implementations/tests/checkers. Core pin adoption requires its complete
+owner verification and publication; this draft may be prepared before adoption but
+must not claim compilation or qualification against the old Core dependency.
+Append reuse/successor checks and complete owner/platform gates before publication.

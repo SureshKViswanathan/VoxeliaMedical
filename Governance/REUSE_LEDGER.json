@@ -409,6 +409,14 @@
       "copiedCode": false,
       "rationale": "Reuse source/space/convention admission and immutable Core storage. Core performs range scanning and nearest selection. Medical binds maximum and probability/occupancy meaning without binary conversion, voxel loops, parsing or rendering.",
       "tests": "Six synthetic fractional tests cover exact values, assessment, source/refusal, identity, budgets, cancellation and bounded overlapping sets. Four governance mutation tests, exact predecessor replay and make verify passed with 220 tests on 2026-09-21. ARM64 macOS15, iOS18 device/simulator, tvOS18 and visionOS2 target builds passed. No product adoption or clinical qualification claim."
+    },
+    {
+      "id": "continuous-fractional-overlay",
+      "source": "MedicalSegmentationReference, MedicalFractionalSegment and MedicalSegmentAppearance at 2b6f4fde57601d6335632f92182f1cf7b130615f; pending Core scalar-overlay candidate",
+      "disposition": "Delegate continuous numerator display to Core, retaining source applicability and interpretation",
+      "copiedCode": false,
+      "rationale": "Preserve ordered selected identifiers, maximum, probability/occupancy and independent assessment. Explicit all-source coverage avoids a generated mask; source/space/convention validation covers MPR and CPR reference surfaces. No voxel traversal, threshold, parser, renderer or host lifetime in Medical.",
+      "tests": "Five draft synthetic witnesses cover coverage/value/legend/refusal, ordered overlaps with distinct maxima, CPR applicability and cancellation. Production module and new tests type-check against candidate Core modules without changing pins. Three successor mutation checks pass. Execution and owner gates await verified Core adoption; no clinical or release qualification claim."
     }
   ]
 }
