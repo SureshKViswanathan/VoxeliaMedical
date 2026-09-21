@@ -1153,3 +1153,16 @@ add no voxel conversion, renderer, product state or fallback. Drafting against
 the unpublished Core order contract creates no adoption or compilation claim.
 Adopt only fully verified/published Core, then complete successor governance,
 exact-predecessor replay and Medical owner/platform checks before publication.
+
+## Segmentation completion fractional value editing
+
+The coordinated-owner full goal permits an additive successor from
+fc08e37674d1e81eb9dcb4e6fe7b30b6ee400db4. Preserve exact numerator/maximum,
+probability versus occupancy, source/space/full convention and explicit assessment.
+Every edited voxel must be assessed, including assigned zero; revised coverage
+must be explicitly supplied. Delegate byte mutation and same-source value copying
+to Core, retain ordered revision provenance and preflight simultaneous payload.
+No voxel scan, binary threshold, parser, gesture or history owner belongs here.
+Drafting against unpublished Core grants no compilation or adoption claim. Adopt
+only verified/published Core; preserve history and append reuse, successor seals,
+exact-predecessor replay and owner/platform checks before publication.

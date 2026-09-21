@@ -425,6 +425,14 @@
       "copiedCode": false,
       "rationale": "Delegate unchanged membership sampling, continuous tint and ordered composition to Core. Preserve independent assessment and fractional legends, explicit binary projection and fractional reference-surface meaning. Reject ambiguity and implicit fractional visibility; admit combined retained payload without voxel conversion or a new renderer.",
       "tests": "Sixteen focused tests across mixed, fractional and reusable binary display suites passed. Mixed tests cover both meanings, order, exact values, MPR/CPR source binding, aggregate limits, invalid selections and cancellation. Full owner/platform gates pending; no product or release qualification."
+    },
+    {
+      "id": "fractional-value-editing",
+      "source": "MedicalFractionalSegment, MedicalSegmentationEditingPlan and MedicalSegmentationPlaneCopyPlan at fc08e37674d1e81eb9dcb4e6fe7b30b6ee400db4; verified Core acf0def81579f3c4dcbf89c4381e7b056c672073 ScalarByteEditing/ScalarBytePlaneCopy",
+      "disposition": "Bind immutable exact-value revisions to explicit assessment and original reference",
+      "copiedCode": false,
+      "rationale": "Core owns all storage changes. Medical admits exact maxima, source and coverage, retained/new payload, and validation work. Same-source plane copy carries exact numerators and assessment with aggregate work admission. Preserve assessed zero, unknown, both meanings and ordered provenance without a voxel scan or threshold.",
+      "tests": "Six synthetic test methods passed for exact-value/identity/assessment/range/budget/source/cancellation and combined value/assessment plane copying, parameterized for both meanings. Compiled and executed against verified Core acf0def. Successor governance, broad owner gates and qualification remain pending."
     }
   ]
 }

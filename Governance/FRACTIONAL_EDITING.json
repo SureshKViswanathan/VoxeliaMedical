@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseCommit": "fc08e37674d1e81eb9dcb4e6fe7b30b6ee400db4",
+  "verifiedCoreCommit": "acf0def81579f3c4dcbf89c4381e7b056c672073",
+  "coreOwnsEditing": true,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": "Six focused fractional editing/copy tests passed. Exact-predecessor conformance replay and four checker mutation groups passed. All 238 tests in 40 suites passed. Required make verify aggregate passed lint, conformance, build and tests using a transparent temporary swift driver selecting the exact Xcode26.2 compiler and previously validated isolated scratch; owner scripts and gates remain intact. macOS15 arm64, iOS18 arm64, iOS18 simulator arm64, tvOS18 arm64 and visionOS2 arm64 builds passed with matching Xcode26.2 SDK/compiler. No product, clinical or release qualification claim.",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalFractionalSegmentationEditingPlan.swift": "a77913989ca124d9e6678284c7d323da6932f1d17ef1e4622a88b591244bfa6d",
+    "Sources/VoxeliaMedical/MedicalFractionalSegmentationPlaneCopyPlan.swift": "383805acbc2268894bcd3fcd246a8be15f9d85733f0a9693f76afcb2eefcd1f0",
+    "Tests/VoxeliaMedicalTests/MedicalFractionalEditingTests.swift": "000df2a1532aba9d41e224dd2e15e51430888f41a7b6364386d468a5b5e4b545"
+  }
+}
