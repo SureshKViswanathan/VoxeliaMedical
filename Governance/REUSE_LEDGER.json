@@ -385,6 +385,14 @@
       "copiedCode": false,
       "rationale": "Reuse existing coordinate and source contracts. Explicit millimetre radius/depth, bounded edit and retained-path payload, no implicit assessment expansion. Host owns admission, gesture lifetime and publication. Successor checker follows the prior Medical verification pattern without modifying it.",
       "tests": "Synthetic pixel-spacing mapping, immutable original data, unchanged assessment, positive-outside-assessment refusal, source/space/projection/point/depth/payload refusals, cancellation and representable path ceilings."
+    },
+    {
+      "id": "source-bound-plane-copy",
+      "source": "MedicalSegmentationEditingPlan and MedicalSegmentation at 1a272ef3f0d08f18a084fde661945aa626b1e6a0; Core BinaryMaskPlaneCopy at 684875bd08ee6b43293428e710f3016eeb551a73",
+      "disposition": "Source-bound explicit membership and assessment replacement through Core",
+      "copiedCode": false,
+      "rationale": "Reuse original-source binding, immutable provenance, retained/peak payload admission and subset validation. Preserve unknown versus excluded by copying explicit assessment separately. Host retains target selection and transaction/review policy.",
+      "tests": "Synthetic positive, excluded and unknown propagation; aggregate two-mask work and subset scratch; original preservation; source/limit refusals; attribution/cancellation. Five focused tests, three checker tests, exact predecessor replay, full 211-test owner verification and macOS/iOS device+iOS simulator/tvOS/visionOS builds passed. No release qualification."
     }
   ]
 }

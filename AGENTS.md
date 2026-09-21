@@ -1086,3 +1086,20 @@ Preserve all historical source/tests/checkers and other dependency edges. Append
 conceptual reuse, synthetic numerical/refusal tests and successor verification
 with exact-predecessor replay. Complete owner/platform verification before app
 adoption. No new input profile, clinical, performance or release claim is made.
+
+## Segmentation completion same-source plane copying
+
+The user's explicit same-series slice-copy choice authorizes this additive
+successor from 1a272ef3f0d08f18a084fde661945aa626b1e6a0, using Core
+684875bd08ee6b43293428e710f3016eeb551a73. All six Core owner gates passed;
+its original aggregate preserves the initial clone-nesting failure and the
+repaired conformance evidence. Medical binds the original source, coordinates,
+predecessor and attribution. Explicit copying replaces membership AND assessment
+on selected index planes, keeping unknown distinct from excluded. This creates
+derived coverage, never reviewer acceptance. Core alone copies packed bits.
+Admit aggregate work, retained payload and peak new payload with subset scratch.
+Hosts own target selection, transactions, history, persistence and review.
+Preserve historical sources/tests/checkers and other dependency edges; append
+conceptual reuse, independent synthetic tests and exact-predecessor verification.
+Complete Medical owner/platform gates before downstream adoption. No broader SEG
+profile, clinical, performance or release qualification follows.
