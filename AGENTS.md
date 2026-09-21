@@ -1166,3 +1166,14 @@ No voxel scan, binary threshold, parser, gesture or history owner belongs here.
 Drafting against unpublished Core grants no compilation or adoption claim. Adopt
 only verified/published Core; preserve history and append reuse, successor seals,
 exact-predecessor replay and owner/platform checks before publication.
+
+## Segmentation completion exact fractional brush
+
+The coordinated-owner goal permits an additive successor from
+312e8209c115848a2a81c291f2d1f03321b02811 on the unchanged verified Core pin.
+Delegate geometric rasterization to Core's existing planar stroke. Medical binds
+source, prescription, explicit depth and assessment to exact numerator intent;
+zero must not expand assessment. Admit simultaneous coordinate/value intent arrays.
+No fractional threshold, new voxel algorithm, UI gesture/history or storage mutation
+belongs in this plan. Preserve historical sources/tests and append reuse, successor
+seals, exact-predecessor replay and all owner/platform gates before publication/adoption.

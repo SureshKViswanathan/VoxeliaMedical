@@ -433,6 +433,14 @@
       "copiedCode": false,
       "rationale": "Core owns all storage changes. Medical admits exact maxima, source and coverage, retained/new payload, and validation work. Same-source plane copy carries exact numerators and assessment with aggregate work admission. Preserve assessed zero, unknown, both meanings and ordered provenance without a voxel scan or threshold.",
       "tests": "Six synthetic test methods passed for exact-value/identity/assessment/range/budget/source/cancellation and combined value/assessment plane copying, parameterized for both meanings. Compiled and executed against verified Core acf0def. Successor governance, broad owner gates and qualification remain pending."
+    },
+    {
+      "id": "fractional-brush-intent",
+      "source": "MedicalSegmentationBrushPlan, MedicalImageGeometry and MedicalFractionalSegment at 312e8209c115848a2a81c291f2d1f03321b02811; existing Core PlanarVoxelBrushStroke",
+      "disposition": "Reuse geometric rasterization while binding exact numerator intent to explicit assessment",
+      "copiedCode": false,
+      "rationale": "Core coordinate assignments are temporary geometric intent, never thresholded fractional samples. Medical validates source/prescription/depth and assessment for every numerator including zero, and admits simultaneous coordinate and output arrays. No new voxel algorithm, renderer or host state.",
+      "tests": "Four focused test methods passed against the unchanged verified Core pin, both meanings parameterized; exact zero/nonzero, unchanged parent, assessment/range/storage/projection/source/point/work refusals and cancellation. Four checker mutation groups and make verify passed including exact-predecessor replay and 242 tests. Five required ARM64 Apple destination builds passed. No product or clinical qualification claim."
     }
   ]
 }

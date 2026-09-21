@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseCommit": "312e8209c115848a2a81c291f2d1f03321b02811",
+  "verifiedCoreCommit": "acf0def81579f3c4dcbf89c4381e7b056c672073",
+  "coreOwnsRasterization": true,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": "Four focused brush test methods passed, both meanings parameterized, including source/point/work refusals. Four successor checker mutation groups passed. Required make verify passed lint, exact-predecessor conformance replay, build and all 242 tests in 41 suites using the previously validated Xcode26.2 isolated cache and transparent compiler driver; owner gate scripts unchanged. macOS15 arm64, iOS18 device and simulator arm64, tvOS18 arm64 and visionOS2 arm64 builds passed using matching Xcode26.2 SDK/compiler and existing destination caches. No product, clinical or release qualification claim.",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalFractionalSegmentationBrushPlan.swift": "dfdba203017fdd577387552a99b6f251ca97e606ac837f41c6eb951e459fb16f",
+    "Tests/VoxeliaMedicalTests/MedicalFractionalBrushTests.swift": "866e798f21e5e164f19b40cc37458c434b163c61c0144edec576f1adad5a3ee3"
+  }
+}
