@@ -85,6 +85,6 @@ public struct MedicalSegmentationEditingPlan: Sendable {
       budget: .init(maximumBytes: segment.mask.storage.count))
     return try MedicalBinarySegment(identifier: segment.identifier, reference: segment.reference,
       source: source, mask: mask, coverage: coverage, provenanceIdentity: provenance,
-      maximumValidationBytes: validationBytes)
+      maximumValidationBytes: validationBytes, role: segment.role)
   }
 }

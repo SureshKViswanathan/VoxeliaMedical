@@ -97,6 +97,6 @@ public struct MedicalSegmentationPlaneCopyPlan: Sendable {
     try Task.checkCancellation()
     return try MedicalBinarySegment(identifier: segment.identifier, reference: segment.reference,
       source: source, mask: membership, coverage: coverage, provenanceIdentity: provenance,
-      maximumValidationBytes: validationBytes)
+      maximumValidationBytes: validationBytes, role: segment.role)
   }
 }

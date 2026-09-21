@@ -74,6 +74,13 @@ public enum MedicalSegmentMembership: String, Hashable, Sendable {
   case outsideSource, unassessed, excluded, included
 }
 
+/// Explicit producer-supplied meaning, independent of positive membership and
+/// assessment. It does not select visibility or establish a clinical finding.
+public enum MedicalSegmentRole: String, Hashable, Sendable {
+  case region
+  case background
+}
+
 /// One binary segment, admitted on the exact original source grid. Overlapping
 /// segments remain independent. Empty segments are valid, and no categorical
 /// number is implicitly background. Scalar samples and gradients remain intact.
@@ -84,6 +91,7 @@ public struct MedicalBinarySegment: Sendable {
   public let mask: BinaryVoxelMask
   public let coverage: MedicalSegmentationCoverage
   public let provenanceIdentity: VoxeliaOpaqueIdentity
+  public let role: MedicalSegmentRole
   public let contentIdentity: VoxeliaDigest
   public let assessedVoxelCount: Int
   /// Logical packed payload retained by this segment. Shared buffers are counted
@@ -96,7 +104,8 @@ public struct MedicalBinarySegment: Sendable {
   /// The producer remains responsible for budgeting input masks before allocation.
   public init(identifier: MedicalSemanticIdentifier, reference: MedicalSegmentationReference,
     source: MedicalReformatSource, mask: BinaryVoxelMask, coverage: MedicalSegmentationCoverage,
-    provenanceIdentity: VoxeliaOpaqueIdentity, maximumValidationBytes: Int) throws {
+    provenanceIdentity: VoxeliaOpaqueIdentity, maximumValidationBytes: Int,
+    role: MedicalSegmentRole = .region) throws {
     try Task.checkCancellation()
     guard maximumValidationBytes >= 0 else { throw MedicalSegmentationRefusal.invalidLimits }
     try reference.validate(.init(source: source))
@@ -126,11 +135,16 @@ public struct MedicalBinarySegment: Sendable {
     self.mask = mask
     self.coverage = coverage
     self.provenanceIdentity = provenanceIdentity
+    self.role = role
     assessedVoxelCount = assessed
     retainedMaskBytes = retained
     membershipSampler = try BinaryVoxelMaskSampler(mask: mask)
     self.coverageSampler = coverageSampler
-    var encoder = CanonicalDigestEncoder(domain: try VoxeliaDigestDomain("voxelia.medical.binary-segment.v1"))
+    // Default region identity remains byte-for-byte compatible with prior
+    // documents. Explicit background has a separate semantic domain.
+    let domain = role == .region ? "voxelia.medical.binary-segment.v1"
+      : "voxelia.medical.background-segment.v1"
+    var encoder = CanonicalDigestEncoder(domain: try VoxeliaDigestDomain(domain))
     encoder.append(identifier.rawValue)
     reference.append(to: &encoder)
     encoder.append(mask.fieldIdentity)

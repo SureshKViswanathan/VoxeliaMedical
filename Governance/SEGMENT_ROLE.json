@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseCommit": "a732195f406bffa995b3615679bcef64abf44ce9",
+  "explicitSegmentRole": true,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalSegmentation.swift": "3aa82b9f78ad3a6db4a0beded605736a619c11d39c40d00d6ec04eb3adffbbbf",
+    "Sources/VoxeliaMedical/MedicalSegmentationEditingPlan.swift": "c796dd1569fdcf50ab0f392a9e7055dcb00b9d6181b068f264e50ceb98bc0ab4",
+    "Sources/VoxeliaMedical/MedicalSegmentationPlaneCopyPlan.swift": "86f9b06f02a69a5e2bb196dedc58c287074b787426e5284b8e0dc2f454826e06",
+    "Tests/VoxeliaMedicalTests/MedicalSegmentRoleTests.swift": "da5a4ad86d55df7aab3b96085274addc2591252640b19fc751f250201a744315"
+  }
+}

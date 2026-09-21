@@ -393,6 +393,14 @@
       "copiedCode": false,
       "rationale": "Reuse original-source binding, immutable provenance, retained/peak payload admission and subset validation. Preserve unknown versus excluded by copying explicit assessment separately. Host retains target selection and transaction/review policy.",
       "tests": "Synthetic positive, excluded and unknown propagation; aggregate two-mask work and subset scratch; original preservation; source/limit refusals; attribution/cancellation. Five focused tests, three checker tests, exact predecessor replay, full 211-test owner verification and macOS/iOS device+iOS simulator/tvOS/visionOS builds passed. No release qualification."
+    },
+    {
+      "id": "explicit-segment-role",
+      "source": "MedicalBinarySegment, editing and plane-copy plans at a732195f406bffa995b3615679bcef64abf44ce9",
+      "disposition": "Explicit region/background semantics using existing source-bound mask admission",
+      "copiedCode": false,
+      "rationale": "Retain default region identities, bind explicit background with a distinct content domain, preserve role in existing editing/copy paths. No pixel algorithm or display default added.",
+      "tests": "Role identity, unchanged membership/assessment, default compatibility and edit/copy preservation; verification in progress."
     }
   ]
 }

@@ -1103,3 +1103,15 @@ Preserve historical sources/tests/checkers and other dependency edges; append
 conceptual reuse, independent synthetic tests and exact-predecessor verification.
 Complete Medical owner/platform gates before downstream adoption. No broader SEG
 profile, clinical, performance or release qualification follows.
+
+## Segmentation completion explicit segment role
+
+The full coordinated-owner goal authorizes an additive role contract from
+a732195f406bffa995b3615679bcef64abf44ce9. Ingress may explicitly designate a
+segment as background; never infer that designation from an identifier or mask.
+Bind the role to content identity and preserve it through editing/plane copying.
+Keep default region identities and existing source/coverage validation unchanged.
+No parser, format tag, visibility policy or new Core algorithm belongs here.
+Append reuse evidence and an exact-predecessor successor checker; finish all
+owner/platform gates before publication or app adoption. This is not clinical
+or complete segmentation qualification.
