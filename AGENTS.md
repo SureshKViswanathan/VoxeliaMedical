@@ -1115,3 +1115,15 @@ No parser, format tag, visibility policy or new Core algorithm belongs here.
 Append reuse evidence and an exact-predecessor successor checker; finish all
 owner/platform gates before publication or app adoption. This is not clinical
 or complete segmentation qualification.
+
+## Segmentation completion exact fractional semantics
+
+The coordinated-owner full goal authorizes additive fractional semantics from
+aadfaf3608e87e48192722362dae0e9391ce7c1a on the unchanged Core dependency.
+Preserve exact numerator/maximum, probability versus occupancy, source/space/full
+convention and independent assessment. Reuse Core sampling and bounded statistics
+for validation; add no voxel loops, threshold defaults, parser, renderer or host
+state. Preserve existing sources/tests/pins and historical evidence. Append reuse
+and successor governance with exact-predecessor replay, and complete owner/platform
+verification before publication or adoption. Value-aware display, analysis, edits,
+export and product qualification remain required by the full goal.

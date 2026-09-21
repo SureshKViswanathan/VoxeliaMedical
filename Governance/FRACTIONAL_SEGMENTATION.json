@@ -1,0 +1,15 @@
+{
+  "baseCommit": "aadfaf3608e87e48192722362dae0e9391ce7c1a",
+  "exactFractionalSemantics": true,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalFractionalSegmentation.swift": "69049aef945717e28320a10083a0a3ea182c94b709572b58d2796f09e69912d2",
+    "Sources/VoxeliaMedical/MedicalFractionalReferencePlanePlan.swift": "783a07461a2524933a1c0c64cab7bb1055f3525b277798f90708af18ef89f9b4",
+    "Tests/VoxeliaMedicalTests/MedicalFractionalSegmentationTests.swift": "477d6875d7b19909c1d35800eb08e2acb6996bc1f3dec3fb1fcfb05169e60726",
+    "Tests/Probes/FractionalReferencePlane/Package.swift": "dcac4e4053dd1c686923695843fc475224a44cac4712e4d480726a3e00f4e007",
+    "Tests/Probes/FractionalReferencePlane/Package.resolved": "48b87170c70a9c90a0fe09415c9ac8e030c721b9370d75ab13e828a22d428e58",
+    "Tests/Probes/FractionalReferencePlane/Sources/FractionalReferencePlaneProbe/main.swift": "98e241cd611d253aeed2952e1ebd9078b3dd9036930a86b5505928d15342cdf8"
+  }
+}

@@ -401,6 +401,14 @@
       "copiedCode": false,
       "rationale": "Retain default region identities, bind explicit background with a distinct content domain, preserve role in existing editing/copy paths. No pixel algorithm or display default added.",
       "tests": "Role identity, unchanged membership/assessment, default compatibility and edit/copy preservation; verification in progress."
+    },
+    {
+      "id": "exact-fractional-segment",
+      "source": "MedicalSegmentationReference and coverage at aadfaf3608e87e48192722362dae0e9391ce7c1a; Core NativeScalarVolume, ScalarVolumeStatistics and ScalarVolumeSampler at 684875bd08ee6b43293428e710f3016eeb551a73",
+      "disposition": "Exact source-bound unsigned numerator semantics with independent assessment",
+      "copiedCode": false,
+      "rationale": "Reuse source/space/convention admission and immutable Core storage. Core performs range scanning and nearest selection. Medical binds maximum and probability/occupancy meaning without binary conversion, voxel loops, parsing or rendering.",
+      "tests": "Six synthetic fractional tests cover exact values, assessment, source/refusal, identity, budgets, cancellation and bounded overlapping sets. Four governance mutation tests, exact predecessor replay and make verify passed with 220 tests on 2026-09-21. ARM64 macOS15, iOS18 device/simulator, tvOS18 and visionOS2 target builds passed. No product adoption or clinical qualification claim."
     }
   ]
 }
