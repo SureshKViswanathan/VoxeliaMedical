@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseCommit": "f9c38f5cff8281bd271525fa7194c5d9e3abfeeb",
+  "verifiedCoreCommit": "0b01337ed862810216f34de42572b24577314532",
+  "coreOwnsRendering": true,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "verification": {
+    "lintAndExactPredecessorConformance": "passed",
+    "initialOwnerRun": "failed build/test: default compiler could not locate Testing",
+    "firstRepair": "failed build/test: mixed Swift6.3.2/6.2.3 module cache",
+    "isolatedRepair": "passed: explicit Xcode26.2 Swift6.2.3, isolated .build/mixed-owner-xcode26.2, swift build --build-tests and swift test",
+    "testCount": 232,
+    "suiteCount": 39,
+    "platformBuilds": ["macos15-arm64", "ios18-arm64", "ios18-arm64-simulator", "tvos18-arm64", "visionos2-arm64"],
+    "failureLog": "/tmp/mpr-seg-medical-mixed-owner-verify.log",
+    "repairLog": "/tmp/mpr-seg-medical-mixed-isolated-build-test.log"
+  },
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalMixedSegmentationDisplayPlan.swift": "580c156f3704bbf0c1840f1877170710a31020af6609cfe32aa4948b6a7d96cb",
+    "Tests/VoxeliaMedicalTests/MedicalMixedSegmentationDisplayTests.swift": "29af8b8269d48f7d82b4a3a7483ff0849172294de4b7dff2492013792918c768"
+  }
+}

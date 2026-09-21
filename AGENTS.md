@@ -1140,3 +1140,16 @@ historical implementations/tests/checkers. Core pin adoption requires its comple
 owner verification and publication; this draft may be prepared before adoption but
 must not claim compilation or qualification against the old Core dependency.
 Append reuse/successor checks and complete owner/platform gates before publication.
+
+## Segmentation completion mixed categorical/fractional display
+
+The coordinated-owner goal permits an additive successor from
+f9c38f5cff8281bd271525fa7194c5d9e3abfeeb binding both representations to the same
+original reference and explicit appearance order. Preserve separate binary
+assessment and fractional meaning/maximum, reject identifier ambiguity and
+implicit fractional visibility, and admit aggregate retained payload. Core owns
+all sampling/composition and resource accounting. Reuse existing display plans;
+add no voxel conversion, renderer, product state or fallback. Drafting against
+the unpublished Core order contract creates no adoption or compilation claim.
+Adopt only fully verified/published Core, then complete successor governance,
+exact-predecessor replay and Medical owner/platform checks before publication.
