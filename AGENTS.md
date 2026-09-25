@@ -1222,3 +1222,16 @@ point capacity and cancellation before publication. Preserve all prior sources,
 tests and checkers; append reuse and exact-predecessor governance and complete
 owner/platform gates before downstream adoption. Product retains gesture,
 preview, transaction, history and persistence ownership. No release claim.
+
+
+## Native 2D original-frame mask and contour editing
+
+The native tool-parity request authorizes an additive successor from
+d316da302f0f330e705279c9cd5fa9abf96b2492 using the independently verified Core
+planar editing candidate. Medical binds exact frame/geometry, dimensions,
+calibration, image bounds and closed topology. Core owns membership, arithmetic
+and local deformation. Original-frame masks remain distinct from contours and
+volume segmentation; missing metric evidence stays unavailable. Preserve all
+prior sources, tests, graph edges and checkers apart from the exact Core pin.
+Append reuse, successor and exact-predecessor checks; complete owner/platform
+verification before app adoption. No clinical, release or full-workflow claim.

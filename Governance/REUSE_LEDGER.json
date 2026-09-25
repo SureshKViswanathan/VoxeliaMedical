@@ -473,6 +473,14 @@
       "copiedCode": false,
       "rationale": "No metric is inferred or required for graphical intent. Medical validates all source and geometry identities, bounds, count admission and cancellation; results are all-or-none without clamping. No sampling, renderer, gesture, history or persistence owner.",
       "tests": "Four focused synthetic tests passed: offset/identity and anisotropic length preservation, absent calibration, source/geometry/bound refusal, capacity and cancellation. Full make verify passed with 259 tests in 45 suites, successor mutations and exact-predecessor replay. ARM64 macOS build/test and iOS 18 device/simulator, tvOS 18 and visionOS 2 target builds passed with warnings-as-errors. No product, clinical or release qualification claim."
+    },
+    {
+      "id": "image-frame-editing",
+      "source": "Medical d316da302f0f330e705279c9cd5fa9abf96b2492 and verified Core 4f37b72ff5c6aec697003653e44cf2e026ccc475",
+      "disposition": "Bind exact planar membership and contour editing to original source geometry",
+      "copiedCode": false,
+      "rationale": "Core owns rasterization, packed edits and compact-support displacement. Medical validates original frame, dimensions, calibration identity, bounds and closed topology. The mask remains distinct from a contour and volume segmentation; existing frame regions supply counted-cell area and statistics. No sampler, parser, renderer, gesture or history owner is added.",
+      "tests": "Full make verify passed: lint, exact-predecessor conformance, build and 264 tests in 46 suites. Five focused editing tests cover membership/area, calibration and source refusals, transformed/offscreen controls, topology/bounds and cancellation. Warnings-as-errors VoxeliaMedical builds passed for iOS, iOS Simulator, tvOS and visionOS; macOS owner build passed. Downstream adoption pending."
     }
   ]
 }
