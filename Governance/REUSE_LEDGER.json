@@ -441,6 +441,14 @@
       "copiedCode": false,
       "rationale": "Core coordinate assignments are temporary geometric intent, never thresholded fractional samples. Medical validates source/prescription/depth and assessment for every numerator including zero, and admits simultaneous coordinate and output arrays. No new voxel algorithm, renderer or host state.",
       "tests": "Four focused test methods passed against the unchanged verified Core pin, both meanings parameterized; exact zero/nonzero, unchanged parent, assessment/range/storage/projection/source/point/work refusals and cancellation. Four checker mutation groups and make verify passed including exact-predecessor replay and 242 tests. Five required ARM64 Apple destination builds passed. No product or clinical qualification claim."
+    },
+    {
+      "id": "continuous-image-frame",
+      "source": "MedicalImageFramePlan and MedicalPlanePresentation at b3412ab648650e35012f169029977ffc556c375a; verified Core de85468e1436d4521af70b1b4916bb239fe05bb4",
+      "disposition": "Delegate continuous display geometry and row sampling while retaining original frame applicability",
+      "copiedCode": false,
+      "rationale": "Core owns rotation, inverse projection and nonorthogonal sampling rows. Medical binds immutable source geometry and interpreted value pipeline, reuses presentation admission, and preserves zero-transform identities. Display aspect grants no metric or patient calibration.",
+      "tests": "Four focused synthetic tests cover affine sampling, source refusal, zero-transform identity, integral presentation restrictions and physical-spacing-bound anatomical labels. Full make verify passed with 246 tests in 42 suites, owner lint and exact predecessor replay. ARM64 macOS 15 build/test plus iOS 18 device/simulator, tvOS 18 and visionOS 2 target builds passed. Exact Core dependency is a verified local candidate, not published. No product or clinical qualification claim."
     }
   ]
 }

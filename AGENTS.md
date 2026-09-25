@@ -1177,3 +1177,13 @@ zero must not expand assessment. Admit simultaneous coordinate/value intent arra
 No fractional threshold, new voxel algorithm, UI gesture/history or storage mutation
 belongs in this plan. Preserve historical sources/tests and append reuse, successor
 seals, exact-predecessor replay and all owner/platform gates before publication/adoption.
+
+## Native 2D continuous frame candidate (2026-09-25)
+
+The user's native 2D tool-parity request authorizes preparation of a source-bound
+continuous frame viewport/plan over the isolated Core continuous viewport candidate.
+Start from b3412ab648650e35012f169029977ffc556c375a. Preserve existing frame behavior
+and share MedicalPlanePresentation's applicability checks. Core owns every transform,
+sampling and rendering operation. Keep scalar, metric and patient evidence distinct.
+Full Core verification, exact dependency governance and Medical verification remain
+required before downstream adoption. No product release or clinical claim is made.
