@@ -449,6 +449,14 @@
       "copiedCode": false,
       "rationale": "Core owns rotation, inverse projection and nonorthogonal sampling rows. Medical binds immutable source geometry and interpreted value pipeline, reuses presentation admission, and preserves zero-transform identities. Display aspect grants no metric or patient calibration.",
       "tests": "Four focused synthetic tests cover affine sampling, source refusal, zero-transform identity, integral presentation restrictions and physical-spacing-bound anatomical labels. Full make verify passed with 246 tests in 42 suites, owner lint and exact predecessor replay. ARM64 macOS 15 build/test plus iOS 18 device/simulator, tvOS 18 and visionOS 2 target builds passed. Exact Core dependency is a verified local candidate, not published. No product or clinical qualification claim."
+    },
+    {
+      "id": "image-frame-path-measurements",
+      "source": "MedicalImageFrameGeometry at 4ec581b7c535edfa22b17035f02d8e142146619c; Core Polyline3D and vector angles at de85468e1436d4521af70b1b4916bb239fe05bb4; OneAnnotate open path and acute Cobb contracts reviewed as semantic provenance only",
+      "disposition": "Preserve calibrated source authority and delegate geometric computation to Core",
+      "copiedCode": false,
+      "rationale": "Medical validates each location, spacing, bounds and explicit total uncertainty. Core sums the open path and computes vector angles. Medical selects the acute unoriented endplate interpretation. No legacy pixel math, inferred calibration, uncertainty propagation, parser or renderer.",
+      "tests": "Four new methods plus twelve historical frame tests passed, including anisotropy, reversed/parallel/perpendicular endplates, source refusal, missing calibration, duplicate points, limits, uncertainty and cancellation of both measurements. Full make verify passed with 250 tests in 43 suites, source-bound successor mutation checks and exact predecessor replay. ARM64 macOS 15 build/test and iOS 18 device/simulator, tvOS 18 and visionOS 2 target builds passed. No app adoption, clinical or release qualification claim."
     }
   ]
 }

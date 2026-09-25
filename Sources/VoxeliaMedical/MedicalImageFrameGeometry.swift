@@ -231,3 +231,44 @@ extension MedicalImageFrameGeometry {
       sourceFrameIdentity: sourceFrameIdentity)
   }
 }
+
+extension MedicalImageFrameGeometry {
+  /// Open calibrated path length. The caller provides total length uncertainty;
+  /// no independence or correlation model is inferred for shared vertices.
+  public func polylineLength(through points: [MedicalImageFrameLocation], maximumPointCount: Int,
+    standardUncertaintyMM: Double) throws -> MedicalImagePlaneMeasurement {
+    try Task.checkCancellation()
+    guard maximumPointCount >= 2 else { throw SpatialPathRefusal.invalidLimit }
+    guard points.count >= 2 else { throw SpatialPathRefusal.insufficientPoints }
+    guard points.count <= maximumPointCount else { throw SpatialPathRefusal.pointLimitExceeded }
+    guard let pixelSpacing else { throw MedicalImageFrameRefusal.metricGeometryUnavailable }
+    let metric = try points.enumerated().map { index, point in
+      if index.isMultiple(of: 128) { try Task.checkCancellation() }
+      try validate(point)
+      return try metricPoint(point.pixel)
+    }
+    let path = try Polyline3D(points: metric, maximumPointCount: maximumPointCount)
+    let result = try MedicalMeasurement(value: path.length,
+      standardUncertainty: standardUncertaintyMM, unit: .millimeter)
+    return MedicalImagePlaneMeasurement(measurement: result, calibration: pixelSpacing.calibration,
+      sourceFrameIdentity: sourceFrameIdentity)
+  }
+
+  /// The acute, endpoint-order-independent angle between two endplate lines.
+  /// Core evaluates the vector angle; Medical selects its unoriented clinical
+  /// interpretation and applies the caller's explicit angular uncertainty.
+  public func cobbAngle(firstStart: MedicalImageFrameLocation, firstEnd: MedicalImageFrameLocation,
+    secondStart: MedicalImageFrameLocation, secondEnd: MedicalImageFrameLocation,
+    standardUncertaintyDegrees: Double) throws -> MedicalImagePlaneMeasurement {
+    try Task.checkCancellation()
+    for point in [firstStart, firstEnd, secondStart, secondEnd] { try validate(point) }
+    guard let pixelSpacing else { throw MedicalImageFrameRefusal.metricGeometryUnavailable }
+    let first = try metricPoint(firstStart.pixel).displacement(to: metricPoint(firstEnd.pixel))
+    let second = try metricPoint(secondStart.pixel).displacement(to: metricPoint(secondEnd.pixel))
+    let degrees = try first.angleRadians(to: second) * (180 / Double.pi)
+    let result = try MedicalMeasurement(value: min(degrees, 180 - degrees),
+      standardUncertainty: standardUncertaintyDegrees, unit: .degree)
+    return MedicalImagePlaneMeasurement(measurement: result, calibration: pixelSpacing.calibration,
+      sourceFrameIdentity: sourceFrameIdentity)
+  }
+}

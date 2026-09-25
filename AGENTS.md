@@ -1187,3 +1187,13 @@ and share MedicalPlanePresentation's applicability checks. Core owns every trans
 sampling and rendering operation. Keep scalar, metric and patient evidence distinct.
 Full Core verification, exact dependency governance and Medical verification remain
 required before downstream adoption. No product release or clinical claim is made.
+
+## Native 2D multi-point measurement candidate
+
+The same native tool-parity request authorizes source-bound open-polyline length
+and acute, endpoint-order-independent Cobb angle contracts from verified local
+candidate 4ec581b7c535edfa22b17035f02d8e142146619c. Reuse Core Polyline3D and vector
+angles; Medical owns calibration, source applicability, units and explicit total
+uncertainty. No image sampling, parser, renderer or app history belongs here.
+Preserve prior behavior and add bounded successor governance, synthetic tests
+and owner/platform verification before downstream dependency adoption.
