@@ -272,3 +272,78 @@ extension MedicalImageFrameGeometry {
       sourceFrameIdentity: sourceFrameIdentity)
   }
 }
+
+
+extension MedicalImageFrameGeometry {
+  /// Primary is acute and endpoint-order independent; reflex is 360 minus that
+  /// primary value. Both carry the caller's explicit angular uncertainty.
+  public func dynamicAngle(firstStart: MedicalImageFrameLocation, firstEnd: MedicalImageFrameLocation,
+    secondStart: MedicalImageFrameLocation, secondEnd: MedicalImageFrameLocation,
+    standardUncertaintyDegrees: Double) throws -> MedicalImageFrameDynamicAngle {
+    let primary = try cobbAngle(firstStart: firstStart, firstEnd: firstEnd,
+      secondStart: secondStart, secondEnd: secondEnd, standardUncertaintyDegrees: standardUncertaintyDegrees)
+    let reflex = try MedicalMeasurement(value: 360 - primary.measurement.value,
+      standardUncertainty: standardUncertaintyDegrees, unit: .degree)
+    return MedicalImageFrameDynamicAngle(primary: primary,
+      reflex: .init(measurement: reflex, calibration: primary.calibration, sourceFrameIdentity: sourceFrameIdentity))
+  }
+
+  /// Four ordered corners of a simple quadrilateral. Core validates the outline
+  /// and interpolates edge midpoints. Spacing is not required for a guide.
+  public func axisGuide(corners: [MedicalImageFrameLocation]) throws -> MedicalImageFrameAxisGuide {
+    try Task.checkCancellation()
+    guard corners.count == 4 else { throw SpatialClippingError.invalidPolygon }
+    for point in corners { try validate(point) }
+    _ = try SimplePolygon2D(vertices: corners.map(\.pixel), maximumVertexCount: 4, boundaryTolerance: 0)
+    func midpoint(_ first: Int, _ second: Int) throws -> MedicalImageFrameLocation {
+      let points = try [corners[first], corners[second]].map {
+        try FinitePoint3D(x: $0.pixel.x, y: $0.pixel.y, z: 0)
+      }
+      let stations = try Polyline3D(points: points, maximumPointCount: 2)
+        .stations(count: 3, maximumStationCount: 3)
+      return try location(at: .init(x: stations[1].point.x, y: stations[1].point.y))
+    }
+    return try MedicalImageFrameAxisGuide(firstStart: midpoint(0, 1), firstEnd: midpoint(2, 3),
+      secondStart: midpoint(0, 3), secondEnd: midpoint(1, 2))
+  }
+
+  /// Four independent controls: baseline A start/end and arm B/C endpoints.
+  /// Project in physical space using Core's plane-coordinate mapping, never in
+  /// display pixels. Feet are derived on the infinite baseline, without clamping.
+  /// Each returned length uses the caller's explicit total standard uncertainty.
+  public func perpendicularLines(mainStart: MedicalImageFrameLocation, mainEnd: MedicalImageFrameLocation,
+    firstArmEnd: MedicalImageFrameLocation, secondArmEnd: MedicalImageFrameLocation,
+    standardUncertaintyMM: Double) throws -> MedicalImageFramePerpendicularLines {
+    try Task.checkCancellation()
+    for point in [mainStart, mainEnd, firstArmEnd, secondArmEnd] { try validate(point) }
+    guard let spacing = pixelSpacing else { throw MedicalImageFrameRefusal.metricGeometryUnavailable }
+    guard spacing.rowMillimetres > 0, spacing.columnMillimetres > 0 else {
+      throw MedicalImageFrameRefusal.singletonExtentUnknown
+    }
+    let start = try metricPoint(mainStart.pixel), end = try metricPoint(mainEnd.pixel)
+    let first = try metricPoint(firstArmEnd.pixel), second = try metricPoint(secondArmEnd.pixel)
+    let direction = try start.displacement(to: end).normalized()
+    let normal = try UnitVector3D(x: 0, y: 0, z: 1)
+    let frame = try CartesianFrame3D(origin: start, xAxis: direction,
+      yAxis: normal.vector.cross(direction.vector).normalized(), zAxis: normal)
+    let baseline = try ScalarPlaneProjection(grid: .init(frame: frame,
+      columns: 1, rows: 1, columnSpacing: 1, rowSpacing: 1))
+    func foot(_ point: FinitePoint3D) throws -> FinitePoint3D {
+      let coordinate = try baseline.planePosition(of: point).pixel.x
+      return try baseline.worldPosition(at: .init(x: coordinate, y: 0))
+    }
+    func length(_ first: FinitePoint3D, _ second: FinitePoint3D) throws -> MedicalImagePlaneMeasurement {
+      let value = try first.displacement(to: second).magnitude()
+      return try .init(measurement: .init(value: value, standardUncertainty: standardUncertaintyMM, unit: .millimeter),
+        calibration: spacing.calibration, sourceFrameIdentity: sourceFrameIdentity)
+    }
+    func pixel(_ point: FinitePoint3D) throws -> FinitePoint2D {
+      try .init(x: point.x / spacing.columnMillimetres, y: point.y / spacing.rowMillimetres)
+    }
+    let firstFoot = try foot(first), secondFoot = try foot(second)
+    return try MedicalImageFramePerpendicularLines(sourceFrameIdentity: sourceFrameIdentity,
+      geometryIdentity: contentIdentity, firstFoot: pixel(firstFoot), secondFoot: pixel(secondFoot),
+      mainLine: length(start, end), firstArm: length(firstFoot, first), secondArm: length(secondFoot, second),
+      betweenFeet: length(firstFoot, secondFoot))
+  }
+}

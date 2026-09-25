@@ -457,6 +457,14 @@
       "copiedCode": false,
       "rationale": "Medical validates each location, spacing, bounds and explicit total uncertainty. Core sums the open path and computes vector angles. Medical selects the acute unoriented endplate interpretation. No legacy pixel math, inferred calibration, uncertainty propagation, parser or renderer.",
       "tests": "Four new methods plus twelve historical frame tests passed, including anisotropy, reversed/parallel/perpendicular endplates, source refusal, missing calibration, duplicate points, limits, uncertainty and cancellation of both measurements. Full make verify passed with 250 tests in 43 suites, source-bound successor mutation checks and exact predecessor replay. ARM64 macOS 15 build/test and iOS 18 device/simulator, tvOS 18 and visionOS 2 target builds passed. No app adoption, clinical or release qualification claim."
+    },
+    {
+      "id": "image-frame-specialty",
+      "source": "Medical e7d293efc0694e4fec3897f873a3be492db851e9 and unchanged verified Core de85468e1436d4521af70b1b4916bb239fe05bb4; OneAnnotate specialty definitions reviewed for semantic provenance only",
+      "disposition": "Bind specialty meaning to calibrated source geometry using existing Core construction APIs",
+      "copiedCode": false,
+      "rationale": "Reuse Cobb authority for acute/reflex interpretation, Core SimplePolygon2D and Polyline3D stations for axis guides, and Core plane-coordinate projection for physically perpendicular TA-GT arms. No copied legacy pixel geometry, sampling, parser, renderer or product state.",
+      "tests": "Nine focused methods passed across specialty/path suites, including anisotropy, four readouts, axis validity, source/metric/degenerate refusal, uncertainty, off-image derived coordinates and cancellation. Full make verify passed: 255 tests in 44 suites, owner lint, successor mutation checks and exact predecessor replay. ARM64 macOS 15 build/test plus iOS 18 device/simulator, tvOS 18 and visionOS 2 builds passed. No app adoption, clinical or release claim."
     }
   ]
 }

@@ -1197,3 +1197,15 @@ angles; Medical owns calibration, source applicability, units and explicit total
 uncertainty. No image sampling, parser, renderer or app history belongs here.
 Preserve prior behavior and add bounded successor governance, synthetic tests
 and owner/platform verification before downstream dependency adoption.
+
+
+## Native 2D specialty construction candidate
+
+The existing native tool-parity authorization permits an additive successor from
+e7d293efc0694e4fec3897f873a3be492db851e9 for Dynamic Angle, quadrilateral Axis Guide
+and TA-GT perpendicular-arm readouts. Preserve the unchanged verified Core pin.
+Delegate polygon validity, interpolation and plane projection to existing Core
+APIs. Medical owns source/calibration applicability and the interpretation of the
+four distances and acute/reflex values. Axis guides invent no scalar quantity;
+derived off-image feet grant no sampling authority. Preserve predecessors and
+complete successor, synthetic and owner/platform checks before downstream adoption.
