@@ -1209,3 +1209,16 @@ APIs. Medical owns source/calibration applicability and the interpretation of th
 four distances and acute/reflex values. Axis guides invent no scalar quantity;
 derived off-image feet grant no sampling authority. Preserve predecessors and
 complete successor, synthetic and owner/platform checks before downstream adoption.
+
+
+## Native 2D source-bound object translation candidate
+
+The existing native tool-parity request permits an additive successor from
+7c6432af22f9be45b173c3bf70d5993e776f11fb on the unchanged verified Core pin.
+Core owns displacement and point addition. Medical admits authored controls and
+pointer anchors from one original frame and geometry, validates complete bounds
+without clamping, and requires no metric evidence for graphical intent. Admit
+point capacity and cancellation before publication. Preserve all prior sources,
+tests and checkers; append reuse and exact-predecessor governance and complete
+owner/platform gates before downstream adoption. Product retains gesture,
+preview, transaction, history and persistence ownership. No release claim.
