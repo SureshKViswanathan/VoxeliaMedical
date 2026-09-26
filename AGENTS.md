@@ -1271,3 +1271,12 @@ rectangle query. No inference of metric evidence, parser, UI geometry math or
 sampling authority. Preserve prior source/tests/governance; only exact Core pin
 changes in the graph. Append reuse and exact-predecessor verification. Complete
 owner/platform gates before app adoption; no release or clinical claim.
+
+## Native 2D projected region successor
+
+The active tool-parity goal authorizes this additive successor from 0a71693fd5c18884661e34f9bfc3f752df30400d
+adopting verified Core c6b9ff9db8f22cc2840e3648f68bb24d133f6688. Medical binds existing plane regions to
+exact original frame and geometry before generic primitive projection and query.
+Core owns geometry; product owns gestures, UI placement and history. Preserve
+prior sources/tests/governance; append reuse and exact-predecessor checks. Complete
+owner and platform gates before app adoption. No clinical or release claim.
