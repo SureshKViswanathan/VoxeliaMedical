@@ -1,0 +1,16 @@
+{
+  "baseCommit": "5a198c3822eb42d2a7cfa526caeae26b23a73c75",
+  "verifiedCoreCommit": "4f37b72ff5c6aec697003653e44cf2e026ccc475",
+  "preservesExistingDistance": true,
+  "retainsExplicitTotalUncertainty": true,
+  "strictMemorySafetyAnnotationOnly": true,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalImageFrameDistanceUncertainty.swift": "aeae1c58a1d3812d3699ba27cc7113ccb695f35661127fe2829352c1d39f2132",
+    "Tests/VoxeliaMedicalTests/MedicalImageFrameDistanceUncertaintyTests.swift": "5198c496919276ffb695b803c145839a7e21a72b4c7846f7acaebeb85ba47a06",
+    "Tests/VoxeliaMedicalTests/MedicalFractionalBrushTests.swift": "0bee8fd864095b8a25b0497043423ef3e4f63be4bb462e57981ad8fe545f7147",
+    "Tests/VoxeliaMedicalTests/MedicalFractionalEditingTests.swift": "65600bd8aead97ce0e4c1070edebbbdaa8fae62e4be66c6064291e78a731e603"
+  },
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false
+}

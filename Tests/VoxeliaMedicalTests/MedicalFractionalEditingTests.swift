@@ -74,7 +74,7 @@ struct MedicalFractionalEditingTests {
   func cancellation() async throws {
     let (source, segment) = try fixture(.occupancy)
     let task = Task {
-      withUnsafeCurrentTask { $0?.cancel() }
+      unsafe withUnsafeCurrentTask { unsafe $0?.cancel() }
       return try plan(source, segment, [])
     }
     await #expect(throws: CancellationError.self) { try await task.value }
@@ -125,7 +125,7 @@ struct MedicalFractionalEditingTests {
     }
     let prepared = try copyPlan(source, segment, from: 0, to: [1])
     let task = Task {
-      withUnsafeCurrentTask { $0?.cancel() }
+      unsafe withUnsafeCurrentTask { unsafe $0?.cancel() }
       return try prepared.execute()
     }
     await #expect(throws: CancellationError.self) { try await task.value }

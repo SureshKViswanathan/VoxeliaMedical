@@ -1235,3 +1235,17 @@ volume segmentation; missing metric evidence stays unavailable. Preserve all
 prior sources, tests, graph edges and checkers apart from the exact Core pin.
 Append reuse, successor and exact-predecessor checks; complete owner/platform
 verification before app adoption. No clinical, release or full-workflow claim.
+
+
+## Native 2D explicit total-distance uncertainty
+
+The native tool-parity goal authorizes an additive distance overload from
+5a198c3822eb42d2a7cfa526caeae26b23a73c75 on the unchanged verified Core pin.
+Retain explicit total standard uncertainty for coincident as well as separated
+endpoints, without inferring independent endpoint uncertainty or substituting a
+polyline. Reuse the existing source/geometry/calibration-bound distance method.
+Preserve all historical production APIs and tests except exact explicit `unsafe`
+annotations in the two existing fractional cancellation test files required by
+the current strict-memory-safety compiler. Seal those bounded repairs. Append
+reuse and exact-predecessor governance and complete owner/platform gates before
+downstream adoption. No parser, UI, persistence, release or clinical claim.

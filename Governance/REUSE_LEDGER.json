@@ -481,6 +481,14 @@
       "copiedCode": false,
       "rationale": "Core owns rasterization, packed edits and compact-support displacement. Medical validates original frame, dimensions, calibration identity, bounds and closed topology. The mask remains distinct from a contour and volume segmentation; existing frame regions supply counted-cell area and statistics. No sampler, parser, renderer, gesture or history owner is added.",
       "tests": "Full make verify passed: lint, exact-predecessor conformance, build and 264 tests in 46 suites. Five focused editing tests cover membership/area, calibration and source refusals, transformed/offscreen controls, topology/bounds and cancellation. Warnings-as-errors VoxeliaMedical builds passed for iOS, iOS Simulator, tvOS and visionOS; macOS owner build passed. Downstream adoption pending."
+    },
+    {
+      "id": "image-frame-total-distance-uncertainty",
+      "source": "Medical 5a198c3822eb42d2a7cfa526caeae26b23a73c75; unchanged verified Core 4f37b72ff5c6aec697003653e44cf2e026ccc475",
+      "disposition": "Reuse source-bound distance and canonical Medical uncertainty validation",
+      "copiedCode": false,
+      "rationale": "The existing distance owner already admits coincident endpoints and validates source, geometry, bounds and calibration. The additive overload retains caller-supplied total uncertainty without an endpoint independence assumption. Core arithmetic is unchanged. No DICOM, workflow or UI logic is introduced. Two historical cancellation test files receive explicit unsafe annotations only.",
+      "tests": "Independent synthetic witnesses cover 3-4-5 anisotropy, endpoint reversal, calibration provenance, zero length with finite extreme uncertainty, invalid uncertainty, source/geometry mismatch, absent calibration, cancellation and unchanged coordinate-uncertainty behavior. Full owner and Apple platform gates are required before adoption."
     }
   ]
 }
