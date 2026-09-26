@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseCommit": "fb00ae71836c7bd0ac8ecee0e9895b4f0e99771c",
+  "verifiedCoreCommit": "9338e19a675444c23a21c572905fcfa4d0ed5c43",
+  "coreOwnsMembershipTranslation": true,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "verification": "Full Medical owner verify passed: lint, exact-predecessor conformance, build, 272 tests/48 suites. Four focused mask translation tests and four successor mutation tests passed. Warnings-as-errors VoxeliaMedical builds passed for iOS18 device/simulator, tvOS18 and visionOS2. Source binding, exact membership, counted-cell calibration, refusal limits and cancellation verified. App adoption and clinical/release qualification remain unclaimed.",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalImageFrameMask+Translation.swift": "82985ee16ca5970a9aa7eac0624a3ad50fe23129e81edd1fa031f13001948834",
+    "Tests/VoxeliaMedicalTests/MedicalImageFrameMaskTranslationTests.swift": "4f30b12cb7221c15655946101c22d386891d0083ec00d871da071132861c35ae"
+  }
+}

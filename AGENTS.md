@@ -1249,3 +1249,15 @@ annotations in the two existing fractional cancellation test files required by
 the current strict-memory-safety compiler. Seal those bounded repairs. Append
 reuse and exact-predecessor governance and complete owner/platform gates before
 downstream adoption. No parser, UI, persistence, release or clinical claim.
+
+## Native 2D source-bound mask translation successor
+
+The active native tool-parity request authorizes this additive successor from
+fb00ae71836c7bd0ac8ecee0e9895b4f0e99771c, adopting verified Core
+9338e19a675444c23a21c572905fcfa4d0ed5c43. Medical admits exact original-frame and
+geometry authority around Core's bounded integral membership translation. Preserve
+all existing sources, historical records and tests; change only the exact Core
+pin in the dependency graph. Append reuse, successor checks and exact-predecessor
+replay. Product owns gesture rounding, preview, transactions and persistence.
+Complete owner and Apple platform gates before app adoption; no clinical or
+release qualification is claimed.

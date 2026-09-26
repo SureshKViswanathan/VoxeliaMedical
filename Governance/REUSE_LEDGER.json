@@ -489,6 +489,14 @@
       "copiedCode": false,
       "rationale": "The existing distance owner already admits coincident endpoints and validates source, geometry, bounds and calibration. The additive overload retains caller-supplied total uncertainty without an endpoint independence assumption. Core arithmetic is unchanged. No DICOM, workflow or UI logic is introduced. Two historical cancellation test files receive explicit unsafe annotations only.",
       "tests": "Independent synthetic witnesses cover 3-4-5 anisotropy, endpoint reversal, calibration provenance, zero length with finite extreme uncertainty, invalid uncertainty, source/geometry mismatch, absent calibration, cancellation and unchanged coordinate-uncertainty behavior. Full owner and Apple platform gates are required before adoption."
+    },
+    {
+      "id": "image-frame-mask-translation",
+      "source": "Medical fb00ae71836c7bd0ac8ecee0e9895b4f0e99771c; verified Core 9338e19a675444c23a21c572905fcfa4d0ed5c43",
+      "disposition": "Preserve exact source-frame authority for integral packed-mask translation",
+      "copiedCode": false,
+      "rationale": "Delegate membership translation, checked addresses and budgets to Core. Reuse Medical exact geometry admission before and after immutable candidate construction. Retain counted-cell area calibration; no metric evidence is inferred. Product retains gestures, rounding, history and persistence.",
+      "tests": "Full Medical owner verify passed: lint, exact-predecessor conformance, build, 272 tests/48 suites. Four focused mask translation tests and four successor mutation tests passed. Warnings-as-errors VoxeliaMedical builds passed for iOS18 device/simulator, tvOS18 and visionOS2. Source binding, exact membership, counted-cell calibration, refusal limits and cancellation verified. App adoption and clinical/release qualification remain unclaimed."
     }
   ]
 }
