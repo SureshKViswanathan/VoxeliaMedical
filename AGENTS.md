@@ -1261,3 +1261,13 @@ pin in the dependency graph. Append reuse, successor checks and exact-predecesso
 replay. Product owns gesture rounding, preview, transactions and persistence.
 Complete owner and Apple platform gates before app adoption; no clinical or
 release qualification is claimed.
+
+## Native 2D source-bound rectangle query successor
+
+The active tool-parity goal authorizes an additive successor from 4735dbb6746421639b4a3fdb411a81867967256c,
+adopting verified Core c4c9080d3ca014ccf16d2c771fe1db0cd9d71515. Medical admits every source-bound path
+location and exact mask/frame geometry before delegation to Core's bounded
+rectangle query. No inference of metric evidence, parser, UI geometry math or
+sampling authority. Preserve prior source/tests/governance; only exact Core pin
+changes in the graph. Append reuse and exact-predecessor verification. Complete
+owner/platform gates before app adoption; no release or clinical claim.

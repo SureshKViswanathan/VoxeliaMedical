@@ -497,6 +497,14 @@
       "copiedCode": false,
       "rationale": "Delegate membership translation, checked addresses and budgets to Core. Reuse Medical exact geometry admission before and after immutable candidate construction. Retain counted-cell area calibration; no metric evidence is inferred. Product retains gestures, rounding, history and persistence.",
       "tests": "Full Medical owner verify passed: lint, exact-predecessor conformance, build, 272 tests/48 suites. Four focused mask translation tests and four successor mutation tests passed. Warnings-as-errors VoxeliaMedical builds passed for iOS18 device/simulator, tvOS18 and visionOS2. Source binding, exact membership, counted-cell calibration, refusal limits and cancellation verified. App adoption and clinical/release qualification remain unclaimed."
+    },
+    {
+      "id": "image-frame-rectangle-query",
+      "source": "Medical 4735dbb6746421639b4a3fdb411a81867967256c; verified Core c4c9080d3ca014ccf16d2c771fe1db0cd9d71515",
+      "disposition": "Source-bound path and occupied-mask rectangle queries",
+      "copiedCode": false,
+      "rationale": "Reuse continuous viewport projection and mask geometry admission. Validate complete path ownership before any Core early hit; Core alone owns intersection/membership. Product retains selection policy, gestures and history.",
+      "tests": "Full Medical verify passed: lint, exact-predecessor conformance, build and 275 tests in 49 suites. Three focused source-bound rectangle query tests and four checker mutation tests passed. Warnings-as-errors VoxeliaMedical builds passed for iOS18 device/simulator, tvOS18 and visionOS2. Product adoption and clinical/release qualification remain unclaimed."
     }
   ]
 }
