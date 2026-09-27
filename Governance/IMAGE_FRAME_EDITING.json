@@ -1,0 +1,13 @@
+{
+  "baseCommit": "d316da302f0f330e705279c9cd5fa9abf96b2492",
+  "verifiedCoreCommit": "4f37b72ff5c6aec697003653e44cf2e026ccc475",
+  "coreOwnsConstructionGeometry": true,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalImageFrameMask.swift": "fd50c24a3a716e4d0fa247aa11d9fd5c1b3fcc609303dabda6303a6bad17e356",
+    "Sources/VoxeliaMedical/MedicalImageFrameDeformation.swift": "5eb64ec818cbde684a0605ed75affcec3975cf4b281768fbc52aaf178433de7c",
+    "Tests/VoxeliaMedicalTests/MedicalImageFrameEditingTests.swift": "425fc8e2db0a31c5acec1d527fac61d1947b30939f25459f1bb1a443044d9e73"
+  },
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false
+}

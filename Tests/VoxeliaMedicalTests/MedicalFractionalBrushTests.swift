@@ -48,7 +48,7 @@ struct MedicalFractionalBrushTests {
     let (source, segment) = try fixture(.occupancy)
     let prepared = try plan(source, segment)
     let pending = Task {
-      withUnsafeCurrentTask { $0?.cancel() }
+      unsafe withUnsafeCurrentTask { unsafe $0?.cancel() }
       return try prepared.assignments(numerator: 37)
     }
     await #expect(throws: CancellationError.self) { try await pending.value }

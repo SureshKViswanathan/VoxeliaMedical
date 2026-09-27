@@ -148,6 +148,15 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
       response: response)
   }
 
+  /// Continuous image display retains the actual raster, frame and interpreted
+  /// value pipeline. Existing integral-input and response checks remain shared.
+  public func resolve(for plan: MedicalContinuousImageFramePlan, response: MedicalPlaneDisplayResponse) throws
+    -> MedicalResolvedPlanePresentation
+  {
+    try resolve(request: plan.request, outputValueDomain: plan.outputValueDomain,
+      frameIdentity: plan.sourceFrameIdentity, planIdentity: plan.contentIdentity, response: response)
+  }
+
   /// Resolves against the actual curved request and immutable Medical plan.
   /// A source integrality promise still cannot authorize fractional reconstruction.
   public func resolve(for plan: MedicalCPRPlan, response: MedicalPlaneDisplayResponse) throws

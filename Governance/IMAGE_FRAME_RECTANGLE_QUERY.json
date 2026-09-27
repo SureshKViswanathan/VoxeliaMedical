@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseCommit": "4735dbb6746421639b4a3fdb411a81867967256c",
+  "verifiedCoreCommit": "c4c9080d3ca014ccf16d2c771fe1db0cd9d71515",
+  "coreOwnsRectangleQuery": true,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "verification": "Full Medical verify passed: lint, exact-predecessor conformance, build and 275 tests in 49 suites. Three focused source-bound rectangle query tests and four checker mutation tests passed. Warnings-as-errors VoxeliaMedical builds passed for iOS18 device/simulator, tvOS18 and visionOS2. Product adoption and clinical/release qualification remain unclaimed.",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalImageFrameRectangleQuery.swift": "b63d82832bff251c04c1cfef349f51cd6a1009ce5dbdbc631ccfa5c4e052f4e3",
+    "Tests/VoxeliaMedicalTests/MedicalImageFrameRectangleQueryTests.swift": "4d0a20bc36ac5295782d3256715ac8b1aa9897db75487c3ede6fa3226cf15c7c"
+  }
+}

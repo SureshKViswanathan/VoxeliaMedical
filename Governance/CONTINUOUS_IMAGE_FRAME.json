@@ -1,0 +1,14 @@
+{
+  "baseCommit": "b3412ab648650e35012f169029977ffc556c375a",
+  "coreBaseCommit": "acf0def81579f3c4dcbf89c4381e7b056c672073",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalContinuousImageFrame.swift": "2e0efc82f067522f10fecb7c593b129c0a4285fd614c666922960b111f6777f2",
+    "Sources/VoxeliaMedical/MedicalPlanePresentation.swift": "2c1330283415b02e75dafa8de3eeb495b3c5ba4d8a78378379a6561dbd46ed8d",
+    "Tests/VoxeliaMedicalTests/MedicalContinuousImageFrameTests.swift": "5cd90009ab4eb7200afb01fc1f1fb8ff15d01cbe133e94fd6bbb36483c8eedb9"
+  },
+  "coreOwnsGeometryAndSampling": true,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "verifiedCoreCommit": "de85468e1436d4521af70b1b4916bb239fe05bb4"
+}

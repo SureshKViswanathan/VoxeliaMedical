@@ -1177,3 +1177,106 @@ zero must not expand assessment. Admit simultaneous coordinate/value intent arra
 No fractional threshold, new voxel algorithm, UI gesture/history or storage mutation
 belongs in this plan. Preserve historical sources/tests and append reuse, successor
 seals, exact-predecessor replay and all owner/platform gates before publication/adoption.
+
+## Native 2D continuous frame candidate (2026-09-25)
+
+The user's native 2D tool-parity request authorizes preparation of a source-bound
+continuous frame viewport/plan over the isolated Core continuous viewport candidate.
+Start from b3412ab648650e35012f169029977ffc556c375a. Preserve existing frame behavior
+and share MedicalPlanePresentation's applicability checks. Core owns every transform,
+sampling and rendering operation. Keep scalar, metric and patient evidence distinct.
+Full Core verification, exact dependency governance and Medical verification remain
+required before downstream adoption. No product release or clinical claim is made.
+
+## Native 2D multi-point measurement candidate
+
+The same native tool-parity request authorizes source-bound open-polyline length
+and acute, endpoint-order-independent Cobb angle contracts from verified local
+candidate 4ec581b7c535edfa22b17035f02d8e142146619c. Reuse Core Polyline3D and vector
+angles; Medical owns calibration, source applicability, units and explicit total
+uncertainty. No image sampling, parser, renderer or app history belongs here.
+Preserve prior behavior and add bounded successor governance, synthetic tests
+and owner/platform verification before downstream dependency adoption.
+
+
+## Native 2D specialty construction candidate
+
+The existing native tool-parity authorization permits an additive successor from
+e7d293efc0694e4fec3897f873a3be492db851e9 for Dynamic Angle, quadrilateral Axis Guide
+and TA-GT perpendicular-arm readouts. Preserve the unchanged verified Core pin.
+Delegate polygon validity, interpolation and plane projection to existing Core
+APIs. Medical owns source/calibration applicability and the interpretation of the
+four distances and acute/reflex values. Axis guides invent no scalar quantity;
+derived off-image feet grant no sampling authority. Preserve predecessors and
+complete successor, synthetic and owner/platform checks before downstream adoption.
+
+
+## Native 2D source-bound object translation candidate
+
+The existing native tool-parity request permits an additive successor from
+7c6432af22f9be45b173c3bf70d5993e776f11fb on the unchanged verified Core pin.
+Core owns displacement and point addition. Medical admits authored controls and
+pointer anchors from one original frame and geometry, validates complete bounds
+without clamping, and requires no metric evidence for graphical intent. Admit
+point capacity and cancellation before publication. Preserve all prior sources,
+tests and checkers; append reuse and exact-predecessor governance and complete
+owner/platform gates before downstream adoption. Product retains gesture,
+preview, transaction, history and persistence ownership. No release claim.
+
+
+## Native 2D original-frame mask and contour editing
+
+The native tool-parity request authorizes an additive successor from
+d316da302f0f330e705279c9cd5fa9abf96b2492 using the independently verified Core
+planar editing candidate. Medical binds exact frame/geometry, dimensions,
+calibration, image bounds and closed topology. Core owns membership, arithmetic
+and local deformation. Original-frame masks remain distinct from contours and
+volume segmentation; missing metric evidence stays unavailable. Preserve all
+prior sources, tests, graph edges and checkers apart from the exact Core pin.
+Append reuse, successor and exact-predecessor checks; complete owner/platform
+verification before app adoption. No clinical, release or full-workflow claim.
+
+
+## Native 2D explicit total-distance uncertainty
+
+The native tool-parity goal authorizes an additive distance overload from
+5a198c3822eb42d2a7cfa526caeae26b23a73c75 on the unchanged verified Core pin.
+Retain explicit total standard uncertainty for coincident as well as separated
+endpoints, without inferring independent endpoint uncertainty or substituting a
+polyline. Reuse the existing source/geometry/calibration-bound distance method.
+Preserve all historical production APIs and tests except exact explicit `unsafe`
+annotations in the two existing fractional cancellation test files required by
+the current strict-memory-safety compiler. Seal those bounded repairs. Append
+reuse and exact-predecessor governance and complete owner/platform gates before
+downstream adoption. No parser, UI, persistence, release or clinical claim.
+
+## Native 2D source-bound mask translation successor
+
+The active native tool-parity request authorizes this additive successor from
+fb00ae71836c7bd0ac8ecee0e9895b4f0e99771c, adopting verified Core
+9338e19a675444c23a21c572905fcfa4d0ed5c43. Medical admits exact original-frame and
+geometry authority around Core's bounded integral membership translation. Preserve
+all existing sources, historical records and tests; change only the exact Core
+pin in the dependency graph. Append reuse, successor checks and exact-predecessor
+replay. Product owns gesture rounding, preview, transactions and persistence.
+Complete owner and Apple platform gates before app adoption; no clinical or
+release qualification is claimed.
+
+## Native 2D source-bound rectangle query successor
+
+The active tool-parity goal authorizes an additive successor from 4735dbb6746421639b4a3fdb411a81867967256c,
+adopting verified Core c4c9080d3ca014ccf16d2c771fe1db0cd9d71515. Medical admits every source-bound path
+location and exact mask/frame geometry before delegation to Core's bounded
+rectangle query. No inference of metric evidence, parser, UI geometry math or
+sampling authority. Preserve prior source/tests/governance; only exact Core pin
+changes in the graph. Append reuse and exact-predecessor verification. Complete
+owner/platform gates before app adoption; no release or clinical claim.
+
+## Native 2D projected region successor
+
+The active tool-parity goal authorizes this additive successor from 0a71693fd5c18884661e34f9bfc3f752df30400d
+adopting verified Core c6b9ff9db8f22cc2840e3648f68bb24d133f6688. Medical binds existing plane regions to
+exact original frame and geometry before generic primitive projection and query.
+Core owns geometry; product owns gestures, UI placement and history. Preserve
+prior sources/tests/governance; append reuse and exact-predecessor checks. Complete
+owner and platform gates before app adoption. No clinical or release claim.

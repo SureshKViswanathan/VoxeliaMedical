@@ -1,0 +1,12 @@
+{
+  "baseCommit": "7c6432af22f9be45b173c3bf70d5993e776f11fb",
+  "verifiedCoreCommit": "de85468e1436d4521af70b1b4916bb239fe05bb4",
+  "coreOwnsConstructionGeometry": true,
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalImageFrameTranslation.swift": "bc812933c595e05259e08ae37b9772a9772de14dd841795361533f0be33b18a7",
+    "Tests/VoxeliaMedicalTests/MedicalImageFrameTranslationTests.swift": "ff13213054c6e018a76422aca2a0d44b872eb75a2fa09f3190fe43aa918f9195"
+  },
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false
+}
