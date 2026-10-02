@@ -9,6 +9,9 @@ import VoxeliaRendering
 public enum MedicalPlanePresentationInput: String, Hashable, Sendable {
   case continuousScalar
   case integralSourceSamples
+  /// The semantic owner requires unreconstructed calibrated source samples,
+  /// without asserting that those values are integral.
+  case sourceSamples
 }
 
 public enum MedicalPlanePresentationRefusal: String, CaseIterable, Error, Sendable {
@@ -16,6 +19,7 @@ public enum MedicalPlanePresentationRefusal: String, CaseIterable, Error, Sendab
   case valuePipelineMismatch = "VOX-MED-PLN-002"
   case normalizedPresentationOutputRequired = "VOX-MED-PLN-003"
   case integralReformatInputUnproven = "VOX-MED-PLN-004"
+  case sourceSampleInputUnproven = "VOX-MED-PLN-005"
 }
 
 /// Explicit interpretation of normalized presentation output. This preview
@@ -127,10 +131,10 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
       sourceFrameIdentity: sourceFrameIdentity)
   }
 
-  /// Conservative applicability proof. Nearest reconstruction preserves an
-  /// established integral source domain; extrema also preserve it. Linear
-  /// interpolation and multi-sample means do not, even when a particular plane
-  /// happens to land on integer centers. No sampling policy is changed here.
+  /// Conservative applicability proof. Nearest reconstruction and extrema
+  /// preserve source samples, including an established integral source domain.
+  /// Linear interpolation and multi-sample means do not. No sampling policy
+  /// is changed here.
   public func resolve(for plan: MedicalReformatPlan, response: MedicalPlaneDisplayResponse) throws
     -> MedicalResolvedPlanePresentation
   {
@@ -150,11 +154,15 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
 
   /// Continuous image display retains the actual raster, frame and interpreted
   /// value pipeline. Existing integral-input and response checks remain shared.
-  public func resolve(for plan: MedicalContinuousImageFramePlan, response: MedicalPlaneDisplayResponse) throws
+  public func resolve(
+    for plan: MedicalContinuousImageFramePlan, response: MedicalPlaneDisplayResponse
+  ) throws
     -> MedicalResolvedPlanePresentation
   {
-    try resolve(request: plan.request, outputValueDomain: plan.outputValueDomain,
-      frameIdentity: plan.sourceFrameIdentity, planIdentity: plan.contentIdentity, response: response)
+    try resolve(
+      request: plan.request, outputValueDomain: plan.outputValueDomain,
+      frameIdentity: plan.sourceFrameIdentity, planIdentity: plan.contentIdentity,
+      response: response)
   }
 
   /// Resolves against the actual curved request and immutable Medical plan.
@@ -182,12 +190,14 @@ public struct MedicalPlanePresentation: Hashable, Sendable {
     else {
       throw MedicalPlanePresentationRefusal.valuePipelineMismatch
     }
-    if inputContract == .integralSourceSamples {
-      let integralReduction =
+    if inputContract == .integralSourceSamples || inputContract == .sourceSamples {
+      let sourcePreservingReduction =
         request.depth.sampleCount == 1
         || request.reduction == .maximum || request.reduction == .minimum
-      guard request.interpolation == .nearest, integralReduction else {
-        throw MedicalPlanePresentationRefusal.integralReformatInputUnproven
+      guard request.interpolation == .nearest, sourcePreservingReduction else {
+        throw inputContract == .integralSourceSamples
+          ? MedicalPlanePresentationRefusal.integralReformatInputUnproven
+          : MedicalPlanePresentationRefusal.sourceSampleInputUnproven
       }
     }
     let encoding: RenderColorEncoding

@@ -1280,3 +1280,15 @@ exact original frame and geometry before generic primitive projection and query.
 Core owns geometry; product owns gestures, UI placement and history. Preserve
 prior sources/tests/governance; append reuse and exact-predecessor checks. Complete
 owner and platform gates before app adoption. No clinical or release claim.
+
+## macOS fractional source-sample presentation candidate (2026-10-02)
+
+The user authorizes an additive successor from exact commit
+f96ad68b57c4327f183da55f6738c058c684bba9 on the unchanged Core pin. Admit a distinct
+source-sample input contract without asserting integral calibrated values. Retain
+exact source/frame/value binding and refuse linear interpolation and multi-sample
+means; inversion cannot relax applicability, while explicit window replacement
+may. Core owns numerical mapping; the caller owns opt-in and selection. Preserve
+historical authorities, append reuse and sealed exact-predecessor governance.
+Current qualification scope is macOS only. Other-platform gates remain deferred,
+not passed; no product adoption, publication or clinical qualification is claimed.

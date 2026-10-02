@@ -513,6 +513,14 @@
       "copiedCode": false,
       "rationale": "Reuse MedicalPlaneRegion reference and Core exact primitive projection. No metric inference or product geometry implementation.",
       "tests": "Full owner verify passed: lint, exact-predecessor conformance, build and 278 tests in 50 suites. Four warnings-as-errors platform builds passed (iOS device/simulator, tvOS, visionOS). Three focused tests and four checker mutation tests passed. Initial ambiguous point/vector test initializer corrected before verification. No product or clinical/release claim."
+    },
+    {
+      "id": "fractional-voi-source-samples",
+      "source": "Medical f96ad68b57c4327f183da55f6738c058c684bba9; unchanged Core c6b9ff9db8f22cc2840e3648f68bb24d133f6688",
+      "disposition": "Distinct unreconstructed source-sample presentation applicability",
+      "copiedCode": false,
+      "rationale": "Reuse Medical source/frame/value admission and Core sampling and mapping. A fractional calibrated value is not an integral promise. Nearest and extrema retain source samples; linear and multi-sample means remain refused. Product owns explicit opt-in and selection; no parsing, numerical, UI or persistence ownership moves.",
+      "tests": "Synthetic tests cover fractional calibration, distinct identity, nearest/extrema admission, reconstruction refusals, source/value substitution and adjustment restrictions. Required macOS owner gates are recorded separately; other-platform qualification and downstream adoption remain unclaimed."
     }
   ]
 }

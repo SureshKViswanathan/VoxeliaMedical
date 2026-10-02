@@ -1,0 +1,17 @@
+{
+  "baseCommit": "f96ad68b57c4327f183da55f6738c058c684bba9",
+  "explicitOptInOnly": true,
+  "preservesSourceValues": true,
+  "coreOwnsNumerics": true,
+  "unreconstructedSourceSamplesOnly": true,
+  "preservesPredecessors": true,
+  "clinicalClaim": false,
+  "releaseClaim": false,
+  "productAdopted": false,
+  "allPlatformsQualified": false,
+  "notes": "macOS-only candidate. Existing Core nearest-entry floating-point arithmetic is reused; no new precision guarantee. Other-platform qualification is deferred, not claimed.",
+  "sourceSHA256": {
+    "Sources/VoxeliaMedical/MedicalPlanePresentation.swift": "6cfeef5c881645accd484f9b918e16ef8b189a579d32dc8a2b317520a83913a2",
+    "Tests/VoxeliaMedicalTests/MedicalPlanePresentationTests.swift": "f2443bc9c6476c6e4dccaba95c7ddafd416f5e4efac9b3046de82219882149bc"
+  }
+}
