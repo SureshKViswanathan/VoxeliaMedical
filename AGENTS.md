@@ -1292,3 +1292,14 @@ may. Core owns numerical mapping; the caller owns opt-in and selection. Preserve
 historical authorities, append reuse and sealed exact-predecessor governance.
 Current qualification scope is macOS only. Other-platform gates remain deferred,
 not passed; no product adoption, publication or clinical qualification is claimed.
+
+
+## Host presentation clock Core alignment (2026-10-05)
+
+The user authorized the WW/WL scheduling repair and its required dependency
+alignment. From 9703516553c4da0b6ed6fb41b6ccebe7fc43d776, change only the exact
+Core pin to 1dd0bbe515ad9c3a2e00d0cab0121481cb385fe7. Preserve all Medical
+production sources, tests, other dependency pins and historical governance.
+Append a dependency-only successor and mutation checks, replay the exact
+predecessor and complete owner verification before adoption. This grants no
+new input profile, clinical qualification, product acceptance or release claim.
