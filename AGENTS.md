@@ -1303,3 +1303,22 @@ production sources, tests, other dependency pins and historical governance.
 Append a dependency-only successor and mutation checks, replay the exact
 predecessor and complete owner verification before adoption. This grants no
 new input profile, clinical qualification, product acceptance or release claim.
+
+
+## Bounded actual-positive presentation Core alignment (2026-10-06)
+
+The user owns Core, Medical and DICOM Adapter and authorizes the full native
+viewer performance redesign and necessary dependency adoption. From 3fbb1fbadf423974a3d5779ec6c05c9a51678844,
+change only the exact Core dependency to b4719c1d44e3586f7ed579cc32eda3937ae5b00f. Preserve all Medical
+production sources, clinical/translation contracts, tests, input profiles, other
+pins and historical governance. Core owns the opt-in bounded presentation
+implementation; the default capacity remains one. Append the dependency-only
+successor and mutation checks, replay the exact predecessor, and complete all
+owner gates before downstream adoption. This grants no new input profile,
+clinical qualification, product acceptance or release claim.
+
+Before authorized publication, local verification may resolve that exact
+verified Core commit through a temporary isolated SwiftPM mirror. Record this
+local-only graph explicitly; it proves neither remote availability nor published
+adoption. Final publication and original-origin graph binding remain separate
+gates. Do not commit temporary mirror configuration or rewrite non-owner pins.

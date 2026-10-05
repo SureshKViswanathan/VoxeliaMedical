@@ -9,10 +9,10 @@ mkdir -p "$(dirname -- "$OUTPUT")"
 
 brain_check_code=0
 brain_self_test_code=0
-python3 "$ROOT/Scripts/check_presentation_opportunity_alignment.py" conformance || brain_check_code=$?
+python3 "$ROOT/Scripts/check_bounded_presentation_alignment.py" conformance || brain_check_code=$?
 python3 -m unittest discover \
     -s "$ROOT/Scripts/Tests" \
-    -p "test_check_presentation_opportunity_alignment.py" || brain_self_test_code=$?
+    -p "test_check_bounded_presentation_alignment.py" || brain_self_test_code=$?
 
 if [ "$brain_check_code" -eq 0 ] && \
    [ "$brain_self_test_code" -eq 0 ]; then

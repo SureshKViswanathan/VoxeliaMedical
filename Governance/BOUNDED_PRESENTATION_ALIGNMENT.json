@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseCommit": "3fbb1fbadf423974a3d5779ec6c05c9a51678844",
+  "previousCoreRevision": "1dd0bbe515ad9c3a2e00d0cab0121481cb385fe7",
+  "coreRevision": "b4719c1d44e3586f7ed579cc32eda3937ae5b00f",
+  "medicalBehaviorChanged": false,
+  "inputProfileExpanded": false,
+  "acceptanceClaim": false,
+  "releaseClaim": false,
+  "purpose": "Dependency-only adoption of verified Core callback wake and bounded actual-positive presentation; default capacity remains one.",
+  "verification": {
+    "status": "passed",
+    "command": "python3 output/performance-redesign-20261005/verify-owner-components.py",
+    "scope": "Source-bound reuse of individually passed mandatory owner components; original aggregate invocation failures retained and not relabeled.",
+    "components": [
+      "lint",
+      "conformance",
+      "build",
+      "test"
+    ],
+    "componentProofSHA256": "bbe250aea37161fcb049741da32899c537aec032c2bcdc1ce920bf52a7af6a90",
+    "coreRevision": "b4719c1d44e3586f7ed579cc32eda3937ae5b00f",
+    "initialFailureAndRecovery": "Temporary SwiftPM mirrors normalize package-name casing in dump-package. Unchanged conformance and exact predecessor checks pass with an empty mirror config; build/test resolve exact local mirrored commits. Adapter initial offline fetch failures recovered without changing pins.",
+    "publicationAtVerification": "Unavailable; exact local commit used. No publication or product acceptance claim."
+  },
+  "corePublicationAtPreparation": "unavailable; local-only validation",
+  "validationSource": {
+    "mode": "isolated-temporary-local-mirror",
+    "coreRepository": "/Users/ranjith/Claude/Projects/.codex-worktrees/HorosPresentation/Core",
+    "temporaryMirrorConfiguration": "/tmp/oneimage-ultra-local-owners.xIf0Rw/mirrors.json",
+    "temporaryMirrorConfigurationSHA256": "6ab2226d01301551d39f6d9e4de23f1e1f87dcb1a5bb98bfa93c2aff995f3b74",
+    "remoteAvailabilityClaim": false
+  }
+}
