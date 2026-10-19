@@ -18,8 +18,7 @@ let package = Package(
     ],
     dependencies: [
         .package(
-            url: "https://github.com/Raster-Lab/VoxeliaCore.git",
-            revision: "b4719c1d44e3586f7ed579cc32eda3937ae5b00f"
+            path: "../VoxeliaCore"
         ),
     ],
     targets: [
@@ -28,6 +27,8 @@ let package = Package(
             dependencies: [
                 .product(name: "VoxeliaCore", package: "VoxeliaCore"),
                 .product(name: "VoxeliaSpatial", package: "VoxeliaCore"),
+                .product(name: "VoxeliaStorage", package: "VoxeliaCore"),
+                .product(name: "VoxeliaGeometry", package: "VoxeliaCore"),
                 .product(name: "VoxeliaImaging", package: "VoxeliaCore"),
                 .product(name: "VoxeliaRendering", package: "VoxeliaCore"),
             ],

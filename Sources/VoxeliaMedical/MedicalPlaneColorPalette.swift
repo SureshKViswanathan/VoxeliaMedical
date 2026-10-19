@@ -46,7 +46,7 @@ public enum MedicalPlaneColorPalette: String, CaseIterable, Hashable, Sendable {
   /// Source presentation and reader inversion have already produced a normalized
   /// scalar. Core evaluates each response after those stages, without rounding
   /// the scalar to an intermediate display byte.
-  func mapping(after pipeline: ScalarDisplayPipeline) throws -> ScalarPlaneRGBMapping {
+  public func mapping(after pipeline: ScalarDisplayPipeline) throws -> ScalarPlaneRGBMapping {
     guard pipeline.outputRange == .normalized else {
       throw MedicalPlanePresentationRefusal.normalizedPresentationOutputRequired
     }

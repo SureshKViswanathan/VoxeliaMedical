@@ -74,6 +74,11 @@ public enum MedicalParametricPalette: String, CaseIterable, Sendable {
 
   public var assessment: MedicalParametricPaletteAssessment { Self.assess(stops) }
 
+  /// Whether the palette has valid finite stops in `[0, 1]` suitable for clinical false-color display.
+  public var isClinicalDisplayValid: Bool {
+    !Self.assess(stops).findings.contains("invalid-definition")
+  }
+
   /// Evaluate the preserved ordinal policy on encoded display components.
   /// These are deliberately not linear-light luminance or calibrated measurements.
   static func assess(_ stops: [MedicalParametricColorStop]) -> MedicalParametricPaletteAssessment {
